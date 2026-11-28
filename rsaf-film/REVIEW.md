@@ -14,7 +14,7 @@ roots in the 1920s; modern founding 1950; first F-15C/D deliveries 1982 (GlobalS
 - `check`: ok, 0 errors. Kept warnings: `timeline_track_too_dense` on hawks.html (10 cuts in one scene is the point of the beat sequence); `container_overflow` info on photos (the 1.00→1.05 push).
 - The rolling-digit strips are marked `data-layout-ignore`: their off-slot digits are hidden by design and confused the occlusion/contrast audit.
 - Frames looked at: hook, every year beat, every Hawks cut, smoke, claim, end title, credits, phone sheet.
-- Music drop measured at 62.645 s in the file (RMS jump −46 → −18 dB) and placed on 32.0 s; Hawks cuts sit on the track's measured beats (~110 BPM). Jet sounds are placed so their measured peaks land on each photo wipe. **The sound was measured, not heard.** Rendered mix: −17.9 LUFS integrated, true peak −2.3 dBTP, no clipping (slightly under the −16 to −14 social target).
+- Music drop measured at 62.645 s in the file (RMS jump −46 → −18 dB) and placed on 32.0 s; Hawks cuts sit on the track's measured beats (~110 BPM). Jet sounds are placed so their measured peaks land on each photo wipe. **The sound was measured, not heard.** Rendered mix (round 2): −17.1 LUFS integrated, true peak −1.5 dBTP; strongest drum hit measured at 31.98 s, no clipping (slightly under the −16 to −14 social target).
 
 ## Round 2 — «كل شي سعودي» (user request)
 - Photos now taken in Saudi Arabia: F-15 during Desert Shield; Typhoon at the 95th Saudi National Day display (Vision 2030 livery, crowd in thobes); F-15SA escort over Riyadh (May 2025, wing of the escorted plane cropped out with object-position).
