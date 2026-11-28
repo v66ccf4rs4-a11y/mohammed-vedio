@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-arabic-900-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-latin-900-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Kufi", sans-serif; color: #F7F1E6; }
+    #fn-sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(to bottom, #3F6E9C 0%, #7FA6C8 38%, #E8B07A 58%, #E89A55 65%, #E89A55 100%); }
+    #fn-sun { position: absolute; left: 650px; top: 585px; width: 230px; height: 230px; border-radius: 50%; background: #F6C177; }
+    #fn-smoke { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #fn-land { position: absolute; left: 0; top: 702px; width: 1920px; height: 378px; background: linear-gradient(to bottom, #94663C 0%, #5A3A20 100%); }
+    #fn-horizon { position: absolute; left: 0; top: 701px; width: 1920px; height: 2px; background: #F3E3C3; opacity: 0.6; }
+    #fn-claim { position: absolute; right: 192px; top: 770px; width: 1400px; text-align: right; direction: rtl; font-size: 120px; font-weight: 900; line-height: 1.3; color: #FFF8EC; }
+    #fn-title { position: absolute; right: 192px; top: 775px; width: 1536px; white-space: nowrap; text-align: right; direction: rtl; font-size: 86px; font-weight: 900; line-height: 1.35; color: #FFF8EC; }
+    #fn-rule { position: absolute; right: 192px; top: 915px; width: 720px; height: 10px; background: #0A8F4A; transform-origin: 100% 50%; }
+    #fn-claim .in, #fn-title .in { display: block; }
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1920" data-height="1080">
+    <div id="fn-sky"></div>
+    <div id="fn-sun"></div>
+    <svg id="fn-smoke" viewBox="0 0 1920 1080" data-layout-ignore>
+      <path id="fn-s-white-soft" d="M2000 610 C1600 560 1250 520 900 520 C560 520 260 470 -80 400" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="64" stroke-linecap="round"/>
+      <path id="fn-s-white" d="M2000 610 C1600 560 1250 520 900 520 C560 520 260 470 -80 400" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+      <path id="fn-s-green-soft" d="M2000 660 C1600 610 1250 572 900 572 C560 572 260 522 -80 452" fill="none" stroke="#0A8F4A" stroke-opacity="0.35" stroke-width="64" stroke-linecap="round"/>
+      <path id="fn-s-green" d="M2000 660 C1600 610 1250 572 900 572 C560 572 260 522 -80 452" fill="none" stroke="#0A8F4A" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+    <div id="fn-land"></div>
+    <div id="fn-horizon"></div>
+    <div id="fn-claim" class="clip" data-start="1.8" data-duration="3.5"><span class="in" data-var-text="claim">قرنٌ من الطيران</span></div>
+    <div id="fn-title" class="clip" data-hold data-start="5.4" data-duration="4.94"><span class="in" data-var-text="title">القوات الجوية الملكية السعودية</span></div>
+    <div id="fn-rule" class="clip" data-start="5.8" data-duration="4.54"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const LEN = 2300;
+    ["#fn-s-white-soft", "#fn-s-white", "#fn-s-green-soft", "#fn-s-green"].forEach((id, i) => {
+      tl.fromTo(id, { attr: { "stroke-dasharray": LEN, "stroke-dashoffset": LEN } },
+        { attr: { "stroke-dashoffset": 0 }, duration: 1.5, ease: "power1.inOut" }, 0.3 + (i > 1 ? 0.08 : 0));
+    });
+    // smoke slowly widens as it hangs in the air
+    tl.fromTo(["#fn-s-white-soft", "#fn-s-green-soft"], { attr: { "stroke-width": 40 } }, { attr: { "stroke-width": 84 }, duration: 9, ease: "sine.out" }, 0.5);
+    const wipe = (sel, at) => tl.fromTo(sel, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 20 / 30, ease: "power3.out" }, at);
+    wipe("#fn-claim .in", 1.85);
+    wipe("#fn-title .in", 5.45);
+    tl.fromTo("#fn-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 5.85);
+    window.__timelines["finale"] = tl;
+  </script>
+</template>

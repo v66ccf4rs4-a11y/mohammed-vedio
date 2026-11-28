@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-arabic-900-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-latin-900-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Kufi", sans-serif; }
+    #root .card { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    #root .green { background: #0A8F4A; color: #F7F1E6; }
+    #root .white { background: #F7F1E6; color: #0A6B38; }
+    #root .card img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #root .t { position: absolute; direction: rtl; text-align: right; font-weight: 900; line-height: 1.1; }
+    #hk-c1 .t { right: 192px; bottom: 150px; font-size: 380px; direction: ltr; }
+    #hk-c2 .t { right: 192px; top: 330px; font-size: 170px; }
+    #hk-c3 .n { right: 192px; top: 170px; font-size: 560px; direction: ltr; line-height: 1; }
+    #hk-c3 .s { right: 720px; top: 470px; font-size: 120px; font-weight: 700; }
+    #hk-c4 .half { position: absolute; top: 0; height: 1080px; width: 960px; }
+    #hk-c4 .r { right: 0; background: #0A8F4A; color: #F7F1E6; }
+    #hk-c4 .l { left: 0; background: #F7F1E6; color: #0A6B38; }
+    #hk-c4 .t { top: 420px; font-size: 170px; }
+    #hk-c4 .r .t { right: 150px; }
+    #hk-c4 .l .t { right: 150px; }
+    #hk-c5 .y { right: 192px; top: 150px; font-size: 300px; direction: ltr; }
+    #hk-c5 .s { right: 192px; top: 560px; font-size: 130px; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="hawks" data-width="1920" data-height="1080">
+    <div id="hk-c1" class="card green clip" data-start="0" data-duration="1.11"><div id="hk-c1t" class="t">1998</div></div>
+    <div id="hk-p1" class="card clip" data-start="1.11" data-duration="1.08"><img id="hk-p1i" src="assets/img/hawks1.jpg" alt="Saudi Hawks" /></div>
+    <div id="hk-c2" class="card white clip" data-start="2.19" data-duration="1.65"><div id="hk-c2t" class="t" data-var-text="hawksName">الصقور السعودية</div></div>
+    <div id="hk-p2" class="card clip" data-start="3.84" data-duration="1.09"><img id="hk-p2i" src="assets/img/hawks2.jpg" alt="Saudi Hawks" /></div>
+    <div id="hk-c3" class="card green clip" data-start="4.93" data-duration="1.62">
+      <div id="hk-c3n" class="t n">7</div>
+      <div id="hk-c3s" class="t s">طائرات هوك</div>
+    </div>
+    <div id="hk-p3" class="card clip" data-start="6.55" data-duration="1.1"><img id="hk-p3i" src="assets/img/hawks3.jpg" alt="Saudi Hawks" /></div>
+    <div id="hk-c4" class="card clip" data-start="7.65" data-duration="1.65" data-layout-allow-overlap>
+      <div id="hk-c4r" class="half r"><div id="hk-c4rt" class="t">أخضر</div></div>
+      <div id="hk-c4l" class="half l"><div id="hk-c4lt" class="t">وأبيض</div></div>
+    </div>
+    <div id="hk-p4" class="card clip" data-start="9.3" data-duration="1.08"><img id="hk-p4i" src="assets/img/hawks4.jpg" alt="Saudi Hawks" /></div>
+    <div id="hk-c5" class="card green clip" data-start="10.38" data-duration="1.62">
+      <div id="hk-c5y" class="t y">2024</div>
+      <div id="hk-c5s" class="t s">هوك Mk 165</div>
+    </div>
+    <div id="hk-p5" class="card clip" data-start="12.0" data-duration="1.66"><img id="hk-p5i" src="assets/img/hawks5.jpg" alt="Saudi Hawks formation" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const slam = (sel, at) => tl.fromTo(sel, { scale: 1.14, opacity: 0 }, { scale: 1, opacity: 1, duration: 8 / 30, ease: "power4.out" }, at);
+    const punch = (sel, at, dur) => tl.fromTo(sel, { scale: 1.07 }, { scale: 1.0, duration: dur, ease: "power2.out" }, at);
+    slam("#hk-c1t", 0.0);
+    punch("#hk-p1i", 1.11, 1.08);
+    slam("#hk-c2t", 2.19);
+    punch("#hk-p2i", 3.84, 1.09);
+    slam("#hk-c3n", 4.93);
+    slam("#hk-c3s", 4.93 + 5 / 30);
+    punch("#hk-p3i", 6.55, 1.10);
+    tl.fromTo("#hk-c4r", { yPercent: -100 }, { yPercent: 0, duration: 10 / 30, ease: "expo.out" }, 7.65);
+    tl.fromTo("#hk-c4l", { yPercent: 100 }, { yPercent: 0, duration: 10 / 30, ease: "expo.out" }, 7.65 + 3 / 30);
+    punch("#hk-p4i", 9.30, 1.08);
+    slam("#hk-c5y", 10.38);
+    slam("#hk-c5s", 10.38 + 5 / 30);
+    punch("#hk-p5i", 12.0, 1.66);
+    window.__timelines["hawks"] = tl;
+  </script>
+</template>

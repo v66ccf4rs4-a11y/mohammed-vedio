@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" data-composition-variables='[{"id":"line1","type":"string","label":"Hook line","default":"قبل الفجر يبدأ كل شيء"},{"id":"claim","type":"string","label":"Claim","default":"قرنٌ من الطيران"},{"id":"title","type":"string","label":"End title","default":"القوات الجوية الملكية السعودية"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0B1626; }
+      #root { width: 100%; height: 100%; position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+      <div id="spine" data-composition-id="spine" data-composition-src="compositions/spine.html" data-start="0" data-duration="32" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="hawks" data-composition-id="hawks" data-composition-src="compositions/hawks.html" data-start="32" data-duration="13.66" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="finale" data-composition-id="finale" data-composition-src="compositions/finale.html" data-start="45.66" data-duration="10.34" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="credits" data-composition-id="credits" data-composition-src="compositions/credits.html" data-start="56" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- music: "Epic Orchestral Battle/Film Score" by Leonard.B.Blaesing (CC BY 4.0); its drop (62.645 s in the file) lands on the Hawks at 32 s -->
+      <audio id="music" class="clip" src="assets/audio/music.mp3" data-start="0" data-media-start="30.645" data-duration="60" data-volume="0.85" data-fade-in="0.4" data-fade-out="4" data-track-index="10"></audio>
+
+      <!-- effects: one lane; each jet's loudest moment lands one frame after its photo wipe midpoint -->
+      <audio id="sfx-whoosh" class="clip" src="assets/audio/whoosh-cinematic.mp3" data-start="2.53" data-duration="3" data-volume="0.7" data-track-index="11"></audio>
+      <audio id="sfx-jet1" class="clip" src="assets/audio/jet1.mp3" data-start="12.87" data-media-start="0.22" data-duration="5.5" data-volume="0.8" data-fade-in="1.2" data-fade-out="1.5" data-track-index="11"></audio>
+      <audio id="sfx-jet4" class="clip" src="assets/audio/jet4.mp3" data-start="18.87" data-media-start="6.57" data-duration="5.3" data-volume="0.8" data-fade-in="1.2" data-fade-out="1.5" data-track-index="11"></audio>
+      <audio id="sfx-jet3" class="clip" src="assets/audio/jet3.mp3" data-start="24.37" data-media-start="21.96" data-duration="5" data-volume="0.8" data-fade-in="1.2" data-fade-out="1.5" data-track-index="11"></audio>
+      <audio id="sfx-jet2" class="clip" src="assets/audio/jet2.mp3" data-start="43.5" data-media-start="34.2" data-duration="6" data-volume="0.8" data-fade-in="1.5" data-fade-out="2" data-track-index="11"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

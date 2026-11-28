@@ -1,0 +1,134 @@
+<template>
+  <style>
+    @font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:400;src:url("assets/fonts/noto-kufi-arabic-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:700;src:url("assets/fonts/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-arabic-900-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:"Kufi";font-weight:900;src:url("assets/fonts/noto-kufi-arabic-latin-900-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Kufi", sans-serif; color: #F7F1E6; }
+    #root .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #sp-sky-night { background: linear-gradient(to bottom, #060D18 0%, #0B1626 45%, #1A2B44 65%, #1A2B44 100%); }
+    #sp-sky-pre   { background: linear-gradient(to bottom, #13243C 0%, #1D3452 40%, #4A5670 62%, #6B6270 65%, #6B6270 100%); opacity: 0; }
+    #sp-sky-dawn  { background: linear-gradient(to bottom, #3F6E9C 0%, #7FA6C8 38%, #E8B07A 58%, #E89A55 65%, #E89A55 100%); opacity: 0; }
+    #sp-sun { position: absolute; left: 650px; top: 760px; width: 230px; height: 230px; border-radius: 50%; background: #F6C177; }
+    #sp-dunes { position: absolute; left: 0; top: 600px; width: 1920px; height: 110px; }
+    .sp-photo { position: absolute; left: 0; top: 0; width: 1920px; height: 702px; overflow: hidden; }
+    .sp-photo .wipe { position: absolute; inset: 0; overflow: hidden; }
+    .sp-photo img { position: absolute; left: 0; top: 0; width: 1920px; height: 702px; object-fit: cover; }
+    #sp-land      { position: absolute; left: 0; top: 702px; width: 1920px; height: 378px; background: linear-gradient(to bottom, #241910 0%, #160F09 100%); }
+    #sp-land-warm { position: absolute; left: 0; top: 702px; width: 1920px; height: 378px; background: linear-gradient(to bottom, #94663C 0%, #5A3A20 100%); opacity: 0; }
+    #sp-horizon { position: absolute; left: 0; top: 701px; width: 1920px; height: 2px; background: #F3E3C3; opacity: 0.85; }
+    /* the clock that becomes the year counter */
+    #sp-clock { position: absolute; right: 192px; top: 275px; width: 2.83em; height: 1.25em; font-size: 440px; font-weight: 900; line-height: 1.25; direction: ltr; transform-origin: 100% 100%; }
+    #sp-clock .slot { position: absolute; top: 0; width: 0.62em; height: 1.25em; overflow: hidden; }
+    #sp-clock .strip { position: absolute; left: 0; top: 0; width: 100%; }
+    #sp-clock .strip span { display: block; height: 1.25em; text-align: center; font-variant-numeric: tabular-nums; }
+    #sp-c1 { left: 0; } #sp-c2 { left: 0.62em; } #sp-colon { position: absolute; left: 1.24em; top: 0; width: 0.35em; text-align: center; }
+    #sp-c3 { left: 1.59em; } #sp-c4 { left: 2.21em; }
+    .sp-line { position: absolute; top: 852px; right: 900px; width: 924px; white-space: nowrap; text-align: right; direction: rtl; font-size: 54px; font-weight: 700; line-height: 1.35; }
+    .sp-line .in { display: block; }
+    #sp-l1 { right: 192px; width: 1200px; top: 830px; font-size: 72px; }
+  </style>
+  <div id="root" data-composition-id="spine" data-width="1920" data-height="1080">
+    <div id="sp-sky-night" class="layer"></div>
+    <div id="sp-sky-pre" class="layer"></div>
+    <div id="sp-sky-dawn" class="layer"></div>
+    <div id="sp-sun"></div>
+
+    <svg id="sp-dunes" class="clip" data-start="5" data-duration="10.7" viewBox="0 0 1920 110" preserveAspectRatio="none" data-layout-ignore>
+      <g id="sp-dunes-g">
+        <path d="M1920 102 C1780 70 1700 40 1580 52 C1450 64 1400 96 1280 88 C1160 80 1110 30 980 26 C860 22 800 84 660 90 C540 95 470 58 360 50 C250 42 150 80 0 96 L0 110 L1920 110 Z" fill="#241910"/>
+      </g>
+    </svg>
+
+    <div id="sp-p1" class="sp-photo clip" data-start="15" data-duration="6.7">
+      <div id="sp-p1w" class="wipe"><img id="sp-p1i" src="assets/img/f15.jpg" alt="RSAF F-15" data-var-src="photoF15" /></div>
+    </div>
+    <div id="sp-p2" class="sp-photo clip" data-start="21" data-duration="6.2">
+      <div id="sp-p2w" class="wipe"><img id="sp-p2i" src="assets/img/typhoon.jpg" alt="RSAF Typhoon" data-var-src="photoTyphoon" /></div>
+    </div>
+    <div id="sp-p3" class="sp-photo clip" data-start="26.5" data-duration="3.75">
+      <div id="sp-p3w" class="wipe"><img id="sp-p3i" src="assets/img/f15sa.jpg" alt="RSAF F-15SA" data-var-src="photoF15SA" /></div>
+    </div>
+
+    <div id="sp-land"></div>
+    <div id="sp-land-warm"></div>
+    <div id="sp-horizon"></div>
+
+    <div id="sp-clock" data-layout-allow-overflow>
+      <div id="sp-c1" class="slot"><div class="strip" data-layout-ignore><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+      <div id="sp-c2" class="slot"><div class="strip" data-layout-ignore><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+      <div id="sp-colon">:</div>
+      <div id="sp-c3" class="slot"><div class="strip" data-layout-ignore><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+      <div id="sp-c4" class="slot"><div class="strip" data-layout-ignore><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div></div>
+    </div>
+
+    <div id="sp-l1" class="sp-line clip" data-start="0" data-duration="5"><span class="in" data-var-text="line1">قبل الفجر يبدأ كل شيء</span></div>
+    <div id="sp-l2" class="sp-line clip" data-start="5.5" data-duration="4.5"><span class="in" data-var-text="line2">الجذور: عشرينيات القرن الماضي</span></div>
+    <div id="sp-l3" class="sp-line clip" data-start="10.4" data-duration="4.6"><span class="in" data-var-text="line3">التأسيس الحديث للقوات الجوية</span></div>
+    <div id="sp-l4" class="sp-line clip" data-start="15.5" data-duration="5.5"><span class="in" data-var-text="line4">وصول أولى طائرات F-15</span></div>
+    <div id="sp-l5" class="sp-line clip" data-start="21.5" data-duration="5"><span class="in" data-var-text="line5">يوروفايتر تايفون تنضم للأسطول</span></div>
+    <div id="sp-l6" class="sp-line clip" data-start="27" data-duration="5"><span class="in" data-var-text="line6">F-15SA النسر السعودي المتقدم</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const strip = (n) => "#sp-c" + n + " .strip";
+    // set a digit without animation
+    const setD = (n, d) => tl.set(strip(n), { yPercent: -10 * d }, 0);
+    // roll a digit
+    const roll = (n, d, at) => tl.to(strip(n), { yPercent: -10 * d, duration: 14 / 30, ease: "power2.inOut" }, at + (4 - n) * (3 / 30));
+    const year = (digits, at) => digits.forEach((d, i) => roll(i + 1, d, at));
+
+    // S1 — 04:30
+    setD(1, 0); setD(2, 4); setD(3, 3); setD(4, 0);
+    tl.fromTo("#sp-clock", { scale: 1, x: 0, y: 0 }, { scale: 1, x: 0, y: 0, duration: 0.01 }, 0);
+    [1, 2, 3, 4].forEach((s) => {
+      tl.to("#sp-colon", { opacity: 0.2, duration: 0.05 }, s - 0.5);
+      tl.to("#sp-colon", { opacity: 1, duration: 0.05 }, s);
+    });
+    // line wipes (right to left reveal)
+    const lineIn = (id, at) => tl.fromTo(id + " .in", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 18 / 30, ease: "power3.out" }, at);
+    lineIn("#sp-l1", 0.15);
+
+    // S2 — clock becomes the year counter: 1920
+    tl.to("#sp-colon", { opacity: 0, duration: 0.25, ease: "power2.in" }, 5.0);
+    tl.to(["#sp-c1", "#sp-c2"], { x: "0.35em", duration: 0.5, ease: "power3.inOut" }, 5.05);
+    tl.to("#sp-clock", { scale: 0.6, y: 228, duration: 0.8, ease: "power3.inOut" }, 5.0);
+    year([1, 9, 2, 0], 5.0);
+    tl.fromTo("#sp-dunes-g", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.out" }, 5.2);
+    lineIn("#sp-l2", 5.6);
+
+    // S3 — 1950, first light
+    year([1, 9, 5, 0], 10.0);
+    tl.to("#sp-sky-pre", { opacity: 0.45, duration: 2.4, ease: "sine.inOut" }, 7.4);
+    tl.to("#sp-sky-pre", { opacity: 1, duration: 2.0, ease: "sine.inOut" }, 10.0);
+    lineIn("#sp-l3", 10.45);
+
+    // S4 — 1982, F-15
+    const wipeIn = (w, img, at, dur) => {
+      tl.fromTo(w, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 20 / 30, ease: "expo.inOut" }, at);
+      tl.fromTo(img, { scale: 1.0 }, { scale: 1.05, duration: dur, ease: "none" }, at);
+    };
+    wipeIn("#sp-p1w", "#sp-p1i", 15.0, 6.7);
+    year([1, 9, 8, 2], 15.1);
+    lineIn("#sp-l4", 15.55);
+
+    // S5 — 2009, Typhoon
+    wipeIn("#sp-p2w", "#sp-p2i", 21.0, 6.2);
+    year([2, 0, 0, 9], 21.1);
+    lineIn("#sp-l5", 21.55);
+
+    // S6 — 2016, F-15SA, then the dawn breaks
+    tl.set("#sp-sky-dawn", { opacity: 1 }, 26.5);
+    wipeIn("#sp-p3w", "#sp-p3i", 26.5, 3.75);
+    year([2, 0, 1, 6], 26.6);
+    lineIn("#sp-l6", 27.05);
+    tl.to("#sp-p3w", { clipPath: "inset(0% 100% 0% 0%)", duration: 22 / 30, ease: "expo.inOut" }, 29.5);
+    tl.fromTo("#sp-sun", { y: 0 }, { y: -175, duration: 2.2, ease: "power2.out" }, 29.6);
+    tl.to("#sp-land-warm", { opacity: 1, duration: 2.0, ease: "sine.inOut" }, 29.5);
+    tl.to("#sp-horizon", { opacity: 0.6, duration: 1.0 }, 29.5);
+
+    window.__timelines["spine"] = tl;
+  </script>
+</template>

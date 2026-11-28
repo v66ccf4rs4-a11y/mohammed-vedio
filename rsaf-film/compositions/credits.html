@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #160F09; color: #E9DCC6; font-family: "Inter", sans-serif; }
+    #cr-head { position: absolute; left: 192px; top: 120px; font-size: 40px; font-weight: 700; color: #F7F1E6; }
+    #cr-list { position: absolute; left: 192px; top: 200px; width: 1536px; font-size: 28px; line-height: 1.5; }
+    #cr-note { position: absolute; left: 192px; bottom: 110px; width: 1536px; font-size: 28px; color: #B8A98F; }
+  </style>
+  <div id="root" data-composition-id="credits" data-width="1920" data-height="1080">
+    <div id="cr-head">Credits</div>
+    <div id="cr-list"><!--CREDITS--></div>
+    <div id="cr-note">A tribute film. Not an official production of the Royal Saudi Air Force.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cr-list", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+    window.__timelines["credits"] = tl;
+  </script>
+</template>
