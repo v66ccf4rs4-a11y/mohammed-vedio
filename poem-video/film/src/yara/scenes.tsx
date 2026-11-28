@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, random } from "remotion";
-import { NASKH, SANS, CHANNEL } from "../theme";
+import { NASKH, SANS, YARA_CHANNEL as CHANNEL } from "../theme";
 import { prog } from "../time";
 import { Glow, HairRain, Y, hairD, win } from "./kit";
 

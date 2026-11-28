@@ -11,7 +11,8 @@ export const INTRO = 5;
 export const VOICE_LEN = 192.9;
 export const OUTRO = 7;
 export const TOTAL = INTRO + VOICE_LEN + OUTRO;
-export const CHANNEL = "ساره سعود";
+export const CHANNEL = "ساره سعود"; // «تأملات»
+export const YARA_CHANNEL = "محمد العمري";
 export const TITLE = "تأملات";
 export const POET = "زكي آل علي";
 
