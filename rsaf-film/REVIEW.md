@@ -16,9 +16,13 @@ roots in the 1920s; modern founding 1950; first F-15C/D deliveries 1982 (GlobalS
 - Frames looked at: hook, every year beat, every Hawks cut, smoke, claim, end title, credits, phone sheet.
 - Music drop measured at 62.645 s in the file (RMS jump −46 → −18 dB) and placed on 32.0 s; Hawks cuts sit on the track's measured beats (~110 BPM). Jet sounds are placed so their measured peaks land on each photo wipe. **The sound was measured, not heard.** Rendered mix: −17.9 LUFS integrated, true peak −2.3 dBTP, no clipping (slightly under the −16 to −14 social target).
 
+## Round 2 — «كل شي سعودي» (user request)
+- Photos now taken in Saudi Arabia: F-15 during Desert Shield; Typhoon at the 95th Saudi National Day display (Vision 2030 livery, crowd in thobes); F-15SA escort over Riyadh (May 2025, wing of the escorted plane cropped out with object-position).
+- Hawks: green and white smoke only. Shots 1–2 are close crops of the Thumamah photo and the green-smoke climb (no free Saudi-located alternatives found). The location of Meshari Alawfi's photos is not stated ("inside and outside Saudi Arabia").
+- Saudi musical character: real Arabic drums ("arab-drums-5", xserra, CC BY 4.0) layered over the orchestra from the Hawks drop (rate 1.008 to lock 109.1 → 110 BPM), plus one drum hit on each year change in the spine.
+
 ## Weakest shot / with more time
 - 10–15 s (1950) is the quietest shot: only the sky lifts and the digits roll. A period photo of the early RSAF would make it stronger (none with a clear free licence was found).
-- First Hawks photo (33 s) shows a display with red smoke as well (a real Saudi Hawks display, likely for a guest nation's flag); a pure green-and-white one would match better. The candidate "Saudi Hawks formation.JPG" has an unclear author, so it was not used.
 - Lines in the land band are 54 px: readable on a phone but small.
 
 ## Licences to respect when sharing
