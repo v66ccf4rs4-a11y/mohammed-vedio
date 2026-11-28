@@ -12,8 +12,8 @@ export const VOICE_LEN = 192.9;
 export const OUTRO = 7;
 export const TOTAL = INTRO + VOICE_LEN + OUTRO;
 export const CHANNEL = "محمد العمري";
-export const TITLE = "هذا التراب";
-export const POET = ""; // fill in when the user supplies it
+export const TITLE = "تأملات";
+export const POET = "زكي آل علي";
 
 export const C = { ivory: "#f4ead6", amber: "#d9a95b", ink: "#0b0806" };
 export const NASKH = "Amiri, serif";
