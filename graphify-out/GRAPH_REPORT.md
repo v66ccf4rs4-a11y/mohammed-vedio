@@ -1,26 +1,27 @@
 # Graph Report - mohammed-vedio  (2026-11-29)
 
 ## Corpus Check
-- 72 files · ~90,676 words
+- 78 files · ~93,579 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: .svrun 3, .svs 2, .svml 1)
+- Unclassified: 10 file(s) not represented in the graph (top: (none) 4, .svrun 3, .svs 2)
 
 ## Summary
-- 535 nodes · 831 edges · 70 communities (65 shown, 5 thin omitted)
+- 576 nodes · 872 edges · 70 communities (66 shown, 4 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d982215c`
+- Built from commit: `6ad1f5bc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Directing generated video
 - Podcast and interview image direction examples
-- Installations, updates and reuse
+- Configure the Runtime Profile
 - Find Skills
 - Choose and connect model services
+- playbooks/index.md
 - Caption craft
 - Planning, Builds, and Results
 - Drawing a component
@@ -47,7 +48,7 @@
 - Reviewing the production
 - Runs, Targets and reuse
 - Make a component useful in Studio
-- brief.md
+- Agent Reach
 - Material-led pictures and B-roll
 - Street interview
 - Production playbooks
@@ -67,15 +68,15 @@
 - Two-person podcast
 - Place sound through Audio Track
 - Capturing websites and authored HTML
-- prompt-kits.md
+- Installations, updates and reuse
 - Composition and rendering
 - Inspect the current picture
 - Reading and writing Source syntax
 - Choose and compose picture and sound
 - CLAUDE.md
-- Reference relationships
+- Transforming a reference into a target
 - Directing motion graphics
-- UGC and talking-head performance
+- تحليل فيديوهات الأدوات (5 فيديوهات)
 - Preparing generated images
 - Downloading a video from a link
 - Place pictures through Visual Track
@@ -87,15 +88,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `Planning, Builds, and Results` - 11 edges
-2. `Directing generated images` - 10 edges
-3. `Directing generated video` - 10 edges
-4. `Voice and performance` - 10 edges
-5. `Work in Studio` - 10 edges
-6. `Writing a project Track` - 10 edges
-7. `Local tools and Managed Programs` - 9 edges
-8. `Choose and connect model services` - 9 edges
-9. `Presenter-led visual explainers` - 9 edges
-10. `Preparing media for a production` - 9 edges
+2. `Agent Reach` - 10 edges
+3. `Agent Reach` - 10 edges
+4. `Directing generated video` - 10 edges
+5. `Directing generated images` - 10 edges
+6. `Voice and performance` - 10 edges
+7. `Work in Studio` - 10 edges
+8. `Writing a project Track` - 10 edges
+9. `Local tools and Managed Programs` - 9 edges
+10. `Presenter-led visual explainers` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `A working drawing function` --references--> `renderCard()`  [INFERRED]
@@ -104,19 +105,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (70 total, 5 thin omitted)
+## Communities (70 total, 4 thin omitted)
 
 ### Community 1 - "Directing generated video"
-Cohesion: 0.11
-Nodes (17): Keep media dependencies shallow and useful, "Make this with my face", Preserve the role, then recreate the form, Reshape an event from footage, Transforming a reference into a target, Treat generation as ordinary production, "Use my product", Choose the generation relationship (+9 more)
+Cohesion: 0.20
+Nodes (10): Choose the generation relationship, Direct camera and cuts as part of the passage, Direct the reason for an action, Directing generated video, Give each input its own responsibility, Give restraint an expressive purpose, Ground actions in the generated scene, Let footage carry temporal behavior that matters (+2 more)
 
 ### Community 2 - "Podcast and interview image direction examples"
 Cohesion: 0.12
 Nodes (17): Company reception selfie, Guest close view, Interviewer close view, Low-angle study scene, Main host: establish a person and a place together, Main host holding the product, Main host in everyday life, Optional split-screen opening (+9 more)
 
-### Community 3 - "Installations, updates and reuse"
-Cohesion: 0.12
-Nodes (16): Check and update the relevant installation, Find the installation already available, Install the executable package, Installations, updates and reuse, Keep three lifecycles separate, Let the installation channel own updates, Project changes and execution code, Reuse what already serves the production (+8 more)
+### Community 3 - "Configure the Runtime Profile"
+Cohesion: 0.14
+Nodes (13): Brief and Treatment, Brief preserves user authority, Keep one formal Script, Revise the owner of the changed fact, Treatment is the director's answer, Ask each command for the fact it owns, Configure the Runtime Profile, Connect Model, capability, Need and Endpoint (+5 more)
 
 ### Community 4 - "Find Skills"
 Cohesion: 0.14
@@ -125,6 +126,10 @@ Nodes (13): Common Skill Categories, Find Skills, How to Help Users Find Skills,
 ### Community 5 - "Choose and connect model services"
 Cohesion: 0.17
 Nodes (12): Choose and connect model services, Choose the practical capability path with the user, Configure, authorize and route the selected implementation, Connect a service the user brings, Connect HypiHub through its default integration, Decide what actually needs changing, Diagnose the actual connection, Establish the service and intended operation (+4 more)
+
+### Community 6 - "playbooks/index.md"
+Cohesion: 0.15
+Nodes (12): Carry the shared world into motion, Give each new picture the references it needs, Let one picture open another view, Reference relationships, Let speech and graphics do different work, One useful image can carry the whole performance, UGC and talking-head performance, Use the tested Speaker Kit when its shape fits (+4 more)
 
 ### Community 7 - "Caption craft"
 Cohesion: 0.18
@@ -175,11 +180,11 @@ Cohesion: 0.25
 Nodes (8): Drafts and Results are different things, Establish the project boundary, Give each document one job, Hand over an editable production, Keep reference truth and target truth separate, Keep review notes with the work, Project files, Resume from present facts
 
 ### Community 19 - "Image direction examples"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Clean Girl in a Korean cafe, Coquette girl in a bay-window bedroom, Goth girl outside a Korean cafe, Harajuku Decora girl outside a fashion shop, Image direction examples, Japanese sailor on an apartment balcony, Streetwear guy beside a basketball court
 
 ### Community 20 - "Narration-led work"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (7): Build visual evidence, not noun illustration, Direct one spoken spine and many visual answers, Give the complete canvas and soundtrack continuity, Keep the narrator one person across the work, Narration-led work, Recognize the organizing relationship, Review whether the pictures earn the narration
 
 ### Community 21 - "Designing a good component"
@@ -230,9 +235,9 @@ Nodes (7): Choose what the replacement supplies, Generate material while composi
 Cohesion: 0.29
 Nodes (7): Choose useful Items and lanes, Connect the picture to the Item, Expose decisions, not implementation debris, Keep Track-owned rules in the Inspector, Load it with the project package, Make a component useful in Studio, Preserve the timing decision through editing
 
-### Community 33 - "brief.md"
-Cohesion: 0.33
-Nodes (5): Brief and Treatment, Brief preserves user authority, Keep one formal Script, Revise the owner of the changed fact, Treatment is the director's answer
+### Community 33 - "Agent Reach"
+Cohesion: 0.06
+Nodes (30): 三层说明, 本版渠道, 能力边界 / Capability scope, 维护, 专用浏览器, 会话与专用浏览器, 平台差异, 自动复用已有登录 (+22 more)
 
 ### Community 34 - "Material-led pictures and B-roll"
 Cohesion: 0.33
@@ -310,9 +315,9 @@ Nodes (5): Generate speech, sound effects and music (`@hypit/noiz-audio`), Keep 
 Cohesion: 0.40
 Nodes (5): Browser and recording choices, Capturing websites and authored HTML, Place the captured material, Save a page or region, Use ordinary page interactions
 
-### Community 53 - "prompt-kits.md"
-Cohesion: 0.40
-Nodes (4): Choose an existing treatment by its relationship, Choosing and authoring Prompt Kits, Declare the reusable text program, Render it in an Author Source
+### Community 53 - "Installations, updates and reuse"
+Cohesion: 0.25
+Nodes (8): Check and update the relevant installation, Find the installation already available, Install the executable package, Installations, updates and reuse, Keep three lifecycles separate, Let the installation channel own updates, Project changes and execution code, Reuse what already serves the production
 
 ### Community 54 - "Composition and rendering"
 Cohesion: 0.40
@@ -330,17 +335,17 @@ Nodes (5): Braces connect values, Reading and writing Source syntax, Recipes are
 Cohesion: 0.40
 Nodes (5): Assemble the intended film, Choose and compose picture and sound, Choose by relationship, Let shared behavior determine scope, Use synchronized media through independent occurrences
 
-### Community 59 - "Reference relationships"
-Cohesion: 0.50
-Nodes (4): Carry the shared world into motion, Give each new picture the references it needs, Let one picture open another view, Reference relationships
+### Community 59 - "Transforming a reference into a target"
+Cohesion: 0.29
+Nodes (7): Keep media dependencies shallow and useful, "Make this with my face", Preserve the role, then recreate the form, Reshape an event from footage, Transforming a reference into a target, Treat generation as ordinary production, "Use my product"
 
 ### Community 60 - "Directing motion graphics"
 Cohesion: 0.50
 Nodes (4): Direct the change, not just the entrance, Directing motion graphics, Give events and movement different jobs, Make the motion belong to one visual language
 
-### Community 61 - "UGC and talking-head performance"
-Cohesion: 0.50
-Nodes (4): Let speech and graphics do different work, One useful image can carry the whole performance, UGC and talking-head performance, Use the tested Speaker Kit when its shape fits
+### Community 61 - "تحليل فيديوهات الأدوات (5 فيديوهات)"
+Cohesion: 0.33
+Nodes (5): التغييرات التي تحتاج موافقتك, القرار لكل أداة, تحليل فيديوهات الأدوات (5 فيديوهات), سير عمل المونتاج (من فيديو 3), ملخص كل فيديو
 
 ### Community 62 - "Preparing generated images"
 Cohesion: 0.50
@@ -368,23 +373,23 @@ Nodes (3): Construct the program Timeline, Let resolved material determine durat
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `@playwright/mcp`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 390 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 421 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Podcast and interview image direction examples` connect `Podcast and interview image direction examples` to `playbooks/index.md`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+  _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **What connects `@playwright/mcp` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Directing generated video` be split into smaller, more focused modules?**
-  _Cohesion score 0.11029411764705882 - nodes in this community are weakly interconnected._
-- **Why does `Choose and connect model services` connect `Choose and connect model services` to `production/index.md`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `Podcast and interview image direction examples` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+- **Why does `Choose and connect model services` connect `Choose and connect model services` to `production/index.md`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Should `Configure the Runtime Profile` be split into smaller, more focused modules?**
+  _Cohesion score 0.14102564102564102 - nodes in this community are weakly interconnected._
 - **Why does `Planning, Builds, and Results` connect `Planning, Builds, and Results` to `production/index.md`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
-- **Should `Installations, updates and reuse` be split into smaller, more focused modules?**
-  _Cohesion score 0.11666666666666667 - nodes in this community are weakly interconnected._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Should `Find Skills` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

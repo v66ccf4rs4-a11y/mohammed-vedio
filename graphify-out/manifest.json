@@ -1,8 +1,8 @@
 {
   ".claude/settings.json": {
-    "mtime": 1795962809.5770876,
-    "seen": 1795963259.3790412,
-    "ast_hash": "f6a08b575c237d2ab8bd0001f2c85000",
+    "mtime": 1795964987.2529762,
+    "seen": 1795965048.62849,
+    "ast_hash": "791982e0cdd18956126d0d878fa8281f",
     "semantic_hash": ""
   },
   ".claude/skills/hypit/agents/openai.yaml": {
@@ -414,9 +414,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1795962809.580826,
-    "seen": 1795963259.3791423,
-    "ast_hash": "280fa6c614693d2c58a8be82ff96eb22",
+    "mtime": 1795965003.6921494,
+    "seen": 1795965048.6285882,
+    "ast_hash": "7afb065a436b39e56878f8c5e1380a89",
     "semantic_hash": ""
   },
   "README.md": {
@@ -429,6 +429,42 @@
     "mtime": 1795963254.175138,
     "seen": 1795963259.3791442,
     "ast_hash": "0db14c01e03b7c1d5423d5d46cab358c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agent-reach/SKILL.md": {
+    "mtime": 1795964987.6401484,
+    "seen": 1795965048.6285071,
+    "ast_hash": "81c7d9f33f5c7eb6a3f9d88e9b5e7636",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agent-reach/SKILL_en.md": {
+    "mtime": 1795964987.6465833,
+    "seen": 1795965048.6285086,
+    "ast_hash": "cdfdb4cf3281d4ae7790c242cd8df8e1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agent-reach/references/capabilities.md": {
+    "mtime": 1795964987.64701,
+    "seen": 1795965048.6285098,
+    "ast_hash": "41be19c875f660034b6b2514e700b006",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agent-reach/references/maintenance.md": {
+    "mtime": 1795964987.6474233,
+    "seen": 1795965048.6285107,
+    "ast_hash": "847ce904de42df8d7b4a00b36db19de6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/agent-reach/references/sessions.md": {
+    "mtime": 1795964987.6475666,
+    "seen": 1795965048.6285117,
+    "ast_hash": "4f488953c30193d875248eddc779b123",
+    "semantic_hash": ""
+  },
+  "docs/video-tools-analysis.md": {
+    "mtime": 1795965006.2721496,
+    "seen": 1795965048.6285906,
+    "ast_hash": "c9ccaac6c05921e2bd342776cd6c0d28",
     "semantic_hash": ""
   }
 }

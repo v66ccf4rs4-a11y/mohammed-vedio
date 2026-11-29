@@ -25,9 +25,9 @@
 | Whisper | ثُبّت | `faster-whisper` (pip)، واستُخدم في تفريغ هذه الفيديوهات |
 | yt-dlp | ثُبّت | pip، لتحميل الفيديوهات المرجعية |
 | مجلدات العمل | أُنشئت | `videos/raw` و`videos/references` و`videos/final`، وملفات الفيديو مستثناة من git |
-| Lemo OpusCar (`lemomo-ai/lemo-opuscar`) | بانتظار موافقتك | plugin فيه 99 أسلوب أفلام مصنوعة بالكود. نتيجة SkillSpector: MEDIUM. السطر الذي نبّه عليه سليم، فهو يعيد بناء venv معطوبة. |
-| Ponytail (`DietrichGebert/ponytail`) | بانتظار موافقتك | plugin يقلل التكلفة بإجبار الحل الأبسط. SkillSpector أعطاه CRITICAL، لكن كل التنبيهات في benchmarks/tests، أو بسبب webhook اختياري فارغ افتراضيًا. الـ hooks تكتب ملف CSV محليًا فقط. |
-| Agent-Reach (`Panniantong/Agent-Reach`) | بانتظار موافقتك | قراءة فقط من X وReddit وLinkedIn وInstagram وYouTube. المهارة: SAFE. تحذير: حزمة `agent-reach` على PyPI لمطوّر آخر، والتثبيت الصحيح بالأمر `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip`. يستخدم جلسات متصفحك، فاستخدم حسابًا ثانويًا. |
+| Lemo OpusCar (`lemomo-ai/lemo-opuscar`) | ✅ مُفعّل | plugin فيه 99 أسلوب أفلام مصنوعة بالكود. نتيجة SkillSpector: MEDIUM. السطر الذي نبّه عليه سليم، فهو يعيد بناء venv معطوبة. |
+| Ponytail (`DietrichGebert/ponytail`) | ✅ مُفعّل | plugin يقلل التكلفة بإجبار الحل الأبسط. SkillSpector أعطاه CRITICAL، لكن كل التنبيهات في benchmarks/tests، أو بسبب webhook اختياري فارغ افتراضيًا. الـ hooks تكتب ملف CSV محليًا فقط. |
+| Agent-Reach (`Panniantong/Agent-Reach`) | ✅ مثبت | قراءة فقط من X وReddit وLinkedIn وInstagram وYouTube. المهارة: SAFE. تحذير: حزمة `agent-reach` على PyPI لمطوّر آخر، والتثبيت الصحيح بالأمر `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip`. يستخدم جلسات متصفحك، فاستخدم حسابًا ثانويًا. |
 | FreeLLMAPI | تخطيته | يوجّه الطلبات إلى نماذج مجانية من مزودين آخرين، ويحتاج مفاتيح مزودين كثيرة، وهو "للتجربة الشخصية فقط". لا يخدم Claude Code مباشرة. |
 | أداة CapCut (فيديو 1) | لم تُحدَّد | الفيديو لم يذكر اسمها. أقرب البدائل: `JmsLdrn/capcut-mcp` و`mrbuslov/capcut-ai-editor`. تحتاج تطبيق CapCut على جهازك، فلا تعمل في السحابة. |
 | video-effects `/effects` (فيديو 4) | لم يُعثر عليها | لا يوجد مستودع عام بهذا الاسم. يمكن صنع نفس المؤثرات بـ HyperFrames المثبت. |

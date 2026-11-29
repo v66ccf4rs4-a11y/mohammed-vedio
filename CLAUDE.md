@@ -8,6 +8,10 @@
   - HyperFrames — video from HTML (`npx hyperframes`, needs Node 22+ and FFmpeg)
   - humanizer — removes signs of AI writing
   - linkedin-agent — 11 LinkedIn skills (posts, comments, profile, plan)
+  - Lemo OpusCar (`lemomo-ai/lemo-opuscar`) — 99 code-rendered film styles
+  - Ponytail (`DietrichGebert/ponytail`) — simplest-solution mode, cuts token cost
+- **Video toolchain**: FFmpeg, faster-whisper (transcripts/captions), yt-dlp (reference downloads), HyperFrames. Work folders: `videos/raw`, `videos/references`, `videos/final` (media is git-ignored). See `docs/video-tools-analysis.md`.
+- **Agent-Reach** (`.claude/skills/agent-reach`, CLI `agent-reach`) — read-only access to X, Reddit, LinkedIn, Instagram, YouTube. Install with `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` (the PyPI `agent-reach` is a different project).
 - **Project skills** (`.claude/skills/`): find-skills, hypit (video from a reference; CLI `hypit`), graphify (codebase knowledge graph; CLI `graphify`).
 - **Remotion skills** — synced from the claude.ai account.
 - **MCP servers** (`.mcp.json`): Playwright and Chrome DevTools (headless browser automation and debugging), Context7 (up-to-date library docs; no key needed).

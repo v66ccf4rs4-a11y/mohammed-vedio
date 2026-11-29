@@ -6,7 +6,9 @@
     "hyperframes@hyperframes": true,
     "frontend-design@anthropic-plugin-directory": true,
     "humanizer@humanizer": true,
-    "linkedin-agent@linkedin-agent-skill": true
+    "linkedin-agent@linkedin-agent-skill": true,
+    "lemo-opuscar@lemolab": true,
+    "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
     "superpowers-dev": {
@@ -43,6 +45,18 @@
       "source": {
         "source": "github",
         "repo": "Jakeschincariol/linkedin-agent-skill"
+      }
+    },
+    "lemolab": {
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
       }
     }
   },
