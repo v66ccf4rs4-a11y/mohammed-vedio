@@ -36,11 +36,15 @@
         font-size: 96px; line-height: 1.55; color: var(--ink);
         text-shadow: 0 0 40px rgba(214,160,90,.35), 0 4px 18px rgba(0,0,0,.6); }
       .w { display: inline-block; opacity: 0; }
+      #credit { position: absolute; top: 640px; left: 140px; width: 800px; text-align: center; direction: rtl; }
+      #credit-k { font-family: var(--font-label); font-weight: 700; font-size: 44px; color: var(--gold); opacity: 0; }
+      #credit-n { font-family: var(--font-display); font-weight: 700; font-size: 132px; line-height: 1.5; color: var(--ink);
+        text-shadow: 0 0 40px rgba(214,160,90,.45), 0 4px 18px rgba(0,0,0,.6); opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1080" data-height="1920">
-      <div id="bg" class="clip" data-start="0" data-duration="42" data-track-index="0" data-track-kind="graphics">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="46" data-track-index="0" data-track-kind="graphics">
         <div id="glow2"></div>
         <div id="glow"></div>
       <i class="dot" id="d0" style="left:350px;top:549px;width:4.6px;height:4.6px;opacity:0.18"></i>
@@ -91,7 +95,7 @@
       <i class="dot" id="d45" style="left:834px;top:1138px;width:4.2px;height:4.2px;opacity:0.45"></i>
         <div id="vignette"></div>
       </div>
-      <div id="frame" class="clip" data-start="0" data-duration="42" data-track-index="1" data-track-kind="graphics">
+      <div id="frame" class="clip" data-start="0" data-duration="46" data-track-index="1" data-track-kind="graphics">
         <div id="label">لا تعاتبني على الصمت</div>
         <div id="rule-top" class="rule"></div>
         <div id="rule-bot" class="rule"></div>
@@ -102,60 +106,64 @@
       <p id="l3" class="clip verse" data-start="19.0" data-duration="4.8" data-track-index="3"><span class="w" id="w3_0">شلت</span> <span class="w" id="w3_1">في</span> <span class="w" id="w3_2">قلبي</span> <span class="w" id="w3_3">مداراة</span> <span class="w" id="w3_4">و</span> <span class="w" id="w3_5">أحباب</span> <span class="w" id="w3_6">و</span> <span class="w" id="w3_7">عنا</span></p>
       <p id="l4" class="clip verse" data-start="23.2" data-duration="7.9" data-track-index="2"><span class="w" id="w4_0">كنت</span> <span class="w" id="w4_1">واهم</span> <span class="w" id="w4_2">يوم</span> <span class="w" id="w4_3">أقول</span> <span class="w" id="w4_4">إنها</span> <span class="w" id="w4_5">شده</span> <span class="w" id="w4_6">وتزول</span></p>
       <p id="l5" class="clip verse" data-start="30.5" data-duration="10.7" data-track-index="3"><span class="w" id="w5_0">الهنا</span> <span class="w" id="w5_1">هناك</span> <span class="w" id="w5_2">متراكي</span> <span class="w" id="w5_3">..</span> <span class="w" id="w5_4">وأنا</span> <span class="w" id="w5_5">واقف</span> <span class="w" id="w5_6">هنا</span></p>
-      <audio id="poem" class="clip" src="assets/poem.mp3" data-start="0" data-duration="42" data-track-index="4"></audio>
+      <div id="credit" class="clip" data-start="40.8" data-duration="5.2" data-track-index="2">
+        <div id="credit-k">صوت</div>
+        <div id="credit-n">محمد العمري</div>
+      </div>
+      <audio id="poem" class="clip" src="assets/poem.mp3" data-start="0" data-duration="42.4" data-track-index="4"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#glow", { x: -60, y: 0, scale: 0.9 }, { x: 80, y: 120, scale: 1.15, duration: 42, ease: "sine.inOut" }, 0);
-      tl.fromTo("#glow2", { x: 0, scale: 1 }, { x: -200, scale: 1.2, duration: 42, ease: "sine.inOut" }, 0);
+      tl.fromTo("#glow", { x: -60, y: 0, scale: 0.9 }, { x: 80, y: 120, scale: 1.15, duration: 46, ease: "sine.inOut" }, 0);
+      tl.fromTo("#glow2", { x: 0, scale: 1 }, { x: -200, scale: 1.2, duration: 46, ease: "sine.inOut" }, 0);
       tl.fromTo(".rule", { scaleX: 0.2, opacity: 0.4 }, { scaleX: 1, opacity: 1, duration: 2.5, ease: "power2.out" }, 0);
       tl.fromTo("#label", { opacity: 0.85 }, { opacity: 0.85, duration: 0.1 }, 0);
-      tl.to("#d0",{y:-491,x:-16,duration:42,ease:"none"},0);
-      tl.to("#d1",{y:-281,x:-49,duration:42,ease:"none"},0);
-      tl.to("#d2",{y:-532,x:54,duration:42,ease:"none"},0);
-      tl.to("#d3",{y:-636,x:-25,duration:42,ease:"none"},0);
-      tl.to("#d4",{y:-331,x:10,duration:42,ease:"none"},0);
-      tl.to("#d5",{y:-277,x:-35,duration:42,ease:"none"},0);
-      tl.to("#d6",{y:-454,x:-24,duration:42,ease:"none"},0);
-      tl.to("#d7",{y:-486,x:45,duration:42,ease:"none"},0);
-      tl.to("#d8",{y:-438,x:31,duration:42,ease:"none"},0);
-      tl.to("#d9",{y:-594,x:9,duration:42,ease:"none"},0);
-      tl.to("#d10",{y:-511,x:-5,duration:42,ease:"none"},0);
-      tl.to("#d11",{y:-277,x:24,duration:42,ease:"none"},0);
-      tl.to("#d12",{y:-424,x:20,duration:42,ease:"none"},0);
-      tl.to("#d13",{y:-277,x:32,duration:42,ease:"none"},0);
-      tl.to("#d14",{y:-286,x:-6,duration:42,ease:"none"},0);
-      tl.to("#d15",{y:-375,x:-10,duration:42,ease:"none"},0);
-      tl.to("#d16",{y:-329,x:-32,duration:42,ease:"none"},0);
-      tl.to("#d17",{y:-252,x:-10,duration:42,ease:"none"},0);
-      tl.to("#d18",{y:-482,x:14,duration:42,ease:"none"},0);
-      tl.to("#d19",{y:-644,x:36,duration:42,ease:"none"},0);
-      tl.to("#d20",{y:-278,x:-52,duration:42,ease:"none"},0);
-      tl.to("#d21",{y:-250,x:-42,duration:42,ease:"none"},0);
-      tl.to("#d22",{y:-526,x:-42,duration:42,ease:"none"},0);
-      tl.to("#d23",{y:-632,x:59,duration:42,ease:"none"},0);
-      tl.to("#d24",{y:-404,x:-28,duration:42,ease:"none"},0);
-      tl.to("#d25",{y:-488,x:-42,duration:42,ease:"none"},0);
-      tl.to("#d26",{y:-638,x:24,duration:42,ease:"none"},0);
-      tl.to("#d27",{y:-490,x:33,duration:42,ease:"none"},0);
-      tl.to("#d28",{y:-634,x:37,duration:42,ease:"none"},0);
-      tl.to("#d29",{y:-410,x:-57,duration:42,ease:"none"},0);
-      tl.to("#d30",{y:-680,x:-6,duration:42,ease:"none"},0);
-      tl.to("#d31",{y:-349,x:-33,duration:42,ease:"none"},0);
-      tl.to("#d32",{y:-628,x:-2,duration:42,ease:"none"},0);
-      tl.to("#d33",{y:-659,x:34,duration:42,ease:"none"},0);
-      tl.to("#d34",{y:-400,x:36,duration:42,ease:"none"},0);
-      tl.to("#d35",{y:-576,x:-40,duration:42,ease:"none"},0);
-      tl.to("#d36",{y:-316,x:39,duration:42,ease:"none"},0);
-      tl.to("#d37",{y:-309,x:-58,duration:42,ease:"none"},0);
-      tl.to("#d38",{y:-445,x:45,duration:42,ease:"none"},0);
-      tl.to("#d39",{y:-358,x:10,duration:42,ease:"none"},0);
-      tl.to("#d40",{y:-409,x:-5,duration:42,ease:"none"},0);
-      tl.to("#d41",{y:-476,x:4,duration:42,ease:"none"},0);
-      tl.to("#d42",{y:-252,x:36,duration:42,ease:"none"},0);
-      tl.to("#d43",{y:-397,x:2,duration:42,ease:"none"},0);
-      tl.to("#d44",{y:-362,x:-27,duration:42,ease:"none"},0);
-      tl.to("#d45",{y:-661,x:-7,duration:42,ease:"none"},0);
+      tl.to("#d0",{y:-491,x:-16,duration:46,ease:"none"},0);
+      tl.to("#d1",{y:-281,x:-49,duration:46,ease:"none"},0);
+      tl.to("#d2",{y:-532,x:54,duration:46,ease:"none"},0);
+      tl.to("#d3",{y:-636,x:-25,duration:46,ease:"none"},0);
+      tl.to("#d4",{y:-331,x:10,duration:46,ease:"none"},0);
+      tl.to("#d5",{y:-277,x:-35,duration:46,ease:"none"},0);
+      tl.to("#d6",{y:-454,x:-24,duration:46,ease:"none"},0);
+      tl.to("#d7",{y:-486,x:45,duration:46,ease:"none"},0);
+      tl.to("#d8",{y:-438,x:31,duration:46,ease:"none"},0);
+      tl.to("#d9",{y:-594,x:9,duration:46,ease:"none"},0);
+      tl.to("#d10",{y:-511,x:-5,duration:46,ease:"none"},0);
+      tl.to("#d11",{y:-277,x:24,duration:46,ease:"none"},0);
+      tl.to("#d12",{y:-424,x:20,duration:46,ease:"none"},0);
+      tl.to("#d13",{y:-277,x:32,duration:46,ease:"none"},0);
+      tl.to("#d14",{y:-286,x:-6,duration:46,ease:"none"},0);
+      tl.to("#d15",{y:-375,x:-10,duration:46,ease:"none"},0);
+      tl.to("#d16",{y:-329,x:-32,duration:46,ease:"none"},0);
+      tl.to("#d17",{y:-252,x:-10,duration:46,ease:"none"},0);
+      tl.to("#d18",{y:-482,x:14,duration:46,ease:"none"},0);
+      tl.to("#d19",{y:-644,x:36,duration:46,ease:"none"},0);
+      tl.to("#d20",{y:-278,x:-52,duration:46,ease:"none"},0);
+      tl.to("#d21",{y:-250,x:-42,duration:46,ease:"none"},0);
+      tl.to("#d22",{y:-526,x:-42,duration:46,ease:"none"},0);
+      tl.to("#d23",{y:-632,x:59,duration:46,ease:"none"},0);
+      tl.to("#d24",{y:-404,x:-28,duration:46,ease:"none"},0);
+      tl.to("#d25",{y:-488,x:-42,duration:46,ease:"none"},0);
+      tl.to("#d26",{y:-638,x:24,duration:46,ease:"none"},0);
+      tl.to("#d27",{y:-490,x:33,duration:46,ease:"none"},0);
+      tl.to("#d28",{y:-634,x:37,duration:46,ease:"none"},0);
+      tl.to("#d29",{y:-410,x:-57,duration:46,ease:"none"},0);
+      tl.to("#d30",{y:-680,x:-6,duration:46,ease:"none"},0);
+      tl.to("#d31",{y:-349,x:-33,duration:46,ease:"none"},0);
+      tl.to("#d32",{y:-628,x:-2,duration:46,ease:"none"},0);
+      tl.to("#d33",{y:-659,x:34,duration:46,ease:"none"},0);
+      tl.to("#d34",{y:-400,x:36,duration:46,ease:"none"},0);
+      tl.to("#d35",{y:-576,x:-40,duration:46,ease:"none"},0);
+      tl.to("#d36",{y:-316,x:39,duration:46,ease:"none"},0);
+      tl.to("#d37",{y:-309,x:-58,duration:46,ease:"none"},0);
+      tl.to("#d38",{y:-445,x:45,duration:46,ease:"none"},0);
+      tl.to("#d39",{y:-358,x:10,duration:46,ease:"none"},0);
+      tl.to("#d40",{y:-409,x:-5,duration:46,ease:"none"},0);
+      tl.to("#d41",{y:-476,x:4,duration:46,ease:"none"},0);
+      tl.to("#d42",{y:-252,x:36,duration:46,ease:"none"},0);
+      tl.to("#d43",{y:-397,x:2,duration:46,ease:"none"},0);
+      tl.to("#d44",{y:-362,x:-27,duration:46,ease:"none"},0);
+      tl.to("#d45",{y:-661,x:-7,duration:46,ease:"none"},0);
       tl.fromTo("#w0_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},0);
       tl.fromTo("#w0_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},0.6);
       tl.fromTo("#w0_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},1.2);
@@ -207,6 +215,9 @@
       tl.to("#l5",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},40.6);
       tl.to(["#label", ".rule"], { opacity: 0, duration: 1.2, ease: "power2.in" }, 40.4);
       tl.to("#glow", { opacity: 0.2, duration: 1.4 }, 40.4);
+      tl.fromTo("#credit-k",{opacity:0,y:20},{opacity:1,y:0,duration:1,ease:"power3.out"},41.0);
+      tl.fromTo("#credit-n",{opacity:0,y:30,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:1.4,ease:"power3.out"},41.4);
+      tl.to("#glow",{opacity:0.9,duration:1.5},41.0);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
