@@ -1,0 +1,4 @@
+videos/**/*
+!videos/**/
+!videos/**/.gitkeep
+graphify-out/cache/hook_sessions/
