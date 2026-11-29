@@ -1,0 +1,8 @@
+خمس أدوات — credits
+
+Style: Dark Tech Keynote, from the Lemo-Opuscar library (MIT). Drawing engine adapted from its demo (engine.js).
+Voice: Microsoft Edge neural TTS (edge-tts), voice ar-SA-HamedNeural. Generated speech; check Microsoft's terms before commercial use.
+Fonts (SIL Open Font License 1.1, via Fontsource): Noto Kufi Arabic, Inter, Inter Tight, JetBrains Mono.
+Music and sound effects: synthesised in code for this film (numpy), no samples.
+Tool names shown (Whisper, yt-dlp, Agent-Reach, Ponytail, Lemo OpusCar, Claude) belong to their owners; no logos are used.
+Platform names (X, LinkedIn, Reddit, Instagram) appear as plain text only.

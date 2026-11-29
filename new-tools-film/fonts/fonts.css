@@ -1,0 +1,8 @@
+@font-face{font-family:Kufi;font-weight:500;src:url(noto-kufi-arabic-arabic-500-normal.woff2) format('woff2')}
+@font-face{font-family:Kufi;font-weight:700;src:url(noto-kufi-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:Kufi;font-weight:800;src:url(noto-kufi-arabic-arabic-800-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400 500;src:url(inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600 700;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:InterTight;font-weight:600;src:url(inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:JBMono;font-weight:400;src:url(jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:JBMono;font-weight:500 600;src:url(jetbrains-mono-latin-500-normal.woff2) format('woff2')}
