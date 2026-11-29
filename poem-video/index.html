@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aref Ruqaa"; font-weight: 700; src: url("assets/fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+      :root {
+        --ground: #06080f;
+        --ink: #f4ead7;
+        --gold: #c9a46a;
+        --font-display: "Aref Ruqaa";
+        --font-label: "Reem Kufi";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: radial-gradient(120% 70% at 50% 100%, #1a2236 0%, #0b0f1c 45%, var(--ground) 100%); }
+      #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(214,160,90,.30) 0%, rgba(214,160,90,.08) 40%, transparent 70%); }
+      #glow2 { position: absolute; left: 380px; top: 1150px; width: 900px; height: 900px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(70,100,170,.22) 0%, transparent 65%); }
+      .dot { position: absolute; border-radius: 50%; background: #f1d9ad; box-shadow: 0 0 10px 2px rgba(241,217,173,.5); }
+      #vignette { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 45%, transparent 40%, rgba(0,0,0,.75) 100%); }
+      #label { position: absolute; top: 330px; left: 0; width: 100%; text-align: center; font-family: var(--font-label);
+        font-weight: 700; font-size: 34px; letter-spacing: .02em; color: var(--gold); opacity: .85; }
+      .rule { position: absolute; left: 390px; width: 300px; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent); transform-origin: 50% 50%; }
+      #rule-top { top: 400px; }
+      #rule-bot { top: 1180px; }
+      .verse { position: absolute; top: 560px; left: 150px; width: 620px; height: 520px;
+        display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px 26px;
+        direction: rtl; text-align: center; font-family: var(--font-display); font-weight: 700;
+        font-size: 96px; line-height: 1.55; color: var(--ink);
+        text-shadow: 0 0 40px rgba(214,160,90,.35), 0 4px 18px rgba(0,0,0,.6); }
+      .w { display: inline-block; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="42" data-track-index="0" data-track-kind="graphics">
+        <div id="glow2"></div>
+        <div id="glow"></div>
+      <i class="dot" id="d0" style="left:350px;top:549px;width:4.6px;height:4.6px;opacity:0.18"></i>
+      <i class="dot" id="d1" style="left:63px;top:1137px;width:2.1px;height:2.1px;opacity:0.32"></i>
+      <i class="dot" id="d2" style="left:458px;top:1664px;width:2.5px;height:2.5px;opacity:0.24"></i>
+      <i class="dot" id="d3" style="left:623px;top:955px;width:5.9px;height:5.9px;opacity:0.17"></i>
+      <i class="dot" id="d4" style="left:156px;top:494px;width:3.2px;height:3.2px;opacity:0.48"></i>
+      <i class="dot" id="d5" style="left:690px;top:914px;width:4.2px;height:4.2px;opacity:0.18"></i>
+      <i class="dot" id="d6" style="left:735px;top:1006px;width:3.3px;height:3.3px;opacity:0.38"></i>
+      <i class="dot" id="d7" style="left:858px;top:1453px;width:3.0px;height:3.0px;opacity:0.38"></i>
+      <i class="dot" id="d8" style="left:788px;top:775px;width:5.9px;height:5.9px;opacity:0.20"></i>
+      <i class="dot" id="d9" style="left:164px;top:1107px;width:2.2px;height:2.2px;opacity:0.42"></i>
+      <i class="dot" id="d10" style="left:946px;top:818px;width:4.8px;height:4.8px;opacity:0.39"></i>
+      <i class="dot" id="d11" style="left:907px;top:1859px;width:3.9px;height:3.9px;opacity:0.42"></i>
+      <i class="dot" id="d12" style="left:699px;top:1939px;width:5.3px;height:5.3px;opacity:0.26"></i>
+      <i class="dot" id="d13" style="left:24px;top:1062px;width:2.7px;height:2.7px;opacity:0.20"></i>
+      <i class="dot" id="d14" style="left:140px;top:709px;width:3.6px;height:3.6px;opacity:0.50"></i>
+      <i class="dot" id="d15" style="left:593px;top:1758px;width:5.3px;height:5.3px;opacity:0.50"></i>
+      <i class="dot" id="d16" style="left:387px;top:1759px;width:5.8px;height:5.8px;opacity:0.21"></i>
+      <i class="dot" id="d17" style="left:252px;top:1100px;width:4.4px;height:4.4px;opacity:0.26"></i>
+      <i class="dot" id="d18" style="left:399px;top:1234px;width:5.8px;height:5.8px;opacity:0.43"></i>
+      <i class="dot" id="d19" style="left:730px;top:389px;width:5.6px;height:5.6px;opacity:0.46"></i>
+      <i class="dot" id="d20" style="left:424px;top:958px;width:2.4px;height:2.4px;opacity:0.40"></i>
+      <i class="dot" id="d21" style="left:225px;top:568px;width:3.4px;height:3.4px;opacity:0.17"></i>
+      <i class="dot" id="d22" style="left:110px;top:900px;width:2.1px;height:2.1px;opacity:0.50"></i>
+      <i class="dot" id="d23" style="left:272px;top:873px;width:3.5px;height:3.5px;opacity:0.20"></i>
+      <i class="dot" id="d24" style="left:503px;top:1098px;width:2.3px;height:2.3px;opacity:0.19"></i>
+      <i class="dot" id="d25" style="left:895px;top:566px;width:2.1px;height:2.1px;opacity:0.53"></i>
+      <i class="dot" id="d26" style="left:587px;top:345px;width:4.1px;height:4.1px;opacity:0.54"></i>
+      <i class="dot" id="d27" style="left:282px;top:905px;width:2.7px;height:2.7px;opacity:0.46"></i>
+      <i class="dot" id="d28" style="left:356px;top:668px;width:5.2px;height:5.2px;opacity:0.54"></i>
+      <i class="dot" id="d29" style="left:884px;top:1521px;width:2.9px;height:2.9px;opacity:0.36"></i>
+      <i class="dot" id="d30" style="left:30px;top:761px;width:3.0px;height:3.0px;opacity:0.43"></i>
+      <i class="dot" id="d31" style="left:1012px;top:1930px;width:5.8px;height:5.8px;opacity:0.30"></i>
+      <i class="dot" id="d32" style="left:212px;top:637px;width:4.5px;height:4.5px;opacity:0.51"></i>
+      <i class="dot" id="d33" style="left:705px;top:1619px;width:2.3px;height:2.3px;opacity:0.41"></i>
+      <i class="dot" id="d34" style="left:810px;top:1089px;width:2.7px;height:2.7px;opacity:0.47"></i>
+      <i class="dot" id="d35" style="left:1049px;top:953px;width:3.6px;height:3.6px;opacity:0.53"></i>
+      <i class="dot" id="d36" style="left:137px;top:549px;width:5.6px;height:5.6px;opacity:0.47"></i>
+      <i class="dot" id="d37" style="left:1059px;top:1384px;width:3.4px;height:3.4px;opacity:0.37"></i>
+      <i class="dot" id="d38" style="left:1049px;top:1372px;width:4.1px;height:4.1px;opacity:0.52"></i>
+      <i class="dot" id="d39" style="left:892px;top:648px;width:3.0px;height:3.0px;opacity:0.27"></i>
+      <i class="dot" id="d40" style="left:280px;top:991px;width:2.5px;height:2.5px;opacity:0.51"></i>
+      <i class="dot" id="d41" style="left:630px;top:1792px;width:3.7px;height:3.7px;opacity:0.52"></i>
+      <i class="dot" id="d42" style="left:565px;top:331px;width:3.8px;height:3.8px;opacity:0.22"></i>
+      <i class="dot" id="d43" style="left:186px;top:1081px;width:4.9px;height:4.9px;opacity:0.37"></i>
+      <i class="dot" id="d44" style="left:600px;top:1594px;width:2.4px;height:2.4px;opacity:0.37"></i>
+      <i class="dot" id="d45" style="left:834px;top:1138px;width:4.2px;height:4.2px;opacity:0.45"></i>
+        <div id="vignette"></div>
+      </div>
+      <div id="frame" class="clip" data-start="0" data-duration="42" data-track-index="1" data-track-kind="graphics">
+        <div id="label">لا تعاتبني على الصمت</div>
+        <div id="rule-top" class="rule"></div>
+        <div id="rule-bot" class="rule"></div>
+      </div>
+      <p id="l0" class="clip verse" data-start="0.0" data-duration="4.9" data-track-index="2"><span class="w" id="w0_0">لا</span> <span class="w" id="w0_1">تعاتبني</span> <span class="w" id="w0_2">على</span> <span class="w" id="w0_3">الصمت</span> <span class="w" id="w0_4">مدري</span> <span class="w" id="w0_5">وش</span> <span class="w" id="w0_6">أقول</span></p>
+      <p id="l1" class="clip verse" data-start="4.3" data-duration="6.7" data-track-index="3"><span class="w" id="w1_0">ضايقٍ</span> <span class="w" id="w1_1">خلقي</span> <span class="w" id="w1_2">من</span> <span class="w" id="w1_3">الخلق</span> <span class="w" id="w1_4">وأولهم</span> <span class="w" id="w1_5">..</span> <span class="w" id="w1_6">أنا</span></p>
+      <p id="l2" class="clip verse" data-start="10.4" data-duration="9.2" data-track-index="2"><span class="w" id="w2_0">كل</span> <span class="w" id="w2_1">ما</span> <span class="w" id="w2_2">قربت</span> <span class="w" id="w2_3">برتاح</span> <span class="w" id="w2_4">من</span> <span class="w" id="w2_5">شيل</span> <span class="w" id="w2_6">الحمول؟</span></p>
+      <p id="l3" class="clip verse" data-start="19.0" data-duration="4.8" data-track-index="3"><span class="w" id="w3_0">شلت</span> <span class="w" id="w3_1">في</span> <span class="w" id="w3_2">قلبي</span> <span class="w" id="w3_3">مداراة</span> <span class="w" id="w3_4">و</span> <span class="w" id="w3_5">أحباب</span> <span class="w" id="w3_6">و</span> <span class="w" id="w3_7">عنا</span></p>
+      <p id="l4" class="clip verse" data-start="23.2" data-duration="7.9" data-track-index="2"><span class="w" id="w4_0">كنت</span> <span class="w" id="w4_1">واهم</span> <span class="w" id="w4_2">يوم</span> <span class="w" id="w4_3">أقول</span> <span class="w" id="w4_4">إنها</span> <span class="w" id="w4_5">شده</span> <span class="w" id="w4_6">وتزول</span></p>
+      <p id="l5" class="clip verse" data-start="30.5" data-duration="10.7" data-track-index="3"><span class="w" id="w5_0">الهنا</span> <span class="w" id="w5_1">هناك</span> <span class="w" id="w5_2">متراكي</span> <span class="w" id="w5_3">..</span> <span class="w" id="w5_4">وأنا</span> <span class="w" id="w5_5">واقف</span> <span class="w" id="w5_6">هنا</span></p>
+      <audio id="poem" class="clip" src="assets/poem.mp3" data-start="0" data-duration="42" data-track-index="4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#glow", { x: -60, y: 0, scale: 0.9 }, { x: 80, y: 120, scale: 1.15, duration: 42, ease: "sine.inOut" }, 0);
+      tl.fromTo("#glow2", { x: 0, scale: 1 }, { x: -200, scale: 1.2, duration: 42, ease: "sine.inOut" }, 0);
+      tl.fromTo(".rule", { scaleX: 0.2, opacity: 0.4 }, { scaleX: 1, opacity: 1, duration: 2.5, ease: "power2.out" }, 0);
+      tl.fromTo("#label", { opacity: 0.85 }, { opacity: 0.85, duration: 0.1 }, 0);
+      tl.to("#d0",{y:-491,x:-16,duration:42,ease:"none"},0);
+      tl.to("#d1",{y:-281,x:-49,duration:42,ease:"none"},0);
+      tl.to("#d2",{y:-532,x:54,duration:42,ease:"none"},0);
+      tl.to("#d3",{y:-636,x:-25,duration:42,ease:"none"},0);
+      tl.to("#d4",{y:-331,x:10,duration:42,ease:"none"},0);
+      tl.to("#d5",{y:-277,x:-35,duration:42,ease:"none"},0);
+      tl.to("#d6",{y:-454,x:-24,duration:42,ease:"none"},0);
+      tl.to("#d7",{y:-486,x:45,duration:42,ease:"none"},0);
+      tl.to("#d8",{y:-438,x:31,duration:42,ease:"none"},0);
+      tl.to("#d9",{y:-594,x:9,duration:42,ease:"none"},0);
+      tl.to("#d10",{y:-511,x:-5,duration:42,ease:"none"},0);
+      tl.to("#d11",{y:-277,x:24,duration:42,ease:"none"},0);
+      tl.to("#d12",{y:-424,x:20,duration:42,ease:"none"},0);
+      tl.to("#d13",{y:-277,x:32,duration:42,ease:"none"},0);
+      tl.to("#d14",{y:-286,x:-6,duration:42,ease:"none"},0);
+      tl.to("#d15",{y:-375,x:-10,duration:42,ease:"none"},0);
+      tl.to("#d16",{y:-329,x:-32,duration:42,ease:"none"},0);
+      tl.to("#d17",{y:-252,x:-10,duration:42,ease:"none"},0);
+      tl.to("#d18",{y:-482,x:14,duration:42,ease:"none"},0);
+      tl.to("#d19",{y:-644,x:36,duration:42,ease:"none"},0);
+      tl.to("#d20",{y:-278,x:-52,duration:42,ease:"none"},0);
+      tl.to("#d21",{y:-250,x:-42,duration:42,ease:"none"},0);
+      tl.to("#d22",{y:-526,x:-42,duration:42,ease:"none"},0);
+      tl.to("#d23",{y:-632,x:59,duration:42,ease:"none"},0);
+      tl.to("#d24",{y:-404,x:-28,duration:42,ease:"none"},0);
+      tl.to("#d25",{y:-488,x:-42,duration:42,ease:"none"},0);
+      tl.to("#d26",{y:-638,x:24,duration:42,ease:"none"},0);
+      tl.to("#d27",{y:-490,x:33,duration:42,ease:"none"},0);
+      tl.to("#d28",{y:-634,x:37,duration:42,ease:"none"},0);
+      tl.to("#d29",{y:-410,x:-57,duration:42,ease:"none"},0);
+      tl.to("#d30",{y:-680,x:-6,duration:42,ease:"none"},0);
+      tl.to("#d31",{y:-349,x:-33,duration:42,ease:"none"},0);
+      tl.to("#d32",{y:-628,x:-2,duration:42,ease:"none"},0);
+      tl.to("#d33",{y:-659,x:34,duration:42,ease:"none"},0);
+      tl.to("#d34",{y:-400,x:36,duration:42,ease:"none"},0);
+      tl.to("#d35",{y:-576,x:-40,duration:42,ease:"none"},0);
+      tl.to("#d36",{y:-316,x:39,duration:42,ease:"none"},0);
+      tl.to("#d37",{y:-309,x:-58,duration:42,ease:"none"},0);
+      tl.to("#d38",{y:-445,x:45,duration:42,ease:"none"},0);
+      tl.to("#d39",{y:-358,x:10,duration:42,ease:"none"},0);
+      tl.to("#d40",{y:-409,x:-5,duration:42,ease:"none"},0);
+      tl.to("#d41",{y:-476,x:4,duration:42,ease:"none"},0);
+      tl.to("#d42",{y:-252,x:36,duration:42,ease:"none"},0);
+      tl.to("#d43",{y:-397,x:2,duration:42,ease:"none"},0);
+      tl.to("#d44",{y:-362,x:-27,duration:42,ease:"none"},0);
+      tl.to("#d45",{y:-661,x:-7,duration:42,ease:"none"},0);
+      tl.fromTo("#w0_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},0);
+      tl.fromTo("#w0_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},0.6);
+      tl.fromTo("#w0_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},1.2);
+      tl.fromTo("#w0_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},1.4);
+      tl.fromTo("#w0_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},2.1);
+      tl.fromTo("#w0_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},3.7);
+      tl.fromTo("#w0_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},3.9);
+      tl.to("#l0",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},4.3);
+      tl.fromTo("#w1_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},4.8);
+      tl.fromTo("#w1_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},7.2);
+      tl.fromTo("#w1_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},7.7);
+      tl.fromTo("#w1_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},7.9);
+      tl.fromTo("#w1_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},8.7);
+      tl.fromTo("#w1_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},9.4);
+      tl.fromTo("#w1_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},9.6);
+      tl.to("#l1",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},10.4);
+      tl.fromTo("#w2_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},10.9);
+      tl.fromTo("#w2_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},11.4);
+      tl.fromTo("#w2_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},12.4);
+      tl.fromTo("#w2_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},13.6);
+      tl.fromTo("#w2_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},15.9);
+      tl.fromTo("#w2_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},16.1);
+      tl.fromTo("#w2_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},16.5);
+      tl.to("#l2",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},19.0);
+      tl.fromTo("#w3_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},19.5);
+      tl.fromTo("#w3_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},19.7);
+      tl.fromTo("#w3_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},19.8);
+      tl.fromTo("#w3_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},20.3);
+      tl.fromTo("#w3_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},21.2);
+      tl.fromTo("#w3_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},21.4);
+      tl.fromTo("#w3_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},22.2);
+      tl.fromTo("#w3_7",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},22.4);
+      tl.to("#l3",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},23.2);
+      tl.fromTo("#w4_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},23.7);
+      tl.fromTo("#w4_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},24.4);
+      tl.fromTo("#w4_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},25.6);
+      tl.fromTo("#w4_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},26.6);
+      tl.fromTo("#w4_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},27.6);
+      tl.fromTo("#w4_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},28.0);
+      tl.fromTo("#w4_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},29.0);
+      tl.to("#l4",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},30.5);
+      tl.fromTo("#w5_0",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},31.0);
+      tl.fromTo("#w5_1",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},31.4);
+      tl.fromTo("#w5_2",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},32.6);
+      tl.fromTo("#w5_3",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},33.1);
+      tl.fromTo("#w5_4",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},33.3);
+      tl.fromTo("#w5_5",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},34.6);
+      tl.fromTo("#w5_6",{opacity:0,y:28,filter:"blur(14px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.9,ease:"power3.out"},35.2);
+      tl.to("#l5",{opacity:0,y:-40,filter:"blur(10px)",duration:0.55,ease:"power2.in"},40.6);
+      tl.to(["#label", ".rule"], { opacity: 0, duration: 1.2, ease: "power2.in" }, 40.4);
+      tl.to("#glow", { opacity: 0.2, duration: 1.4 }, 40.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
