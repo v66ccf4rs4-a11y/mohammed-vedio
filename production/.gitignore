@@ -1,0 +1,4 @@
+# user media and heavy derivatives stay out of git
+*/source/
+*/reference/frames_*/
+*/footage/

@@ -88,12 +88,13 @@ def camera_move(cap, a, b, step=5):
     if not S:
         return "undetermined"
     sc, tx, ty, r = np.median(S), np.median(TX), np.median(TY), np.median(R)
-    moves = []
-    if sc > 1.0008: moves.append("push-in")
-    if sc < 0.9992: moves.append("pull-out")
-    if abs(tx) > 0.25: moves.append("pan " + ("left" if tx > 0 else "right"))
-    if abs(ty) > 0.25: moves.append("tilt " + ("up" if ty > 0 else "down"))
-    if abs(r) > 0.03: moves.append("roll")
+    # perceptual thresholds per frame at 480 px width: ~0.15 % zoom, ~0.6 px drift, ~0.08 deg roll.
+    # Lower values are gimbal/handheld drift, not a camera move. Components sorted, dominant first.
+    comp = [(abs(sc - 1) / 0.0015, "push-in" if sc > 1 else "pull-out"),
+            (abs(tx) / 0.6, "pan " + ("left" if tx > 0 else "right")),
+            (abs(ty) / 0.6, "tilt " + ("up" if ty > 0 else "down")),
+            (abs(r) / 0.08, "roll")]
+    moves = [n for k, n in sorted(comp, reverse=True) if k >= 1]
     return " + ".join(moves) or "locked-off"
 
 
@@ -160,7 +161,13 @@ def transitions(small, luma, diff, fps, cut_frames):
             m = e + 1
         else:
             m += 1
-    for c in cut_frames:  # hard cuts from PySceneDetect, unless they sit inside a gradual transition
+    # structural hard cuts: an isolated spike in frame difference. Catches cuts between shots of the same
+    # palette (sand to sand) that PySceneDetect's colour-based detector misses.
+    med = np.median(diff[diff > 0]) if np.any(diff > 0) else 0
+    spikes = [i for i in range(1, len(diff) - 1)
+              if diff[i] > max(5 * med, 0.08) and diff[i] > 4 * max(diff[i - 1], diff[i + 1])]
+    cut_frames = sorted(set(cut_frames) | {i for i in spikes if all(abs(i - c) > 3 for c in cut_frames)})
+    for c in cut_frames:  # hard cuts (PySceneDetect + spikes), unless they sit inside a gradual transition
         if not used[max(0, c - 3):c + 4].any():
             out.append({"type": "cut", "start": c, "end": c})
     return sorted(out, key=lambda t: t["start"])

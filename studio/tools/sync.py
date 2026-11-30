@@ -19,7 +19,7 @@ import argparse, difflib, json, os, re, subprocess, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from transcribe import load, transcribe  # noqa: E402
+from transcribe import load, silence_mask, transcribe  # noqa: E402
 
 PUNCT = r"[.!؟?،,:؛…\"«»()\-–—]"
 HARAKAT = re.compile(r"[ً-ْٰـ]")  # tashkeel + superscript alef + tatweel
@@ -71,9 +71,7 @@ class Silence:
         self.hop, self.sr = hop, sr
         rms = librosa.feature.rms(y=audio, frame_length=400, hop_length=hop)[0]
         self.db = 20 * np.log10(rms + 1e-9)
-        floor = np.percentile(self.db, 5)
-        self.speech = float(np.median(self.db[self.db > floor + 15])) if np.any(self.db > floor + 15) else float(np.median(self.db))
-        self.silent = self.db < max(floor + 6, self.speech - 25)
+        self.silent, self.speech = silence_mask(self.db)
         self.flat = librosa.feature.spectral_flatness(y=audio, n_fft=400, hop_length=hop)[0]
 
     def _idx(self, t):
@@ -183,7 +181,7 @@ def main():
             "words": [{"w": w["w"] if o.script else re.sub(PUNCT + "+$", "", w["w"]), "f": f(w["s"])} for w in l]}
            for l, p in zip(lines, prof)]
     cues = {"fps": o.fps, "voice": os.path.abspath(o.voice), "voOffset": o.offset, "textSource": source, "mode": o.mode,
-            "durationInFrames": f(dur) + o.fps * 2, "lines": out}
+            "durationInFrames": f(min(dur, lines[-1][-1]["e"] + 3.0)), "lines": out}  # the voice ends the film, not trailing file silence
     if os.path.exists(o.out):  # keep the editor's and designers' fields (music, cut, type, credit, sfx)
         old = json.load(open(o.out))
         for k in ("music", "cut", "type", "credit", "sfx"):
