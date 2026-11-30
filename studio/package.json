@@ -1,0 +1,34 @@
+{
+  "name": "cinematic-production-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cinematic Production Studio: Remotion + HyperFrames + FFmpeg pipeline (CPU-only)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource/aref-ruqaa": "^5.3.0",
+    "@fontsource/aref-ruqaa-ink": "^5.3.0",
+    "@fontsource/cairo": "^5.3.0",
+    "@fontsource/noto-kufi-arabic": "^5.3.0",
+    "@fontsource/rakkas": "^5.3.0",
+    "@fontsource/reem-kufi": "^5.3.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/lottie": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "gsap": "^3.15.1",
+    "lottie-web": "^5.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "fps": 30,
+ "voice": null,
+ "voOffset": 0,
+ "durationInFrames": 300,
+ "cut": 128,
+ "music": {
+  "file": "assets/library/music/27fd7de3_Cinematic_drone_1.mp3",
+  "start": 8
+ },
+ "credit": {
+  "ar": "استوديو الإنتاج السينمائي",
+  "en": "CINEMATIC PRODUCTION STUDIO",
+  "start": 236
+ },
+ "lines": [
+  {
+   "start": 22,
+   "end": 62,
+   "style": "ruqaa",
+   "words": [
+    {
+     "w": "من",
+     "f": 22
+    },
+    {
+     "w": "قلب",
+     "f": 28
+    },
+    {
+     "w": "الصحراء",
+     "f": 38
+    }
+   ]
+  },
+  {
+   "start": 66,
+   "end": 112,
+   "style": "naskh",
+   "words": [
+    {
+     "w": "يولد",
+     "f": 66
+    },
+    {
+     "w": "الضوء",
+     "f": 78
+    },
+    {
+     "w": "من",
+     "f": 92
+    },
+    {
+     "w": "جديد",
+     "f": 98
+    }
+   ]
+  },
+  {
+   "start": 146,
+   "end": 200,
+   "style": "ruqaa-gold",
+   "words": [
+    {
+     "w": "هذه",
+     "f": 146
+    },
+    {
+     "w": "بداية",
+     "f": 156
+    },
+    {
+     "w": "الحكاية",
+     "f": 170
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+- **Deep Whoosh #1** — Kinoton — CC CC0 1.0 — https://freesound.org/people/Kinoton/sounds/351256 → `eab8a6e2_Deep_Whoosh__1.mp3`
+- **Soft Cinematic Impact** — Rizzard — CC CC0 1.0 — https://freesound.org/people/Rizzard/sounds/560156 → `10342426_Soft_Cinematic_Impact.mp3`
+- **Deep Cinematic Impact** — MeijstroAudio — CC BY 4.0 — https://freesound.org/people/MeijstroAudio/sounds/377303 → `4eefa3d1_Deep_Cinematic_Impact.mp3`

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Ruqaa"; src: url(assets/ruqaa-700.woff2) format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Amiri"; src: url(assets/amiri-700.woff2) format("woff2"); font-weight: 700; }
+      :root { --ground: #0d0a08; --ink: #f6e7cc; --gold: #d9a45b; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+        background: radial-gradient(ellipse at 50% 40%, #3a2414 0%, #0d0a08 65%); }
+      #halo { position: absolute; left: 140px; top: 560px; width: 800px; height: 800px; border-radius: 50%;
+        background: radial-gradient(circle, #d9a45b55 0%, transparent 60%); }
+      #title { position: absolute; width: 100%; top: 760px; text-align: center; font-family: "Ruqaa";
+        font-weight: 700; font-size: 190px; color: var(--ink); text-shadow: 0 0 40px #d9a45b88; }
+      #sub { position: absolute; width: 100%; top: 1080px; text-align: center; font-family: "Amiri";
+        font-weight: 700; font-size: 70px; color: var(--gold); }
+      #line { position: absolute; left: 290px; top: 1050px; width: 500px; height: 3px; background: var(--gold); transform-origin: right center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="halo" class="clip" data-start="0" data-duration="5" data-track-index="0"></div>
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="1">حكاية الضوء</h1>
+      <div id="line" class="clip" data-start="0" data-duration="5" data-track-index="2"></div>
+      <p id="sub" class="clip" data-start="0" data-duration="5" data-track-index="3">استوديو الإنتاج السينمائي</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#halo", { scale: 0.4, opacity: 0 }, { scale: 1.15, opacity: 1, duration: 2.5, ease: "power2.out" }, 0)
+        .fromTo("#title", { clipPath: "inset(-30% 0% -30% 100%)", filter: "blur(16px)", y: 40 },
+                          { clipPath: "inset(-30% 0% -30% 0%)", filter: "blur(0px)", y: 0, duration: 1.4, ease: "expo.out" }, 0.4)
+        .fromTo("#line", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 1.4)
+        .fromTo("#sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 1.8)
+        .to("#title", { scale: 1.06, duration: 2.6, ease: "none" }, 2.0)
+        .to("#root", { opacity: 0, duration: 0.5 }, 4.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

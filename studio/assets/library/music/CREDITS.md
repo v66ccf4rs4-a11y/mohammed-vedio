@@ -1,0 +1,2 @@
+- **Cinematic drone 1** — jordivburgel — CC CC0 1.0 — https://freesound.org/people/jordivburgel/sounds/222610 → `27fd7de3_Cinematic_drone_1.mp3`
+- **41. Gravity Shift (cinematic drone)** — secondbody — CC CC0 1.0 — https://freesound.org/people/secondbody/sounds/614505 → `71e31b54_41__Gravity_Shift__cinematic_drone_.mp3`

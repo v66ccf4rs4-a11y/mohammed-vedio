@@ -1,0 +1,8 @@
+node_modules/
+out/
+tools/.media_cache.json
+tools/__pycache__/
+hyperframes-test/.hyperframes/
+hyperframes-test/node_modules/
+# test-only recordings used to verify Whisper (not for use in films)
+assets/audio/
