@@ -1,0 +1,57 @@
+<template>
+  <style>
+    @font-face { font-family: "Amiri"; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .b4-line { position: absolute; left: 0; width: 1008px; text-align: center; direction: rtl; font-family: "Amiri", serif; font-weight: 700; line-height: 1.5; color: #f6ecdc; text-shadow: 0 2px 26px rgba(20,12,36,0.55); }
+    .b4-line .w { display: inline-block; padding: 0 8px; }
+    #b4-bloom { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 50%, #fff6e2 0%, #ffd9a6 55%, #f0a978 100%); }
+    #b4-l7a { top: 540px; font-size: 62px; }
+    #b4-l7b { top: 640px; font-size: 96px; }
+    #b4-w3 { color: #f6c983; }
+    #b4-w4 { color: #b4c6e6; }
+    #b4-crack { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #b4-l8a { top: 560px; font-size: 80px; }
+    #b4-l8b { top: 690px; font-size: 110px; color: #fbe3b8; }
+  </style>
+  <div id="root" data-composition-id="bayt4" data-width="1080" data-height="1920">
+    <svg id="b4-crack" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="b4-crackpath" d="M70,770 L190,745 L260,788 L370,758 L470,812 L548,792" fill="none" stroke="rgba(196,214,245,0.8)" stroke-width="2" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"></path>
+    </svg>
+    <!-- صدر: هي الدنيا سرورٌ وانكسارٌ — split on the recitation's own pause -->
+    <div id="b4-l7a" class="b4-line"><span class="w" id="b4-w1">هي</span> <span class="w" id="b4-w2">الدنيا</span></div>
+    <div id="b4-l7b" class="b4-line"><span class="w" id="b4-w3">سرورٌ</span> <span class="w" id="b4-w4">وانكسارٌ</span></div>
+    <!-- عجز: وربُّ الكونِ ربُّ المكرماتِ -->
+    <div id="b4-l8a" class="b4-line"><span class="w" id="b4-w5">وربُّ</span> <span class="w" id="b4-w6">الكونِ</span></div>
+    <div id="b4-l8b" class="b4-line"><span class="w" id="b4-w7">ربُّ</span> <span class="w" id="b4-w8">المكرماتِ</span></div>
+    <div id="b4-bloom" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = (abs) => abs - 23.2;
+
+      // The bloom from bayt3 settles into the dawn world.
+      tl.fromTo("#b4-bloom", { opacity: 1 }, { opacity: 0, duration: 0.75, ease: "power3.out" }, 0);
+
+      // هي الدنيا — quiet, small, a lot of sky. Words go from mist to ink, no movement.
+      [["#b4-w1", 24.0], ["#b4-w2", 24.25]].forEach(([id, t]) =>
+        tl.fromTo(id, { opacity: 0, color: "rgba(246,236,220,0.25)" }, { opacity: 1, color: "#f6ecdc", duration: 0.5, ease: "power1.out" }, T(t) - 0.08));
+      // سرورٌ: warm, opens like light.
+      tl.fromTo("#b4-w3", { opacity: 0, filter: "blur(10px)", scale: 0.94 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, T(25.8) - 0.08);
+      // وانكسارٌ: cold; a hairline crack runs through, the word gives a little and settles (rhymes with bayt2).
+      tl.fromTo("#b4-w4", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, T(26.45) - 0.08);
+      tl.fromTo("#b4-crackpath", { attr: { "stroke-dashoffset": 520 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.24, ease: "expo.out" }, T(26.72));
+      tl.fromTo("#b4-w4", { y: 0, rotation: 0 }, { keyframes: [{ y: 12, rotation: -2.6, duration: 0.09, ease: "power2.in" }, { y: 7, rotation: -1.6, duration: 0.35, ease: "power2.out" }] }, T(26.74));
+      tl.to(["#b4-l7a", "#b4-l7b", "#b4-crack"], { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in", stagger: 0.06 }, T(27.75));
+
+      // وربُّ الكونِ / ربُّ المكرماتِ — words rise out of a mask, like the sun out of the horizon.
+      [["#b4-w5", 28.55, 0.6], ["#b4-w6", 29.0, 0.6], ["#b4-w7", 30.65, 0.8], ["#b4-w8", 31.15, 0.9]].forEach(([id, t, d]) =>
+        tl.fromTo(id, { y: 60, clipPath: "inset(100% -10% -40% -10%)" }, { y: 0, clipPath: "inset(-40% -10% -40% -10%)", duration: d, ease: "expo.out" }, T(t) - 0.12));
+      tl.fromTo("#b4-l8b", { textShadow: "0 0 0px rgba(255,214,150,0)" }, { textShadow: "0 0 34px rgba(255,214,150,0.5)", duration: 1.2, ease: "power2.out" }, T(31.3));
+
+      // Blur swap onto the final mark; the sky keeps rising underneath.
+      tl.to(["#b4-l8a", "#b4-l8b"], { opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power2.in", stagger: 0.07 }, T(32.45));
+      window.__timelines["bayt4"] = tl;
+    })();
+  </script>
+</template>

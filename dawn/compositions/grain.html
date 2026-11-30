@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #grain-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: overlay; opacity: 0.13; }
+    #grain-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0,0,0,0) 55%, rgba(2,3,10,0.55) 100%); }
+  </style>
+  <div id="root" data-composition-id="grain" data-width="1080" data-height="1920" data-layout-ignore>
+    <canvas id="grain-canvas" width="540" height="960"></canvas>
+    <div id="grain-vig"></div>
+  </div>
+  <script>
+    (function () {
+      // Film grain: 6 seeded plates, one per frame by time index (deterministic).
+      const cv = document.getElementById("grain-canvas"), ctx = cv.getContext("2d");
+      let s = 99; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      const plates = Array.from({ length: 6 }, () => {
+        const img = ctx.createImageData(540, 960);
+        for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (r() - 0.5) * 120; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+        return img;
+      });
+      const proxy = { t: 0 };
+      const draw = () => ctx.putImageData(plates[Math.floor(proxy.t * 30 + 1e-6) % 6], 0, 0);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(proxy, { t: 0 }, { t: 37, duration: 37, ease: "none", onUpdate: draw }, 0);
+      draw();
+      window.__timelines["grain"] = tl;
+    })();
+  </script>
+</template>

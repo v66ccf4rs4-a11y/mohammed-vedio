@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Amiri"; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .b1-line { position: absolute; left: 0; width: 1008px; text-align: center; direction: rtl; font-family: "Amiri", serif; font-weight: 700; font-size: 74px; line-height: 1.5; color: rgba(244, 235, 221, 0.26); }
+    .b1-line .w { display: inline-block; padding: 0 6px; }
+    #b1-l1 { top: 700px; }
+    #b1-l2 { top: 850px; color: #f4ebdd; --p: 0; -webkit-mask-image: linear-gradient(to left, #000 calc(var(--p) * 1% - 12%), transparent calc(var(--p) * 1%)); mask-image: linear-gradient(to left, #000 calc(var(--p) * 1% - 12%), transparent calc(var(--p) * 1%)); }
+    #b1-horizon { position: absolute; left: 0; top: 1239px; width: 1080px; height: 3px; background: linear-gradient(90deg, rgba(242,194,123,0) 0%, rgba(255,226,170,0.95) 50%, rgba(242,194,123,0) 100%); }
+    #b1-hglow { position: absolute; left: 104px; top: 1140px; width: 800px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,200,140,0.55), rgba(255,170,120,0)); }
+    #b1-sweep { position: absolute; top: 820px; left: 0; width: 160px; height: 260px; background: radial-gradient(closest-side, rgba(255,232,190,0.55), rgba(255,232,190,0)); }
+    .b1-dust { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #e9dcc8; box-shadow: 0 0 10px rgba(233,220,200,0.8); }
+  </style>
+  <div id="root" data-composition-id="bayt1" data-width="1080" data-height="1920">
+    <div id="b1-hglow"></div>
+    <div id="b1-horizon"></div>
+    <div id="b1-dustfield" data-layout-ignore></div>
+    <div id="b1-sweep" data-layout-ignore></div>
+    <!-- صدر: أما تدري بأنّ الفجرَ آتٍ -->
+    <div id="b1-l1" class="b1-line"><span class="w" id="b1-w1">أما</span> <span class="w" id="b1-w2">تدري</span> <span class="w" id="b1-w3">بأنّ</span> <span class="w" id="b1-w4">الفجرَ</span> <span class="w" id="b1-w5">آتٍ</span></div>
+    <!-- عجز: ليمحوَ عنك آثارَ الشتاتِ -->
+    <div id="b1-l2" class="b1-line">ليمحوَ عنكَ آثارَ الشتاتِ</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const IVORY = "#f4ebdd", GOLD = "#f2c27b", DIM = "rgba(244,235,221,0.26)";
+
+      // Verse 1: words ink in from dim to light on the voice (light lands 2 frames early).
+      const words = [["#b1-w1", 1.0], ["#b1-w2", 1.45], ["#b1-w3", 2.55], ["#b1-w4", 3.05], ["#b1-w5", 3.55]];
+      words.forEach(([id, t]) => {
+        const gold = id === "#b1-w4";
+        tl.fromTo(id, { color: DIM, textShadow: "0 0 0px rgba(255,210,150,0)" },
+          { color: gold ? GOLD : IVORY, textShadow: gold ? "0 0 28px rgba(255,200,130,0.55)" : "0 0 14px rgba(244,235,221,0.18)", duration: 0.45, ease: "power2.out" }, t - 0.07);
+      });
+
+      // "آتٍ": the horizon ignites from its centre outward.
+      tl.fromTo("#b1-horizon", { scaleX: 0, opacity: 0, transformOrigin: "504px 50%" }, { scaleX: 1, opacity: 1, duration: 1.6, ease: "expo.out" }, 3.5);
+      tl.fromTo("#b1-hglow", { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 1, duration: 2.0, ease: "power3.out" }, 3.55);
+
+      // Scatter (الشتات): seeded dust drifting where verse 2 will sit.
+      let s = 5; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      const field = document.getElementById("b1-dustfield");
+      const SW0 = 5.55, SW1 = 7.95, X0 = 1040, X1 = 40;
+      for (let i = 0; i < 46; i++) {
+        const d = document.createElement("div");
+        d.className = "b1-dust"; d.id = "b1-dust" + i;
+        const x = 90 + r() * 900, y = 840 + r() * 240, sc = 0.4 + r() * 1.1;
+        d.style.left = x + "px"; d.style.top = y + "px";
+        field.appendChild(d);
+        const appear = 3.9 + ((x - 90) / 900) * 1.0, drift = (r() - 0.5) * 60;
+        // Swept away when the light front passes its x (RTL: right → left).
+        const hit = SW0 + ((X0 - x) / (X0 - X1)) * (SW1 - SW0);
+        tl.fromTo(d, { opacity: 0, scale: sc, x: 0, y: 0 }, { opacity: 0.25 + r() * 0.5, x: drift * 0.5, y: (r() - 0.5) * 20, duration: Math.min(1.6, hit - 0.1 - appear), ease: "sine.out" }, appear);
+        tl.to(d, { opacity: 0, scale: 0, x: drift - 70, duration: 0.5, ease: "power2.in" }, hit - 0.05);
+      }
+
+      // Verse 2 revealed by a right-to-left wipe of light that follows the recitation.
+      tl.fromTo("#b1-l2", { "--p": 0 }, { "--p": 112, duration: SW1 - SW0, ease: "power1.inOut" }, SW0);
+      tl.fromTo("#b1-sweep", { x: X0 - 80, opacity: 0 }, { x: X1 - 80, duration: SW1 - SW0, ease: "power1.inOut" }, SW0);
+      tl.fromTo("#b1-sweep", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, SW0);
+      tl.to("#b1-sweep", { opacity: 0, duration: 0.35, ease: "power1.in" }, SW1 - 0.3);
+
+      // Exit: verses blur away, the horizon collapses into a single point of light (→ bayt2's heart).
+      tl.to(["#b1-l1", "#b1-l2"], { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in", stagger: 0.06 }, 8.05);
+      tl.to("#b1-horizon", { scaleX: 0.006, duration: 0.45, ease: "power3.in" }, 8.1);
+      tl.to("#b1-hglow", { scaleX: 0.25, opacity: 0.9, duration: 0.45, ease: "power3.in" }, 8.1);
+      window.__timelines["bayt1"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,273 @@
+{
+ "source": "source/narration-original.mp3",
+ "source_duration_s": 168.024,
+ "note": "Speech occupies 2.6–36 s of the source; 36–168 s is digital silence and was not used. Narration asset = source trimmed from 1.6 s for 35.4 s, +6.6 dB linear gain (no compression), 20 ms fade-in. Film time = source time − 1.6 s.",
+ "offset_s": 1.6,
+ "method": "Phrase boundaries from 50 ms RMS energy (−42 dBFS gate); word onsets placed within phrases by recitation (Whisper large-v3 word times ran ~0.8 s early and were used only for word order). Last word of verse 6 corrected from Whisper's 'الجهة' to 'الجهاتِ' (rhyme -āti).",
+ "loudness": {
+  "integrated_lufs": -16.0,
+  "true_peak_dbtp": -2.4
+ },
+ "lines": [
+  {
+   "text": "أما تدري بأنّ الفجرَ آتٍ",
+   "scene": "bayt1",
+   "source_start": 2.6,
+   "source_end": 5.5,
+   "film_start": 1.0,
+   "film_end": 3.9,
+   "words": [
+    {
+     "w": "أما",
+     "source_s": 2.6,
+     "film_s": 1.0
+    },
+    {
+     "w": "تدري",
+     "source_s": 3.05,
+     "film_s": 1.45
+    },
+    {
+     "w": "بأنّ",
+     "source_s": 4.15,
+     "film_s": 2.55
+    },
+    {
+     "w": "الفجرَ",
+     "source_s": 4.65,
+     "film_s": 3.05
+    },
+    {
+     "w": "آتٍ",
+     "source_s": 5.15,
+     "film_s": 3.55
+    }
+   ]
+  },
+  {
+   "text": "ليمحوَ عنكَ آثارَ الشتاتِ",
+   "scene": "bayt1",
+   "source_start": 7.25,
+   "source_end": 9.45,
+   "film_start": 5.65,
+   "film_end": 7.85,
+   "words": [
+    {
+     "w": "ليمحوَ",
+     "source_s": 7.25,
+     "film_s": 5.65
+    },
+    {
+     "w": "عنكَ",
+     "source_s": 7.85,
+     "film_s": 6.25
+    },
+    {
+     "w": "آثارَ",
+     "source_s": 8.2,
+     "film_s": 6.6
+    },
+    {
+     "w": "الشتاتِ",
+     "source_s": 8.75,
+     "film_s": 7.15
+    }
+   ]
+  },
+  {
+   "text": "تفاءلْ يا فؤادي لا تبالِ",
+   "scene": "bayt2",
+   "source_start": 11.3,
+   "source_end": 13.3,
+   "film_start": 9.7,
+   "film_end": 11.7,
+   "words": [
+    {
+     "w": "تفاءلْ",
+     "source_s": 11.3,
+     "film_s": 9.7
+    },
+    {
+     "w": "يا",
+     "source_s": 11.95,
+     "film_s": 10.35
+    },
+    {
+     "w": "فؤادي",
+     "source_s": 12.1,
+     "film_s": 10.5
+    },
+    {
+     "w": "لا",
+     "source_s": 12.55,
+     "film_s": 10.95
+    },
+    {
+     "w": "تبالِ",
+     "source_s": 12.75,
+     "film_s": 11.15
+    }
+   ]
+  },
+  {
+   "text": "ودعْ عنكَ انكسارَ الذكرياتِ",
+   "scene": "bayt2",
+   "source_start": 14.75,
+   "source_end": 16.75,
+   "film_start": 13.15,
+   "film_end": 15.15,
+   "words": [
+    {
+     "w": "ودعْ",
+     "source_s": 14.75,
+     "film_s": 13.15
+    },
+    {
+     "w": "عنكَ",
+     "source_s": 15.2,
+     "film_s": 13.6
+    },
+    {
+     "w": "انكسارَ",
+     "source_s": 15.55,
+     "film_s": 13.95
+    },
+    {
+     "w": "الذكرياتِ",
+     "source_s": 16.1,
+     "film_s": 14.5
+    }
+   ]
+  },
+  {
+   "text": "سيمضي الكربُ مهما اشتدّ يومٌ",
+   "scene": "bayt3",
+   "source_start": 18.5,
+   "source_end": 20.5,
+   "film_start": 16.9,
+   "film_end": 18.9,
+   "words": [
+    {
+     "w": "سيمضي",
+     "source_s": 18.5,
+     "film_s": 16.9
+    },
+    {
+     "w": "الكربُ",
+     "source_s": 19.05,
+     "film_s": 17.45
+    },
+    {
+     "w": "مهما",
+     "source_s": 19.45,
+     "film_s": 17.85
+    },
+    {
+     "w": "اشتدّ",
+     "source_s": 19.8,
+     "film_s": 18.2
+    },
+    {
+     "w": "يومٌ",
+     "source_s": 20.15,
+     "film_s": 18.55
+    }
+   ]
+  },
+  {
+   "text": "ويأتي الخيرُ من كلّ الجهاتِ",
+   "scene": "bayt3",
+   "source_start": 22.2,
+   "source_end": 24.0,
+   "film_start": 20.6,
+   "film_end": 22.4,
+   "words": [
+    {
+     "w": "ويأتي",
+     "source_s": 22.2,
+     "film_s": 20.6
+    },
+    {
+     "w": "الخيرُ",
+     "source_s": 22.75,
+     "film_s": 21.15
+    },
+    {
+     "w": "من",
+     "source_s": 23.1,
+     "film_s": 21.5
+    },
+    {
+     "w": "كلّ",
+     "source_s": 23.25,
+     "film_s": 21.65
+    },
+    {
+     "w": "الجهاتِ",
+     "source_s": 23.5,
+     "film_s": 21.9
+    }
+   ]
+  },
+  {
+   "text": "هي الدنيا سرورٌ وانكسارٌ",
+   "scene": "bayt4",
+   "source_start": 25.6,
+   "source_end": 28.8,
+   "film_start": 24.0,
+   "film_end": 27.2,
+   "words": [
+    {
+     "w": "هي",
+     "source_s": 25.6,
+     "film_s": 24.0
+    },
+    {
+     "w": "الدنيا",
+     "source_s": 25.85,
+     "film_s": 24.25
+    },
+    {
+     "w": "سرورٌ",
+     "source_s": 27.4,
+     "film_s": 25.8
+    },
+    {
+     "w": "وانكسارٌ",
+     "source_s": 28.05,
+     "film_s": 26.45
+    }
+   ]
+  },
+  {
+   "text": "وربُّ الكونِ ربُّ المكرماتِ",
+   "scene": "bayt4",
+   "source_start": 30.15,
+   "source_end": 33.85,
+   "film_start": 28.55,
+   "film_end": 32.25,
+   "words": [
+    {
+     "w": "وربُّ",
+     "source_s": 30.15,
+     "film_s": 28.55
+    },
+    {
+     "w": "الكونِ",
+     "source_s": 30.6,
+     "film_s": 29.0
+    },
+    {
+     "w": "ربُّ",
+     "source_s": 32.25,
+     "film_s": 30.65
+    },
+    {
+     "w": "المكرماتِ",
+     "source_s": 32.75,
+     "film_s": 31.15
+    }
+   ]
+  }
+ ]
+}

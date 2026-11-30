@@ -1,0 +1,24 @@
+<template>
+  <style>
+    @font-face { font-family: "Aref Ruqaa"; src: url("assets/fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #fin-mark { position: absolute; left: 0; top: 440px; width: 1008px; text-align: center; direction: rtl; font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: 184px; line-height: 1.6; color: #fff3df; text-shadow: 0 0 40px rgba(255,214,150,0.35), 0 3px 24px rgba(30,18,40,0.35); }
+    #fin-rule { position: absolute; left: 364px; top: 1150px; width: 280px; height: 2px; background: linear-gradient(90deg, rgba(242,194,123,0), #f2c27b, rgba(242,194,123,0)); }
+    #fin-credit { position: absolute; left: 0; top: 1172px; width: 1008px; text-align: center; font-family: "EB Garamond", serif; font-size: 30px; letter-spacing: 0.3em; color: rgba(248,238,222,0.82); text-shadow: 0 1px 12px rgba(30,18,40,0.5); }
+  </style>
+  <div id="root" data-composition-id="finale" data-width="1080" data-height="1920">
+    <div id="fin-mark" data-var-text="mark">الفجرُ آتٍ</div>
+    <div id="fin-rule"></div>
+    <div id="fin-credit" data-var-text="credit">VOICE · MOHAMMED</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // The mark arrives slow and lands dead still; the sun keeps rising behind it.
+      tl.fromTo("#fin-mark", { opacity: 0, scale: 1.06, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.1, ease: "expo.out" }, 0.12);
+      tl.fromTo("#fin-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: "expo.out" }, 0.75);
+      tl.fromTo("#fin-credit", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 1.05);
+      window.__timelines["finale"] = tl;
+    })();
+  </script>
+</template>

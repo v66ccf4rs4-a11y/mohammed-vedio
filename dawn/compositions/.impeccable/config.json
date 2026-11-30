@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "compositions/bayt2.html"
+        ],
+        "createdAt": "2026-11-30T13:43:29.226Z",
+        "reason": "Claude: video composition; glow is diegetic light from the on-screen sun/heart source, not a UI accent"
+      }
+    ]
+  }
+}

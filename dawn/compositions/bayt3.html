@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Amiri"; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .b3-line { position: absolute; left: 0; width: 1008px; text-align: center; direction: rtl; font-family: "Amiri", serif; font-weight: 700; line-height: 1.5; }
+    .b3-line .w { display: inline-block; padding: 0 6px; }
+    #b3-l5 { top: 720px; font-size: 72px; color: #ddd4c6; }
+    #b3-w4 { color: #d98a66; }
+    #b3-l6 { top: 720px; font-size: 72px; color: #f8efe0; }
+    #b3-w7 { color: #f2c27b; }
+    .b3-beam { position: absolute; left: 504px; top: 774px; width: 0; height: 0; mix-blend-mode: screen; }
+    .b3-beam i { position: absolute; left: 0; top: -120px; width: 1500px; height: 240px; display: block;
+      background: linear-gradient(90deg, rgba(255,214,160,0) 0%, rgba(255,214,160,0.12) 30%, rgba(255,230,186,0.62) 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 45%, #000 55%, transparent); mask-image: linear-gradient(180deg, transparent, #000 45%, #000 55%, transparent); }
+    #b3-bloom { position: absolute; left: 204px; top: 474px; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,248,232,1) 0%, rgba(255,232,196,0.96) 45%, rgba(255,210,160,0.6) 75%, rgba(255,200,150,0) 100%); }
+  </style>
+  <div id="root" data-composition-id="bayt3" data-width="1080" data-height="1920">
+    <!-- Light from every direction: one beam per word, from where that word enters -->
+    <div class="b3-beam" style="transform: rotate(0deg)" data-layout-ignore><i id="b3-beam1"></i></div>
+    <div class="b3-beam" style="transform: rotate(-90deg)" data-layout-ignore><i id="b3-beam2"></i></div>
+    <div class="b3-beam" style="transform: rotate(180deg)" data-layout-ignore><i id="b3-beam3"></i></div>
+    <div class="b3-beam" style="transform: rotate(168deg)" data-layout-ignore><i id="b3-beam4"></i></div>
+    <div class="b3-beam" style="transform: rotate(-35deg)" data-layout-ignore><i id="b3-beam5"></i></div>
+    <div class="b3-beam" style="transform: rotate(-145deg)" data-layout-ignore><i id="b3-beam6"></i></div>
+    <div class="b3-beam" style="transform: rotate(12deg)" data-layout-ignore><i id="b3-beam7"></i></div>
+    <div class="b3-beam" style="transform: rotate(35deg)" data-layout-ignore><i id="b3-beam8"></i></div>
+    <!-- صدر: سيمضي الكربُ مهما اشتدّ يومٌ -->
+    <div id="b3-l5" class="b3-line" data-layout-allow-overflow><span class="w" id="b3-w1">سيمضي</span> <span class="w" id="b3-w2">الكربُ</span> <span class="w" id="b3-w3">مهما</span> <span class="w" id="b3-w4">اشتدّ</span> <span class="w" id="b3-w5">يومٌ</span></div>
+    <!-- عجز: ويأتي الخيرُ من كلّ الجهاتِ -->
+    <div id="b3-l6" class="b3-line"><span class="w" id="b3-w6">ويأتي</span> <span class="w" id="b3-w7">الخيرُ</span> <span class="w" id="b3-w8">من</span> <span class="w" id="b3-w9">كلّ</span> <span class="w" id="b3-w10">الجهاتِ</span></div>
+    <div id="b3-bloom" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = (abs) => abs - 16;
+
+      // Verse 5: heavy. Each word drops under its own weight and squashes on landing.
+      [["#b3-w1", 16.9], ["#b3-w2", 17.45], ["#b3-w3", 17.85], ["#b3-w4", 18.2], ["#b3-w5", 18.55]].forEach(([id, t], i) => {
+        const at = T(t) - 0.2;
+        tl.fromTo(id, { y: -80, opacity: 0, scaleX: 1, scaleY: 1, transformOrigin: "50% 100%" }, { y: 0, opacity: 1, duration: 0.2, ease: "power3.in" }, at);
+        tl.to(id, { keyframes: [{ scaleY: i === 3 ? 0.84 : 0.9, scaleX: i === 3 ? 1.08 : 1.05, duration: 0.06 }, { scaleY: 1.02, scaleX: 0.99, duration: 0.12 }, { scaleY: 1, scaleX: 1, duration: 0.16 }], ease: "power2.out" }, at + 0.2);
+      });
+      // "سيمضي" — it passes: the whole line leaves forward (RTL reading direction), accelerating.
+      tl.to("#b3-l5", { x: -1300, filter: "blur(14px)", duration: 0.55, ease: "power3.in" }, T(19.55));
+
+      // Verse 6: each word arrives from a different side, riding its beam of light.
+      const arrivals = [["#b3-w6", 20.6, { x: 320 }, ["#b3-beam1"]], ["#b3-w7", 21.15, { y: -280 }, ["#b3-beam2"]], ["#b3-w8", 21.5, { x: -320 }, ["#b3-beam3"]], ["#b3-w9", 21.65, { y: 280 }, ["#b3-beam4"]], ["#b3-w10", 21.9, { scale: 1.6 }, ["#b3-beam5", "#b3-beam6", "#b3-beam7", "#b3-beam8"]]];
+      arrivals.forEach(([id, t, from, beams]) => {
+        tl.fromTo(id, Object.assign({ x: 0, y: 0, scale: 1, opacity: 0, filter: "blur(12px)" }, from), { x: 0, y: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T(t) - 0.12);
+        beams.forEach((b, k) => tl.fromTo(b, { scaleX: 0, opacity: 0, transformOrigin: "100% 50%" }, { scaleX: 1, opacity: 1, duration: 0.9, ease: "expo.out" }, T(t) - 0.3 + k * 0.05));
+      });
+
+      // Light flood: the beams converge into a bloom that becomes the dawn of bayt4.
+      tl.fromTo("#b3-bloom", { scale: 0, opacity: 0 }, { scale: 7.5, opacity: 1, duration: 0.6, ease: "power3.in" }, T(22.6));
+      tl.to("#b3-l6", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, T(22.85));
+      window.__timelines["bayt3"] = tl;
+    })();
+  </script>
+</template>

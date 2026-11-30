@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "Amiri"; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .b2-line { position: absolute; left: 0; width: 1008px; text-align: center; direction: rtl; font-family: "Amiri", serif; font-weight: 700; line-height: 1.5; color: #f4ebdd; }
+    .b2-line .w { display: inline-block; padding: 0 6px; }
+    #b2-heart { position: absolute; left: 304px; top: 1040px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,246,226,1) 0%, rgba(255,214,150,0.65) 9%, rgba(255,180,120,0.18) 35%, rgba(255,170,120,0) 100%); }
+    #b2-hero { top: 664px; font-size: 212px; color: #fbeed6; text-shadow: 0 0 40px rgba(255,200,130,0.45); }
+    #b2-l3b { top: 1000px; font-size: 72px; }
+    #b2-glass { position: absolute; left: 74px; top: 640px; width: 860px; height: 300px; }
+    #b2-glass svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    #b2-l4 { top: 736px; font-size: 64px; color: rgba(244,235,221,0.2); }
+    #b2-occ { position: absolute; left: -300px; top: 0; width: 1680px; height: 3100px; clip-path: polygon(14% 0, 100% 9%, 90% 100%, 0 90%);
+      background: linear-gradient(170deg, #0a0c1c 0%, #05060f 46%, #1b2140 50%, #05060f 54%, #070815 100%); }
+  </style>
+  <div id="root" data-composition-id="bayt2" data-width="1080" data-height="1920">
+    <div id="b2-heart" data-layout-ignore></div>
+    <!-- صدر: تفاءلْ يا فؤادي لا تبالِ -->
+    <div id="b2-hero" class="b2-line"><span class="w" id="b2-w1">تفاءلْ</span></div>
+    <div id="b2-l3b" class="b2-line"><span class="w" id="b2-w2">يا</span> <span class="w" id="b2-w3">فؤادي</span> <span class="w" id="b2-w4">لا</span> <span class="w" id="b2-w5">تبالِ</span></div>
+    <!-- عجز: ودعْ عنك انكسارَ الذكرياتِ — on a pane of glass that breaks away -->
+    <div id="b2-glass" data-layout-allow-overflow data-layout-ignore>
+      <svg id="b2-svg" width="860" height="300" viewBox="0 0 860 300">
+        <g id="b2-shards"></g>
+        <rect id="b2-frame" x="0.5" y="0.5" width="859" height="299" fill="none" stroke="rgba(205,222,255,0.35)" stroke-width="1.5"></rect>
+        <g id="b2-cracks" fill="none" stroke="rgba(225,236,255,0.85)" stroke-width="1.6" stroke-linecap="round"></g>
+      </svg>
+    </div>
+    <div id="b2-l4" class="b2-line" data-layout-allow-overlap><span class="w" id="b2-w6">ودعْ</span> <span class="w" id="b2-w7">عنكَ</span> <span class="w" id="b2-w8">انكسارَ</span> <span class="w" id="b2-w9">الذكرياتِ</span></div>
+    <!-- Transition: a dark shard passes in front of the lens (foreground occlusion → bayt3) -->
+    <div id="b2-occ" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = (abs) => abs - 8.6; // absolute film seconds → scene seconds
+      const IVORY = "#f4ebdd", COLD = "#a9bde0";
+
+      // The horizon's point of light (from bayt1) rises to become the heart.
+      tl.fromTo("#b2-heart", { y: 0, scale: 0.35, opacity: 1 }, { y: -410, scale: 1, duration: 1.0, ease: "power2.inOut" }, 0);
+      tl.to("#b2-heart", { scale: 2.1, opacity: 0.55, duration: 1.2, ease: "expo.out" }, T(9.6));
+
+      // تفاءلْ: born from the light — one word, full width, whole-word blur-in.
+      tl.fromTo("#b2-w1", { opacity: 0, scale: 0.82, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, T(9.6));
+      [["#b2-w2", 10.35], ["#b2-w3", 10.5], ["#b2-w4", 10.95], ["#b2-w5", 11.15]].forEach(([id, t]) =>
+        tl.fromTo(id, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, T(t) - 0.06));
+      tl.to(["#b2-hero", "#b2-l3b"], { opacity: 0, y: -24, filter: "blur(10px)", duration: 0.32, ease: "power2.in", stagger: 0.05 }, T(12.3));
+      tl.to("#b2-heart", { opacity: 0, scale: 2.6, duration: 0.6, ease: "power2.in" }, T(12.3));
+
+      // Glass pane: shards are triangles fanned from the impact point; cracks are their edges.
+      const NS = "http://www.w3.org/2000/svg", IX = 470, IY = 130;
+      const per = [[0,0],[150,0],[300,0],[430,0],[600,0],[740,0],[860,0],[860,110],[860,220],[860,300],[700,300],[540,300],[400,300],[250,300],[110,300],[0,300],[0,180],[0,70]];
+      const shardG = document.getElementById("b2-shards"), crackG = document.getElementById("b2-cracks");
+      let s = 17; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+      const shards = [];
+      per.forEach((p, i) => {
+        const q = per[(i + 1) % per.length];
+        const poly = document.createElementNS(NS, "polygon");
+        poly.setAttribute("points", `${IX},${IY} ${p[0]},${p[1]} ${q[0]},${q[1]}`);
+        poly.setAttribute("fill", `rgba(${180 + r() * 40},${200 + r() * 30},255,${0.07 + r() * 0.05})`);
+        poly.setAttribute("stroke", "rgba(225,236,255,0)"); poly.setAttribute("stroke-width", "1.2");
+        poly.id = "b2-shard" + i; shardG.appendChild(poly); shards.push({ el: poly, cx: (IX + p[0] + q[0]) / 3 });
+        // Crack: slightly jagged path from impact to the perimeter point.
+        const mx = (IX + p[0]) / 2 + (r() - 0.5) * 30, my = (IY + p[1]) / 2 + (r() - 0.5) * 30;
+        const c = document.createElementNS(NS, "path");
+        c.setAttribute("d", `M${IX},${IY} L${mx},${my} L${p[0]},${p[1]}`); c.id = "b2-crack" + i;
+        crackG.appendChild(c);
+        const len = Math.hypot(mx - IX, my - IY) + Math.hypot(p[0] - mx, p[1] - my);
+        c.setAttribute("stroke-dasharray", len); c.setAttribute("stroke-dashoffset", len);
+        tl.fromTo(c, { attr: { "stroke-dashoffset": len } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.22 + r() * 0.18, ease: "expo.out" }, T(13.92) + r() * 0.08);
+      });
+
+      tl.fromTo("#b2-glass", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, T(12.75));
+      tl.fromTo("#b2-l4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T(12.8));
+      // Verse 4 words ink in; انكسارَ turns cold.
+      [["#b2-w6", 13.15], ["#b2-w7", 13.6], ["#b2-w8", 13.95], ["#b2-w9", 14.5]].forEach(([id, t]) =>
+        tl.fromTo(id, { color: "rgba(244,235,221,0.2)" }, { color: id === "#b2-w8" ? COLD : IVORY, duration: 0.4, ease: "power2.out" }, T(t) - 0.07));
+      // Impact: the pane takes the hit (anticipation → recoil, damped).
+      tl.fromTo("#b2-glass", { x: 0 }, { keyframes: [{ x: -9, duration: 0.05 }, { x: 6, duration: 0.07 }, { x: -3, duration: 0.08 }, { x: 0, duration: 0.1 }], ease: "power1.out" }, T(13.92));
+      tl.fromTo("#b2-l4", { x: 0 }, { keyframes: [{ x: -5, duration: 0.05 }, { x: 3, duration: 0.07 }, { x: 0, duration: 0.12 }] }, T(13.94));
+
+      // الذكرياتِ: the shards fall away under gravity; the words stay, freed.
+      const FALL = T(14.55);
+      tl.to("#b2-frame", { opacity: 0, duration: 0.15 }, FALL);
+      tl.to("#b2-cracks", { opacity: 0, duration: 0.2 }, FALL + 0.05);
+      shards.forEach((sh, i) => {
+        const delay = Math.abs(sh.cx - IX) / 860 * 0.35 + r() * 0.1;
+        tl.set(sh.el, { attr: { stroke: "rgba(225,236,255,0.55)" } }, FALL);
+        tl.fromTo(sh.el, { x: 0, y: 0, rotation: 0, opacity: 1, transformOrigin: "50% 50%" },
+          { x: (sh.cx - IX) * (0.25 + r() * 0.3), y: 1100 + r() * 500, rotation: (r() - 0.5) * 140, opacity: 0.15, duration: 1.2 + r() * 0.5, ease: "power2.in" }, FALL + delay);
+      });
+      tl.to("#b2-l4", { textShadow: "0 0 26px rgba(244,235,221,0.35)", duration: 0.8, ease: "power2.out" }, FALL + 0.2);
+
+      // Exit: one large dark shard sweeps past the lens; bayt3 is behind it.
+      tl.fromTo("#b2-occ", { y: -3200 }, { y: 2100, duration: 1.0, ease: "none" }, T(15.4));
+      window.__timelines["bayt2"] = tl;
+    })();
+  </script>
+</template>
