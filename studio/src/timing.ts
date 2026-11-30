@@ -3,7 +3,7 @@
 import cues from './cues.json';
 
 export type Word = {w: string; f: number};
-export type Line = {start: number; end: number; style?: string; words: Word[]};
+export type Line = {start: number; end: number; type?: Record<string, unknown>; typeReason?: string; words: Word[]};
 export const CUES = cues as typeof cues & {voice: string | null; lines: Line[]};
 export const FPS = CUES.fps;
 export const END = CUES.durationInFrames;

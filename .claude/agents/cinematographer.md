@@ -16,3 +16,8 @@ Craft rules:
 - Give the editor numbers: crop window (x, y, w, h in source pixels), push start→end scale, easing, in/out points.
 - Extract a frame per candidate shot (`ffmpeg -ss T -frames:v 1`) and look at it before choosing.
 Do not choose fonts, colours or music.
+
+## Artistic standards (Binding standards: .claude/skills/cinematic-production/references/artistic-standards.md, §1-3)
+- Composition and movement serve the dramatic arc: plan how distance, scale and movement change from opening to resolution.
+- Keep consistency within a sequence (light direction, temperature, lens feel); a break must be motivated by a turn in the text.
+- Use the reference's shot sizes and angles (from style_notes.md) as grammar, adapted to this film, never copied shot for shot.

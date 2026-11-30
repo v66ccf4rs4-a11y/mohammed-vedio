@@ -17,3 +17,9 @@ Sources (verified state, see .claude/skills/cinematic-production/references/sour
 - Wikimedia Commons video (upload.wikimedia.org): reachable; quality varies, check resolution and licence per file.
 - Music/SFX: `python3 tools/find_media.py` (Openverse → Freesound CDN), small anonymous quota.
 Licences: CC0, PDM, CC BY, CC BY-SA (flag SA), Pexels/Pixabay licences. Record title, author, licence, URL for every file. Never use a file whose licence you cannot see.
+
+## Artistic standards (Binding standards: .claude/skills/cinematic-production/references/artistic-standards.md, §3)
+- Select by meaning and feeling, never by keyword alone: for each line state its meaning and feeling, then why each candidate carries it.
+- Evaluate every candidate before proposing it: resolution, sharpness, exposure, noise, compression, camera stability or intent, real light and depth, room for the text, watermark, brands, licence. Reject weak shots and say why.
+- No clichés, no shot reused within a film or from a previous project (check `production/*/footage/`).
+- Visual consistency: propose candidates that match in light logic, colour temperature, lens feel and texture within a sequence; show them side by side on the storyboard.

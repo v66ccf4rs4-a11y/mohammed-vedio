@@ -17,7 +17,6 @@
   {
    "start": 22,
    "end": 62,
-   "style": "ruqaa",
    "words": [
     {
      "w": "من",
@@ -36,7 +35,6 @@
   {
    "start": 66,
    "end": 112,
-   "style": "naskh",
    "words": [
     {
      "w": "يولد",
@@ -59,7 +57,6 @@
   {
    "start": 146,
    "end": 200,
-   "style": "ruqaa-gold",
    "words": [
     {
      "w": "هذه",
@@ -75,5 +72,9 @@
     }
    ]
   }
- ]
+ ],
+ "type": {
+  "face": "naskh"
+ },
+ "sfx": []
 }

@@ -1,9 +1,12 @@
-"""Sound design + mix from src/cues.json — the same cue sheet that drives the picture.
+"""Sound mix from src/cues.json — the same cue sheet that drives the picture.
 
-Layers: music bed (licensed, trimmed to its analysed window) · riser into the cut (synthesised) ·
-whoosh and impact peak-aligned on the cut · soft accents on Ruqaa (emphasis) lines and the credit ·
-narrator's own recording (if cues.voice) with a light dialogue chain; music and SFX duck under it.
-Master: two-pass loudnorm to -14 LUFS integrated, -1 dBTP (social platforms).
+The narrator's recording leads. Nothing is added automatically: there is no default whoosh,
+impact or riser on cuts. Every sound effect is listed in cues.sfx with a reason from the storyboard:
+  "sfx": [{"file": "assets/library/sfx/x.mp3", "f": 128, "align": "peak", "gain": -6, "reason": "door closes on the cut"}]
+Music (optional, chosen for meaning and emotion): "music": {"file": ..., "start": 8, "gain": -3}.
+Voice clarity: light dialogue chain on the voice (high-pass, presence, gentle compression), a 3 kHz
+dip in the music while a voice exists, and sidechain ducking of music + SFX under the voice.
+Master: two-pass loudnorm to -14 LUFS integrated, -1 dBTP.
 
 Usage: python3 tools/sound.py [out.wav] [--cues src/cues.json]
 """
@@ -13,10 +16,6 @@ import librosa
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-SFX = os.path.join(ROOT, "assets/library/sfx")
-WHOOSH = f"{SFX}/eab8a6e2_Deep_Whoosh__1.mp3"
-IMPACT = f"{SFX}/4eefa3d1_Deep_Cinematic_Impact.mp3"
-ACCENT = f"{SFX}/10342426_Soft_Cinematic_Impact.mp3"
 R = 48000
 
 
@@ -35,45 +34,38 @@ def main():
     cues_path = sys.argv[sys.argv.index("--cues") + 1] if "--cues" in sys.argv else os.path.join(ROOT, "src/cues.json")
     c = json.load(open(cues_path))
     fps, dur = c["fps"], c["durationInFrames"] / c["fps"]
-    lines = c["lines"]
-    mid = lines[(len(lines) + 1) // 2] if lines else None
-    cut = (c.get("cut") or (mid["start"] - 6 if mid else c["durationInFrames"] // 2)) / fps
-
     tmp = tempfile.mkdtemp()
-    riser = f"{tmp}/riser.wav"  # synthesised: no licence needed
-    subprocess.run(["sox", "-n", "-r", str(R), "-c", "2", riser, "synth", "1.6", "sine", "160-1200", "synth", "1.6",
-                    "pinknoise", "amod", "0.6", "fade", "p", "1.6", "0", "0", "vol", "0.18"], check=True)
-
-    inputs, chains = [], []
+    inputs, chains, n = [], [], [0]  # n[0] counts inputs: argv length is not 2 per input (lavfi needs more)
 
     def add(path, at, gain_db=0.0, pre=""):
-        inputs.extend(["-i", path]); i = len(inputs) // 2 - 1
+        inputs.extend(["-i", path]); i = n[0]; n[0] += 1
         ms = max(0, int(at * 1000))
         chains.append(f"[{i}]{pre}aresample={R},aformat=channel_layouts=stereo,volume={gain_db}dB,adelay={ms}|{ms}[s{i}]")
 
     m = c.get("music")
     if m:
-        mpath = os.path.join(ROOT, m["file"])
-        add(mpath, 0, -3, f"atrim={m.get('start', 0)}:{m.get('start', 0) + dur},asetpts=PTS-STARTPTS,"
-                         f"afade=t=in:d=1.0,afade=t=out:st={dur - 1.5}:d=1.5,")
-    add(riser, cut - 1.6)
-    add(WHOOSH, cut - peak(WHOOSH), -2)
-    add(IMPACT, cut - peak(IMPACT), -1)
-    last = -9
-    for l in lines:  # accents on emphasis lines, at most one per 3 s
-        t = l["start"] / fps
-        if (l.get("style") or "").startswith("ruqaa") and t - last >= 3 and abs(t - cut) > 1:
-            add(ACCENT, t - peak(ACCENT), -9); last = t
-    if c.get("credit"):
-        add(ACCENT, c["credit"]["start"] / fps - peak(ACCENT), -8)
+        dip = "equalizer=f=3000:t=q:w=1.0:g=-3," if c.get("voice") else ""  # leave the voice's presence band clear
+        add(os.path.join(ROOT, m["file"]), 0, m.get("gain", -3),
+            f"atrim={m.get('start', 0)}:{m.get('start', 0) + dur},asetpts=PTS-STARTPTS,{dip}"
+            f"afade=t=in:d={m.get('fadeIn', 1.0)},afade=t=out:st={dur - 1.5}:d=1.5,")
+    for x in c.get("sfx", []):
+        if not x.get("reason"):
+            raise SystemExit(f"sfx {x.get('file')} has no 'reason': every effect must be motivated by the storyboard")
+        path = os.path.join(ROOT, x["file"])
+        t = x["f"] / fps if "f" in x else x["at"]
+        add(path, t - (peak(path) if x.get("align", "peak") == "peak" else 0), x.get("gain", -6))
 
-    n_fx = len(inputs) // 2
+    n_fx = n[0]
+    if n_fx == 0 and not c.get("voice"):
+        raise SystemExit("nothing to mix: no voice, music or sfx in cues")
+    if n_fx == 0:  # voice only: a silent bed keeps the graph identical
+        inputs.extend(["-f", "lavfi", "-t", str(dur), "-i", f"anullsrc=r={R}:cl=stereo"]); chains.append("[0]anull[s0]"); n[0] = n_fx = 1
     graph = ";".join(chains) + ";" + "".join(f"[s{i}]" for i in range(n_fx)) + \
         f"amix=inputs={n_fx}:normalize=0:duration=longest,apad,atrim=0:{dur}[fx]"
     if c.get("voice"):
         add(c["voice"], c.get("voOffset", 0), 0,
             "highpass=f=70,equalizer=f=3000:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=10:release=150,")
-        v = len(inputs) // 2 - 1
+        v = n[0] - 1
         graph = ";".join(chains) + ";" + "".join(f"[s{i}]" for i in range(n_fx)) + \
             f"amix=inputs={n_fx}:normalize=0:duration=longest,apad,atrim=0:{dur}[fx];" \
             f"[s{v}]apad,atrim=0:{dur},asplit[vo][key];" \
@@ -91,7 +83,7 @@ def main():
     j = json.loads(meas[meas.rindex("{"):])
     ff("-i", pre, "-af", f"loudnorm=I=-14:TP=-1:LRA=11:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
        f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}", "-ar", str(R), out)
-    print(f"sound: {out}  ({dur:.2f}s, cut at {cut:.2f}s, {n_fx} fx layers, voice={'yes' if c.get('voice') else 'no'})")
+    print(f"sound: {out}  ({dur:.2f}s, music={'yes' if m else 'no'}, sfx={len(c.get('sfx', []))}, voice={'yes' if c.get('voice') else 'no'})")
 
 
 if __name__ == "__main__":

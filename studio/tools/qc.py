@@ -49,10 +49,18 @@ def main():
     spans = [(float(x), float(y)) for x, y in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bd)]
     bad = [s for s in spans if s[0] > 0.5 and s[1] < dur - 0.7]
     check("no black gaps mid-film", not bad, f"{len(spans)} black spans, {len(bad)} mid-film")
-    # typography: Ruqaa draws final/isolated qaf without dots (عمق reads عمو)
+    # typography: Ruqaa faces draw final/isolated qaf without dots (عمق reads عمو). Never rephrase the
+    # narrator's text: report it so the visual identity decides the face for the WHOLE work.
+    work_face = (cues.get("type") or {}).get("face", "naskh")
     qaf = [" ".join(w["w"] for w in l["words"]) for l in cues["lines"]
-           if (l.get("style") or "").startswith("ruqaa") and any(w["w"].rstrip(".،!؟").endswith("ق") for w in l["words"])]
-    check("Ruqaa lines avoid final ق", not qaf, "; ".join(qaf) or "ok")
+           if ((l.get("type") or {}).get("face", work_face)).startswith("ruqaa")
+           and any(re.sub(r"[\u064B-\u0652.،!؟:؛]+$", "", w["w"]).endswith("ق") for w in l["words"])]
+    check("Ruqaa final-ق reviewed", not qaf or cues.get("ruqaaQafAccepted", False),
+          ("; ".join(qaf) + " — decide the face for the whole work, or set ruqaaQafAccepted after the user agrees") if qaf else "ok")
+    # one face for the work: a per-line face change needs a written artistic reason
+    faces = {(l.get("type") or {}).get("face", work_face) for l in cues["lines"]}
+    unexplained = [i + 1 for i, l in enumerate(cues["lines"]) if (l.get("type") or {}).get("face", work_face) != work_face and not l.get("typeReason")]
+    check("face changes are motivated", not unexplained, f"faces {sorted(faces)}" + (f"; lines without typeReason: {unexplained}" if unexplained else ""))
     # licences: every library file referenced in cues must be in a CREDITS.md
     used = [cues["music"]["file"]] if cues.get("music") else []
     credits = "".join(open(os.path.join(dp, f)).read() for dp, _, fs in os.walk(os.path.join(ROOT, "assets/library")) for f in fs if f == "CREDITS.md")

@@ -18,3 +18,9 @@ On failure: write the failure, the evidence and the OWNER agent from WORKFLOW.md
 - FAIL if any final render exists without `APPROVED by user` in STATUS.md.
 - FAIL if any shot is not real footage with a recorded licence, or departs from the approved storyboard without a recorded decision.
 - Visual review per shot: the image carries the line's meaning; composition, light and movement match the storyboard; text sits in the composition and is readable.
+
+## Independent artistic review (Binding standards: .claude/skills/cinematic-production/references/artistic-standards.md, §6; rubric: references/artistic-review.md)
+- Two separate gates: the technical gate (`tools/qc.py`) and the artistic review. Passing the technical gate is never evidence of artistic success and earns no points in the review.
+- Run the artistic review in a separate pass with fresh eyes, from evidence only (stills at every shot midpoint and cut, the first and last 3 s frame by frame, analyze_reference.py on the finished film vs the reference, a full listen). Score the ten criteria 1-5 with justifications citing frames/timestamps; write production/<slug>/artistic_review.md.
+- Pass only if every criterion ≥ 4 and direction, dramatic coherence, shot selection and typography are 5 (or waived by the user in writing). Otherwise FAIL with owner and fix per finding; re-review in full after fixes.
+- Also check that the on-screen text is exactly the narrator's original text (compare with the script or the approved transcript).

@@ -1,33 +1,47 @@
 import {CSSProperties} from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CUES, CUT, LINES} from '../timing';
-import {ArabicWords} from './ArabicWords';
+import {Anim, ArabicWords} from './ArabicWords';
 
-// Type styles. Ruqaa carries the emotional lines; Naskh (Amiri) the narrative ones.
-// Ruqaa has no kashida: stretch words only in Naskh.
-const STYLES: Record<string, {style: CSSProperties; glow: string}> = {
-  'ruqaa': {style: {fontFamily: 'Ruqaa', fontWeight: 700, fontSize: 150, color: '#fff3e0', lineHeight: 1.7}, glow: '#ffb766'},
-  'ruqaa-gold': {style: {fontFamily: 'Ruqaa', fontWeight: 700, fontSize: 150, color: '#f6d293', lineHeight: 1.7}, glow: '#ffbf5a'},
-  'naskh': {style: {fontFamily: 'Amiri', fontWeight: 700, fontSize: 104, color: '#ffe2bd', lineHeight: 1.6}, glow: '#ffb766'},
-  'kufi': {style: {fontFamily: 'Reem Kufi', fontWeight: 700, fontSize: 120, color: '#fff3e0'}, glow: '#ffb766'},
+// Typography is decided per WORK (cues.type) in the visual identity, then adjusted per SHOT/LINE only
+// with a written reason (line.typeReason). There is no automatic alternation of faces.
+const FACES: Record<string, CSSProperties> = {
+  ruqaa: {fontFamily: 'Ruqaa', fontWeight: 700},
+  'ruqaa-ink': {fontFamily: 'Ruqaa Ink', fontWeight: 700},
+  naskh: {fontFamily: 'Amiri', fontWeight: 700},
+  kufi: {fontFamily: 'Reem Kufi', fontWeight: 700},
+  rakkas: {fontFamily: 'Rakkas', fontWeight: 400},
+  sans: {fontFamily: 'Cairo', fontWeight: 600},
 };
 
-// One line on screen at a time; each holds until the next starts (or 20 frames past its last word).
+// Where the line sits in the shot's composition (agreed with the cinematographer on the storyboard frame).
+export type Place = {x?: number; y?: number; width?: number; align?: 'right' | 'center' | 'left'};
+type Type = {face?: string; size?: number; color?: string; anim?: Anim; place?: Place; shadow?: string; lineHeight?: number};
+
+const WORK: Type = {face: 'naskh', size: 96, color: '#f2efe9', anim: 'words', lineHeight: 1.6,
+  place: {y: 0.24, width: 0.84, align: 'center'}, ...((CUES as {type?: Type}).type ?? {})};
+
 export const Captions = () => {
   const frame = useCurrentFrame();
   return (
     <>
       {LINES.map((l, i) => {
+        const t: Type = {...WORK, ...((l as {type?: Type}).type ?? {})};
+        const p: Place = {...WORK.place, ...t.place};
         const next = LINES[i + 1]?.start ?? Infinity;
-        // a line spoken before the cut must be gone by the cut (never ride over the next scene)
+        // leaves before the next line and before the cut (never rides over the next shot)
         const hold = Math.min(next - 8, l.end + 20, l.start < CUT ? CUT - 12 : Infinity);
         if (frame < l.start - 2 || frame > hold + 12) return null;
-        const s = STYLES[l.style ?? (i % 2 ? 'naskh' : 'ruqaa')] ?? STYLES.ruqaa;
-        const top = l.start >= CUT; // after the cut the subject sits mid-frame: move text low
+        const w = (p.width ?? 0.84) * 100;
         return (
-          <AbsoluteFill key={i} style={{justifyContent: top ? 'flex-end' : 'flex-start', alignItems: 'center',
-            padding: top ? '0 70px 420px' : '430px 70px 0'}}>
-            <ArabicWords words={l.words} style={s.style} glow={s.glow} hold={hold} />
+          <AbsoluteFill key={i}>
+            <div style={{position: 'absolute', top: `${(p.y ?? 0.24) * 100}%`, width: `${w}%`,
+              right: p.align === 'right' ? `${(p.x ?? 0.08) * 100}%` : undefined,
+              left: p.align === 'left' ? `${(p.x ?? 0.08) * 100}%` : p.align === 'center' || !p.align ? `${(100 - w) / 2}%` : undefined}}>
+              <ArabicWords words={l.words} anim={t.anim} hold={hold} shadow={t.shadow}
+                style={{...FACES[t.face ?? 'naskh'], fontSize: t.size, color: t.color, lineHeight: t.lineHeight,
+                  justifyContent: p.align === 'right' ? 'flex-start' : p.align === 'left' ? 'flex-end' : 'center'}} />
+            </div>
           </AbsoluteFill>
         );
       })}
@@ -40,8 +54,8 @@ const Credit = ({ar, en, start, frame}: {ar: string; en: string; start: number; 
   const o = interpolate(frame, [start, start + 20], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 170, opacity: o}}>
-      <div dir="rtl" style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 44, color: '#f5e6cc', textShadow: '0 2px 20px #000'}}>{ar}</div>
-      <div style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 26, color: '#c9b48f', marginTop: 8, letterSpacing: '0.4em'}}>{en}</div>
+      <div dir="rtl" style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 44, color: '#f2efe9'}}>{ar}</div>
+      <div style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 26, color: '#c8c4bc', marginTop: 8, letterSpacing: '0.4em'}}>{en}</div>
     </AbsoluteFill>
   );
 };

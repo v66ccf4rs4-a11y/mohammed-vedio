@@ -1,13 +1,17 @@
 """Reference film analysis: extract the director's grammar before designing anything.
 
-Per shot: start/length, camera behaviour (static / slow move / handheld-fast from optical flow),
-exposure key (low/mid/high), contrast, saturation, dominant palette, framing weight (where the
-brightness mass sits in a 3x3 grid). Whole film: cut rhythm (median/mean shot length, cuts per
-10 s, acceleration), palette, average look. Writes <out>/reference.json and <out>/contact_sheet.jpg
-(one mid-frame per shot, labelled) for the storyboard.
+Transitions: hard cut, dissolve (mid-frame is a blend of the frames around it) and fade through
+black, each with its time and duration. Per shot: start/length, camera move (push-in, pull-out,
+pan, tilt, roll, locked-off, handheld), exposure key, contrast, saturation, palette, framing weight.
+Whole film: shot-length rhythm and pace change, transition mix, colour identity (palette weighted
+by screen time, warm/cool, tint), and the sound-picture relation (share of cuts on audio onsets,
+level jumps at cuts, tempo, quiet passages).
+Not automated (no model available without new installs): shot size, camera angle, on-screen text
+and typography — judge them by eye from contact_sheet.jpg and --frames dumps.
 
 Usage: python3 tools/analyze_reference.py <reference.mp4> <outdir> [--threshold 27]
-Tools: PySceneDetect (cuts), OpenCV (flow, colour), FFmpeg (frames). CPU-only.
+       python3 tools/analyze_reference.py <reference.mp4> <outdir> --frames 12.0 14.5   # every frame of a passage
+Tools: PySceneDetect (cuts), OpenCV (flow, colour), librosa (audio), FFmpeg (frames). CPU-only.
 """
 import argparse, json, os, subprocess
 
@@ -101,14 +105,134 @@ def describe(mag, jitter):
     return "slow move" if mag < 1.5 else "fast move"
 
 
+def signals(path):
+    """Decode every frame small: per-frame luma, frame difference, and the small frames themselves."""
+    cap = cv2.VideoCapture(path); fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    small, luma = [], []
+    while True:
+        ok, f = cap.read()
+        if not ok:
+            break
+        g = cv2.cvtColor(cv2.resize(f, (96, int(96 * f.shape[0] / f.shape[1]))), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        small.append(g); luma.append(g.mean())
+    diff = np.array([0.0] + [float(np.abs(b - a).mean()) for a, b in zip(small, small[1:])])
+    return fps, np.array(small), np.array(luma), diff
+
+
+def transitions(small, luma, diff, fps, cut_frames):
+    """Classify boundaries. Returns [{type, start, end (frames)}] sorted, gradual ones first-class."""
+    out, used = [], np.zeros(len(luma), bool)
+    black = luma < 0.05
+    i = 0
+    while i < len(luma):  # fades through black
+        if black[i]:
+            j = i
+            while j + 1 < len(luma) and black[j + 1]: j += 1
+            a = i
+            while a > 0 and luma[a - 1] > luma[a] + 0.002: a -= 1
+            b = j
+            while b + 1 < len(luma) and luma[b + 1] > luma[b] + 0.002: b += 1
+            kind = "fade in" if a == 0 else "fade out" if b >= len(luma) - 1 else "fade through black"
+            out.append({"type": kind, "start": a, "end": b}); used[max(0, a - 2):b + 3] = True
+            i = j + 1
+        else:
+            i += 1
+    # dissolves: at frame m the picture is the average of the frames k before and k after (tested for
+    # k = 15/10/6). True inside a dissolve; false for pans (shifted texture), hard cuts and fades.
+    hit = np.zeros(len(luma), int)
+    for m in range(6, len(small) - 6):
+        if used[m]: continue
+        for k in (15, 10, 6):
+            if m - k < 0 or m + k >= len(small): continue
+            A, B, M = small[m - k], small[m + k], small[m]
+            gap = np.abs(A - B).mean()
+            if gap > 0.04 and np.abs(M - (A + B) / 2).mean() / gap < 0.3:
+                hit[m] = k; break
+    m = 0
+    while m < len(hit):
+        if hit[m]:
+            e = m
+            while e + 1 < len(hit) and (hit[e + 1] or (e + 2 < len(hit) and hit[e + 2])): e += 1
+            k = int(hit[m:e + 1].max())
+            if e - m + 1 >= 3:  # a few consecutive blend frames, not a single coincidence
+                st, en = max(0, m - k), min(len(luma) - 1, e + k)
+                out.append({"type": "dissolve", "start": st, "end": en}); used[st:en + 1] = True
+            m = e + 1
+        else:
+            m += 1
+    for c in cut_frames:  # hard cuts from PySceneDetect, unless they sit inside a gradual transition
+        if not used[max(0, c - 3):c + 4].any():
+            out.append({"type": "cut", "start": c, "end": c})
+    return sorted(out, key=lambda t: t["start"])
+
+
+def colour_identity(frames_w):
+    """Palette weighted by screen time + warm/cool and tint from mean Lab a*/b*."""
+    px = np.vstack([cv2.resize(f, (48, 48)).reshape(-1, 3) for f, w in frames_w for _ in range(max(1, int(round(w))))]).astype(np.float32)
+    lab = cv2.cvtColor(px.reshape(-1, 1, 3).astype(np.uint8), cv2.COLOR_BGR2LAB).reshape(-1, 3).astype(np.float32)
+    a, b = lab[:, 1].mean() - 128, lab[:, 2].mean() - 128
+    pal = palette(np.uint8(px).reshape(-1, 48, 3), 6)
+    return {"palette": pal, "temperature": "warm" if b > 6 else "cool" if b < -4 else "neutral",
+            "tint": "magenta" if a > 5 else "green" if a < -5 else "neutral", "lab_a": round(float(a), 1), "lab_b": round(float(b), 1)}
+
+
+def sound_picture(path, cut_times, dur):
+    """Sound-picture relation from the reference's own soundtrack (librosa)."""
+    try:
+        import librosa
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "22050", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        y = np.frombuffer(pcm, np.float32)
+    except Exception:
+        return {"audio": "none"}
+    if len(y) < 22050:
+        return {"audio": "none"}
+    on = librosa.onset.onset_detect(y=y, sr=22050, units="time", backtrack=False)
+    tempo = float(np.atleast_1d(librosa.beat.beat_track(y=y, sr=22050)[0])[0])
+    rms = librosa.feature.rms(y=y)[0]; t = librosa.times_like(rms, sr=22050); db = 20 * np.log10(rms + 1e-9)
+    on_cut = [c for c in cut_times if np.any(np.abs(on - c) <= 2.5 / 30)]
+    jumps = [c for c in cut_times if abs(db[(t > c) & (t < c + 0.3)].mean() - db[(t > c - 0.3) & (t < c)].mean()) >= 6]
+    quiet = db < np.percentile(db, 90) - 30
+    runs, r = [], 0
+    for i, v in enumerate(np.append(quiet, False)):
+        if v: r += 1
+        else:
+            if r * (t[1] - t[0]) >= 0.5: runs.append(round(float(t[i - r]), 2))
+            r = 0
+    return {"tempo_bpm": round(tempo, 1), "onsets_per_s": round(len(on) / dur, 2),
+            "cuts_on_audio_onset": f"{len(on_cut)}/{len(cut_times)}", "cuts_with_level_jump": f"{len(jumps)}/{len(cut_times)}",
+            "quiet_passages_at": runs[:20]}
+
+
+def dump_frames(path, out, a, b):
+    d = os.path.join(out, f"frames_{a:.2f}-{b:.2f}"); os.makedirs(d, exist_ok=True)
+    fps = eval(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                               "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout.strip())
+    # files are named by their absolute frame number in the film, so notes can cite them
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-to", str(b), "-i", path, "-vsync", "0",
+                    "-start_number", str(round(a * fps)), os.path.join(d, "f_%06d.jpg")], check=True)
+    print(f"{len(os.listdir(d))} frames -> {d}")
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("out")
-    ap.add_argument("--threshold", type=float, default=27.0); o = ap.parse_args()
+    ap.add_argument("--threshold", type=float, default=27.0); ap.add_argument("--frames", nargs=2, type=float)
+    o = ap.parse_args()
     os.makedirs(o.out, exist_ok=True)
-    scenes = detect(o.video, ContentDetector(threshold=o.threshold))
+    if o.frames:
+        return dump_frames(o.video, o.out, *o.frames)
+    fps, small, luma, diff = signals(o.video)
+    dur = len(luma) / fps
+    cuts = [s.frame_num for s, _ in detect(o.video, ContentDetector(threshold=o.threshold))[1:]]
+    trans = transitions(small, luma, diff, fps, cuts)
+    # shots are the spans between transitions (gradual transitions belong to neither shot)
+    edges, prev = [], 0
+    for t in trans:
+        if t["start"] > prev: edges.append((prev, t["start"]))
+        prev = t["end"] + (0 if t["type"] == "cut" else 1)
+    if prev < len(luma): edges.append((prev, len(luma)))
+    spans = [(a / fps, b / fps) for a, b in edges if b - a >= 3] or [(0.0, dur)]
     cap = cv2.VideoCapture(o.video)
-    dur = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 30)
-    spans = [(s.get_seconds(), e.get_seconds()) for s, e in scenes] or [(0.0, dur)]
     shots, thumbs = [], []
     for i, (a, b) in enumerate(spans):
         mid = frame_at(cap, (a + b) / 2)
@@ -143,6 +267,13 @@ def main():
         "key_mix": {k: int(sum(s["key"] == k for s in shots)) for k in ("low", "mid", "high")},
         "avg_saturation": round(float(np.mean([s["saturation"] for s in shots])), 2),
         "avg_contrast": round(float(np.mean([s["contrast"] for s in shots])), 2),
+        "move_mix": {k: int(sum(k in s["move"] for s in shots)) for k in ("locked-off", "push-in", "pull-out", "pan", "tilt", "roll", "undetermined")},
+        "transitions": [{"type": t["type"], "at": round(t["start"] / fps, 2), "duration": round((t["end"] - t["start"] + 1) / fps, 2) if t["type"] != "cut" else 0}
+                        for t in trans],
+        "transition_mix": {k: sum(t["type"] == k for t in trans) for k in ("cut", "dissolve", "fade through black", "fade in", "fade out")},
+        "colour": colour_identity([(frame_at(cap, (a + b) / 2), b - a) for a, b in spans if frame_at(cap, (a + b) / 2) is not None]),
+        "sound_picture": sound_picture(o.video, [t["start"] / fps for t in trans if t["type"] == "cut"], dur),
+        "not_automated": "shot size, camera angle, on-screen typography: judge from contact_sheet.jpg and --frames",
     }
     json.dump({"film": film, "shots": shots}, open(os.path.join(o.out, "reference.json"), "w"), indent=1)
     if thumbs:

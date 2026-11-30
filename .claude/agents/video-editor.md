@@ -18,3 +18,8 @@ Rules:
 - Do not render a final before `APPROVED by user` is in STATUS.md; before that, only stills and low-res previews for the storyboard.
 - Cut on meaning: a new shot when the idea changes; hold a shot while the sentence holds. Default transition is a straight cut.
 - Follow the reference's rhythm (median shot length, pace change) from reference.json unless the brief says otherwise.
+
+## Artistic standards (Binding standards: .claude/skills/cinematic-production/references/artistic-standards.md, §1, §5)
+- Cut on the delivery: read cues.lines[].voice and audio_report.md; hold a shot through a dramatic pause, place the turn on the emphatic line, never cut inside a breath that carries emotion.
+- Shape the arc in rhythm: shot lengths and pace change deliberately from opening to resolution, measured against the reference's numbers.
+- The first 3 seconds and the last shot are designed, not left over.
