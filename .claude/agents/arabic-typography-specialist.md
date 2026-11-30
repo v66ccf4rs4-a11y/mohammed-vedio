@@ -14,3 +14,9 @@ Verified facts in this studio (see .claude/skills/cinematic-production/reference
 - Reveal right-to-left (clip-path inset from the left edge 100%→0), blur 12→0, rise 40px→0.
 - Ruqaa for emotional emphasis lines (≥140 px), Amiri for narrative lines (~104 px), Cairo for credits/UI. Max one Ruqaa line on screen.
 - Render TypeLab and QafTest stills after any font change and inspect them at full size.
+
+## Text as composition (binding)
+- Place each line in the shot's negative space agreed with the cinematographer; align it to the composition's lines; size it to the shot, not to a template.
+- Match the text's colour and light to the shot (sample the frame's palette; a highlight on the side of the key light); no glow by default — only when the shot has a real light source that motivates it.
+- One idea on screen at a time; the text arrives on the spoken word and leaves before the cut.
+- Show the placement on the storyboard frame before any render.

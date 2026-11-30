@@ -2,55 +2,85 @@
 
 هذا الملف هو المرجع الأعلى لكل الوكلاء. إذا تعارض مع تعليمات أي وكيل، يُقدَّم هذا الملف.
 
-## المبادئ الثلاثة التي تمنع التكرار والتعارض
+## المنهجية الإخراجية (ملزمة)
+
+1. **التصوير الحقيقي أولًا.**
+   - كل مشهد هو لقطة فيديو حقيقية، عالية الجودة، ومرخّصة للاستخدام.
+   - لا مشاهد تجريدية، ولا مجسمات، ولا رسومات برمجية تحل محل التصوير.
+2. **Remotion وHyperFrames أدوات مونتاج وتحريك ومؤثرات فوق التصوير، لا بديل عنه.**
+   - استخداماتها: القص، وإعادة التأطير، والحركة الدقيقة داخل اللقطة، والنص العربي، والتراكب، والانتقالات.
+3. **كل لقطة مرتبطة بمعنى الجملة التي تُقال فوقها وبالشعور الذي تحمله.** لا توجد لقطة «للتزيين».
+4. **لغة الفيلم الوثائقي والإعلان الاحترافي:**
+   - تكوين مدروس.
+   - عمق ميدان حقيقي.
+   - إضاءة لها مصدر منطقي.
+   - حركة كاميرا لها دافع.
+5. **الكتابة العربية جزء من التكوين:**
+   - تُوضع في المساحة السلبية للقطة.
+   - تتبع خطوط التكوين.
+   - يتناسق لونها وإضاءتها مع اللقطة.
+   - لا تُلصق فوق الصورة كأنها شريط ترجمة.
+6. **لا مؤثر ولا انتقال لاستعراض القدرة البرمجية.**
+   - الانتقال الافتراضي هو القطع المباشر.
+   - أي انتقال آخر يحتاج مبررًا مكتوبًا في لوحة المشاهد.
+7. **الهوية اللونية مستخرجة من الفيديو المرجعي ومن موضوع الفيلم.** لا توجد لوحة افتراضية، والذهبي والبرتقالي ليسا خيارًا تلقائيًا.
+8. **التعليق الصوتي هو تسجيل المستخدم الأصلي دائمًا.** لا صوت اصطناعي ولا استنساخ صوت.
+9. **بوابة الموافقة:** لا تصيير نهائي قبل موافقة المستخدم الصريحة على لوحة المشاهد والهوية البصرية، مسجّلة في `STATUS.md`.
+
+> المشهدان `src/scenes/DesertScene.tsx` و`CosmicScene.tsx` كانا اختبارًا تقنيًا للأدوات فقط. **لا يُستخدمان قوالب، ولا يُبنى عليهما.**
+
+## مبادئ منع التكرار والتعارض
 
 1. **مالك واحد لكل ملف.** لا يكتب وكيل في ملف لا يملكه، ويطلب التعديل من مالكه عبر `STATUS.md`.
-2. **التسليم عبر الملفات فقط.** كل مرحلة تُنتج ملفًا بالاسم المحدد في الجدول، والمرحلة التالية لا تبدأ إلا عند وجوده.
-3. **مصدر واحد للتوقيت.** الملف `cues.json` يقود الصورة (`src/timing.ts`) والصوت (`tools/sound.py`) معًا، فلا يمكن أن يختلف توقيت النص عن توقيت الصوت.
-
-## قاعدة ثابتة
-
-**التعليق الصوتي هو تسجيل المستخدم الأصلي دائمًا.** لا يُولَّد صوت اصطناعي، ولا يُستنسخ صوت، ولا يُستخدم أي محرك TTS.
+2. **التسليم عبر الملفات فقط.** المرحلة التالية لا تبدأ إلا عند وجود مخرجات المرحلة السابقة.
+3. **مصدر واحد للتوقيت:** الملف `cues.json` يقود الصورة والصوت معًا.
 
 ## جدول الملكية
 
 | الملف أو المجلد | المالك |
 |---|---|
-| `production/<slug>/brief.md`، `STATUS.md` | creative-director |
+| `production/<slug>/brief.md`، `STATUS.md`، `visual_identity.md`، `reference/style_notes.md` | creative-director |
+| `production/<slug>/reference/reference.json`، `contact_sheet.jpg` | creative-director (يشغّل `tools/analyze_reference.py`) |
 | `production/<slug>/cues.json`، `audio_report.md`، `music_analysis.json` | audio-analyst |
-| `assets/library/**`، `CREDITS.md`، عمود «المصدر» في `shotlist.md` | visual-researcher |
-| أعمدة الكاميرا في `shotlist.md` | cinematographer |
+| `assets/library/**`، `CREDITS.md`، `production/<slug>/footage/**`، عمود «المصدر» في `storyboard.md` | visual-researcher |
+| أعمدة الكاميرا والتكوين في `storyboard.md` | cinematographer |
 | `src/scenes/**`، `src/components/**` (عدا مكونات النص)، `hyperframes-*/**` | motion-graphics-designer |
-| `src/components/Captions.tsx`، `ArabicWords.tsx`، `src/fonts.ts`، `public/fonts/**`، `TypeLab`، `QafTest`، حقل `style` في cues | arabic-typography-specialist |
+| `Captions.tsx`، `ArabicWords.tsx`، `fonts.ts`، `public/fonts/**`، عمود «النص» في `storyboard.md`، حقل `style` في cues | arabic-typography-specialist |
 | `src/timing.ts`، `CinematicTeaser.tsx`، `Root.tsx`، حقلا `cut` و`durationInFrames`، `out/picture_*.mp4` | video-editor |
 | حقل `music` في cues، `tools/sound.py`، `out/sound.wav` | sound-designer |
-| `tools/finish.sh`، الملفات النهائية `out/<slug>_*.mp4` | colorist |
+| `tools/finish.sh`، `out/<slug>_*.mp4`، قسم الألوان في `visual_identity.md` | colorist |
 | `production/<slug>/qc_report.md` | quality-control-supervisor |
 
 ## المراحل
 
-```
-1 creative-director ──► 2 audio-analyst ──► 3 (بالتوازي) visual-researcher · arabic-typography-specialist · sound-designer (اختيار الموسيقى)
-                                          ──► 4 cinematographer ──► 5 motion-graphics-designer
-                                          ──► 6 video-editor (قفل الصورة) ──► 7 (بالتوازي) colorist · sound-designer (المكس النهائي)
-                                          ──► 8 quality-control-supervisor ──► التسليم
-```
+### أولًا: ما قبل الإنتاج (لا تصيير نهائي في هذه المرحلة)
 
-| # | المرحلة | المدخلات | المخرجات | أمر التنفيذ |
+| # | المرحلة | المالك | المخرجات | الأداة |
 |---|---|---|---|---|
-| 1 | الفكرة | طلب المستخدم | `brief.md`، `STATUS.md` | — |
-| 2 | تفريغ التسجيل ومزامنته | تسجيل المستخدم | `cues.json`، `audio_report.md` | `python3 tools/sync.py voice.wav` |
-| 3أ | المواد المرخّصة | `brief.md` | `assets/library/**`، `CREDITS.md` | `python3 tools/find_media.py …` |
-| 3ب | الخطوط وأنماط الأسطر | `cues.json` | حقل `style` لكل سطر | `npx remotion still src/index.ts TypeLab` |
-| 3ج | اختيار الموسيقى | المكتبة | حقل `music` | `python3 tools/analyze_music.py` |
-| 4 | تصميم اللقطات | `brief.md`، `cues.json` | `shotlist.md` | — |
-| 5 | بناء المشاهد | `shotlist.md` | `src/scenes/**` | `npx tsc`، ثم `remotion still` |
-| 6 | قفل الصورة | كل ما سبق | `out/picture_1080x1920.mp4` | `npx remotion render …` |
-| 7أ | التلوين والتصدير | الصورة + الصوت | `out/<slug>_1080x1920.mp4` | `tools/finish.sh` |
-| 7ب | المكس | `cues.json` | `out/sound.wav` | `python3 tools/sound.py` |
-| 8 | الجودة | الملف النهائي | `qc_report.md` | `python3 tools/qc.py` |
+| P1 | تحليل الفيديو المرجعي | creative-director | `reference/reference.json`، `contact_sheet.jpg`، `style_notes.md` | `python3 tools/analyze_reference.py ref.mp4 production/<slug>/reference` ثم مشاهدة الصور المصغّرة والتعليق عليها |
+| P2 | تحليل التسجيل الصوتي | audio-analyst | `cues.json`، `audio_report.md` | `python3 tools/sync.py voice.wav`، مع مراجعة النص يدويًا |
+| P3 | جمع اللقطات المرشحة | visual-researcher | `footage/**` و`CREDITS.md`، بلقطتين أو ثلاث مرشحة لكل جملة | مصادر مرخّصة فقط (انظر `references/sourcing.md`) |
+| P4 | لوحة المشاهد | cinematographer + arabic-typography-specialist + visual-researcher | `storyboard.md` ولوحة مصورة (`storyboard.jpg` أو صفحة Artifact) | صورة من كل لقطة مرشحة، مع النص في موضعه |
+| P5 | الهوية البصرية | creative-director + colorist | `visual_identity.md`: لوحة الألوان والتباين والخطوط ولغة الكاميرا والإيقاع، مستخرجة من المرجع | — |
+| P6 | **عرض لوحة المشاهد والهوية على المستخدم وانتظار موافقته** | creative-director | السطر `APPROVED by user: <date>` في `STATUS.md` | — |
 
-أي تعديل على التوقيت بعد قفل الصورة يعيد فتح المرحلتين 7أ و7ب، ويجب أن يُسجَّل في `STATUS.md`.
+### ثانيًا: الإنتاج (بعد الموافقة فقط)
+
+| # | المرحلة | المالك | المخرجات |
+|---|---|---|---|
+| 1 | المونتاج على التصوير الحقيقي | video-editor + motion-graphics-designer | `src/**`، ومعاينات بصور ثابتة |
+| 2 | النص العربي في التكوين | arabic-typography-specialist | `Captions` والأنماط |
+| 3 | قفل الصورة | video-editor | `out/picture_*.mp4` |
+| 4أ | التلوين حسب الهوية المعتمدة | colorist | `out/<slug>_*.mp4` |
+| 4ب | المكس النهائي | sound-designer | `out/sound.wav` |
+| 5 | الجودة | quality-control-supervisor | `qc_report.md`، ويشمل `tools/qc.py` ومراجعة بصرية للقطات |
+
+أي تعديل بعد الموافقة يغيّر لوحة المشاهد يعيد المشروع إلى المرحلة P6.
+
+## محتوى storyboard.md
+
+| # | النص المنطوق (من cues) | المعنى والشعور | اللقطة (المصدر والترخيص) | التكوين وعمق الميدان | الإضاءة | حركة الكاميرا ودافعها | موضع النص العربي وخطه | الانتقال ومبرره | المدة |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## قالب STATUS.md
 
@@ -58,17 +88,18 @@
 # STATUS — <slug>
 | # | المرحلة | المالك | الحالة (pending/in-progress/done/blocked) | ملاحظات |
 |---|---|---|---|---|
-| 1 | Brief | creative-director | pending | |
-| 2 | Cues | audio-analyst | pending | |
-| 3a | Library | visual-researcher | pending | |
-| 3b | Type styles | arabic-typography-specialist | pending | |
-| 3c | Music pick | sound-designer | pending | |
-| 4 | Shot list | cinematographer | pending | |
-| 5 | Scenes | motion-graphics-designer | pending | |
-| 6 | Picture lock | video-editor | pending | |
-| 7a | Grade + masters | colorist | pending | |
-| 7b | Final mix | sound-designer | pending | |
-| 8 | QC | quality-control-supervisor | pending | |
+| P1 | Reference analysis | creative-director | pending | |
+| P2 | Voice analysis + cues | audio-analyst | pending | |
+| P3 | Candidate footage | visual-researcher | pending | |
+| P4 | Storyboard | cinematographer | pending | |
+| P5 | Visual identity | creative-director | pending | |
+| P6 | User approval | user | pending | APPROVED by user: — |
+| 1 | Edit on real footage | video-editor | pending | |
+| 2 | Arabic type in composition | arabic-typography-specialist | pending | |
+| 3 | Picture lock | video-editor | pending | |
+| 4a | Grade + masters | colorist | pending | |
+| 4b | Final mix | sound-designer | pending | |
+| 5 | QC | quality-control-supervisor | pending | |
 
 ## Decisions
 ## Requests (from → to: what)
@@ -76,9 +107,13 @@
 
 ## حدود البيئة (مقيسة فعليًا)
 
-- المعالج 4 أنوية، دون GPU.
-  - Remotion مع مشهد ثلاثي الأبعاد: حوالي 1.5 إطار في الثانية بدقة 1080×1920، أي قرابة 3.3 دقيقة لعشر ثوانٍ.
-  - HyperFrames: حوالي 10 إطارات في الثانية للمشاهد ثنائية الأبعاد.
-- Faster Whisper بنموذج large-v3-turbo: أسرع قليلًا من الزمن الحقيقي.
-- الحاوية مؤقتة: يجب دفع المشروع إلى git، وما عدا ذلك يعيد سكربت الإعداد تثبيته.
-- الخدمات المدفوعة ومفاتيح API لا تُستخدم إلا بموافقة المستخدم.
+- المعالج 4 أنوية دون GPU.
+  - تصيير Remotion حوالي 1.5 إطار في الثانية بدقة 1080×1920 للمشاهد الثقيلة.
+  - مونتاج اللقطات الحقيقية أخف بكثير من المشاهد ثلاثية الأبعاد.
+- Faster Whisper بنموذج large-v3-turbo أسرع قليلًا من الزمن الحقيقي.
+- **مصادر التصوير الحقيقي حاليًا:**
+  - مفتاح Pexels غير صالح (401).
+  - Pixabay يحتاج مفتاحًا مجانيًا.
+  - Wikimedia متاح، بجودة متفاوتة.
+  - المصدر الأفضل: لقطات يزودك بها المستخدم أو مفتاح Pexels صالح.
+- لا خدمات مدفوعة ولا مفاتيح API إلا بموافقة المستخدم.

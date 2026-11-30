@@ -1,5 +1,16 @@
 # Licensed media sourcing — what works here (tested)
 
+## Real video footage (required for every shot)
+| Source | Status |
+|---|---|
+| Footage supplied by the user | best; ask for it |
+| Pexels video API | key in the environment is INVALID (401, re-tested); the user must replace it (free) |
+| Pixabay video API | needs a free key (passed as a URL parameter); ask the user before using one |
+| Wikimedia Commons video (upload.wikimedia.org) | reachable; check resolution and licence per file; quality varies |
+| DVIDS (US government, public domain) | hosts allowed; content is military/government-specific |
+
+## Music, SFX, stills
+
 | Source | Status | Notes |
 |---|---|---|
 | Openverse API (no key) | works | Anonymous quota is small; a burst limit can stop requests for a while. `tools/find_media.py` caches results and fails fast. A free Openverse key raises the quota (ask the user). |

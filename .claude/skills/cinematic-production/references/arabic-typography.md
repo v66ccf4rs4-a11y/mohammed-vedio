@@ -11,6 +11,6 @@
 
 ## Kinetic type recipe (ArabicWords.tsx)
 - Reveal right-to-left: `clip-path: inset(-20% 0 -20% X%)` with X 100→0, plus blur 12→0 px, rise 40→0 px, scale 1.15→1, easing bezier(0.16,1,0.3,1), 14 frames per word, each word starting on its Whisper timestamp.
-- Glow: two text-shadows (warm glow + dark drop) for legibility over bright skies.
+- No glow by default. Legibility comes from placing the line in clean negative space; add a soft shadow only when the shot needs it, and a glow only when a real light source in the shot motivates it. Sample the text colour from the shot.
 - Hierarchy: Ruqaa 150 px for emotional lines, Amiri 104 px for narrative lines, Cairo 44/26 px for credits. One Ruqaa line on screen at a time.
 - Safe zones (1080x1920): upper block from y≈430, lower block with ≥400 px bottom padding (platform UI).

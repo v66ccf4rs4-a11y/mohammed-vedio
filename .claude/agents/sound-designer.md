@@ -14,3 +14,7 @@ Rules:
 - Master: -14 LUFS integrated, -1 dBTP (two-pass loudnorm). Verify with `ffmpeg -af ebur128=peak=true`.
 - Silence is a tool: allow ≥0.5 s of music-only before the first line.
 Run: `python3 tools/sound.py out/sound.wav`.
+
+## Methodology (binding)
+- Music and SFX serve the voice and the image: no impact or whoosh on a cut unless the storyboard motivates it; silence and room tone are valid choices.
+- Prefer real ambience recorded for the scene type (licensed) under each shot over synthetic sound.

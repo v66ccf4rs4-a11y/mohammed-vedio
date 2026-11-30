@@ -13,3 +13,8 @@ Rules:
 - Compare before/after on stills at the same frames (`ffmpeg -ss T -frames:v 1`) and look at them.
 - Delivery: H.264 High, yuv420p, BT.709 tags, CRF 17 capped at 30 Mb/s (grain otherwise explodes bitrate), AAC 320k 48 kHz, +faststart.
 - 4K: `tools/finish.sh picture.mp4 sound.wav out.mp4 2160x3840` (lanczos upscale), or a native `--scale=2` render from the editor when detail matters.
+
+## Methodology (binding)
+- The grade comes from visual_identity.md (derived from the reference film), not from a house look. Gold/orange is not a default.
+- Match shots first (exposure, white balance, contrast) so the sequence reads as one film, then apply the look.
+- Grain, halation and vignette only if the reference uses them.

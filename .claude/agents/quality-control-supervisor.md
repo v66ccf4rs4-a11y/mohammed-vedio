@@ -13,3 +13,8 @@ Checks (all must pass; report PASS/FAIL with the measured value):
 3. Listen-check by numbers: voice never masked (music ducks), no clipping, no SFX on top of a word's first syllable.
 4. Licences: every file in assets/library used by this film appears in CREDITS.md; CC BY credits are in the delivery notes.
 On failure: write the failure, the evidence and the OWNER agent from WORKFLOW.md's ownership table into qc_report.md and STATUS.md. Delivery happens only after a full PASS — say so plainly; never soften a failure.
+
+## Methodology checks (binding)
+- FAIL if any final render exists without `APPROVED by user` in STATUS.md.
+- FAIL if any shot is not real footage with a recorded licence, or departs from the approved storyboard without a recorded decision.
+- Visual review per shot: the image carries the line's meaning; composition, light and movement match the storyboard; text sits in the composition and is readable.

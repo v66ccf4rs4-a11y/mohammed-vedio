@@ -13,3 +13,8 @@ Rules:
 - First frame must already show the scene (social thumbnail); fade from black ≤12 frames.
 - Picture lock = you render `npx remotion render src/index.ts CinematicTeaser out/picture_1080x1920.mp4 --codec=h264 --crf=12` and set "picture lock" in STATUS.md. After lock, any change to timing re-opens colorist and sound-designer stages.
 - 4K: render natively with `--scale=2` only when asked (≈4x time); otherwise the colorist upscales in finish.sh.
+
+## Methodology (binding)
+- Do not render a final before `APPROVED by user` is in STATUS.md; before that, only stills and low-res previews for the storyboard.
+- Cut on meaning: a new shot when the idea changes; hold a shot while the sentence holds. Default transition is a straight cut.
+- Follow the reference's rhythm (median shot length, pace change) from reference.json unless the brief says otherwise.
