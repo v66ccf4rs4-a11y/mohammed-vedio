@@ -43,4 +43,4 @@ A 37-second vertical film (1080×1920, 30 fps) for a recited four-couplet poem, 
 
 ## Sound
 
-The original recitation is the only sound in the film: dry, intimate and unaccompanied. No music source was available in this environment, and the reading carries itself. See `QC_REPORT.md` for how to add a bed.
+The original recitation is the only sound in the film: dry, intimate and unaccompanied. This is a deliberate choice, with no music.

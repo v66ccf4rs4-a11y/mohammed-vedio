@@ -17,9 +17,7 @@
 | A/V sync | Cross-correlation of the rendered audio against the narration asset gives an offset of 0.0 ms. Text lands 0.06–0.12 s before each word (light before sound). |
 | Black frames (≥0.1 s, pix_th 0.06) | None. The occlusion wipe at 15.9–16.1 s is dark but not black. |
 | Frozen stretches (≥2 s) | None. The sky moves through the end hold. |
-| Loudness (voice + score) | −16.1 LUFS integrated, −1.3 dBTP. No clipping. The voice has linear gain only, with no compression. |
-| Score in the mix | A least-squares fit of the rendered audio gives exactly 1.10 × voice + 1.10 × score, with a residual of −32.8 dB. Offset is 0.0 ms for both the voice and the score. |
-| Voice clarity over the music | Voiced-frame margin per line: 22.2 / 19.1 / 18.2 / 21.8 / 28.2 / 17.8 / 14.2 / 12.1 dB. The minimum is on "ربُّ المكرماتِ", at the climax. |
+| Loudness | −16.0 LUFS integrated, −2.5 dBTP. Linear gain only, so no clipping and no compression of the voice. |
 | Decode integrity | `ffmpeg -v error` full decode: 0 errors. |
 | HyperFrames check | 0 errors. The remaining warnings are deliberate: dim pre-spoken words in low contrast, and the line-5 exit leaving the frame. |
 | Safe zones | All verse text sits between y 540 and 1060, inside the 120–888 x band (above y 840, where TikTok's rail narrows to 780). The axis is at x = 504. |
@@ -50,14 +48,14 @@ Scores on the delivered render (0–100):
 | Scene selection | 90 | Every couplet gets its own world event, and none of them is a literal illustration. |
 | Transition quality | 90 | Five kinds, each caused by something on screen: collapse to a point, object becomes the world, occlusion, light flood, and blur swap. |
 | Audio synchronization | 92 | Words ink on their syllables, measured from the waveform. |
-| Sound design | 86 | The score is arranged to the poem: a drone bed, a hush on «انكسار», silence as «سيمضي» passes, strings entering on «ويأتي», a climax after «المكرمات», and a resolution under the mark. The ducking is side-chained to the voice. Points were taken off for mono generative stems and for the generated quality being below a licensed library score. |
+| Sound design | — | Voice only, by the client's decision (no music). A generated score was tried and rejected. |
 | Color consistency | 92 | One continuous grade, because it is one sky. |
 | Technical execution | 94 | All of the checks above passed. |
-| **Overall** | **91** | |
+| **Overall** | **90** | |
 
 ## Known limitations (not fixed)
 
-- **The music is MusicGen-generated (CC-BY-NC 4.0 weights): non-commercial use only.** For commercial use, replace `assets/audio/score.wav` with a licensed track, re-run `scripts/score_mix.py`, and re-render. The stems are mono, and there are no sound effects.
+- **Voice only, no music, by the client's decision.** A MusicGen score was generated and mixed, then removed at the client's request. It is still in the git history (commit 907668e).
 - **No real footage.** The film is fully procedural, by choice and by necessity (see `ASSETS_AND_LICENSES.md`).
 - The light-flood handoff at 23.2–23.6 s passes through a brief warm-grey veil before the dawn resolves.
 - Word onsets were placed within energy-detected phrases by ear and by syllable length, not by forced alignment. They may be off by up to about 0.1 s on some inner words.
