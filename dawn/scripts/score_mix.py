@@ -29,8 +29,8 @@ keys = [(0, -40), (1.6, -9), (5.5, -8), (8.6, -7), (12.6, -7),
         (13.9, -7), (14.25, -16), (15.2, -9),          # hush on "انكسار", return as shards fall
         (15.85, -9), (16.05, -18), (16.6, -6),         # breath through the occlusion, storm darkens in
         (19.7, -7), (20.3, -13),                       # a held breath before the light
-        (20.6, -5), (24.0, -4), (28.2, -3),            # strings carry the dawn
-        (30.4, -1), (31.2, 0.5), (33.0, 0.5),          # climax on "ربُّ المكرماتِ"
+        (20.6, -5), (23.0, -7), (25.5, -8),            # strings enter; take 1 peaks early at 25 s, so hold it back
+        (28.2, -4), (30.4, -2), (31.4, 0), (32.3, 3), (33.4, 3),  # climax blooms as "المكرماتِ" lands
         (34.2, -3), (36.0, -14), (37.0, -60)]          # resolution under the mark
 kt, kv = zip(*keys)
 auto_db = np.interp(t, kt, kv)
@@ -45,7 +45,7 @@ sm = np.zeros_like(active); a_att, a_rel = 1 - np.exp(-1 / 8), 1 - np.exp(-1 / 4
 for i in range(len(active)):
     prev = sm[i - 1] if i else 0
     sm[i] = prev + (a_att if active[i] > prev else a_rel) * (active[i] - prev)
-duck_db = np.interp(t, np.arange(len(sm)) / 100, -10 * sm, right=0)
+duck_db = np.interp(t, np.arange(len(sm)) / 100, -12 * sm, right=0)
 
 g = 10 ** ((auto_db + duck_db) / 20)
 out = full * g
@@ -55,6 +55,6 @@ peak = np.max(np.abs(out))
 out = out / peak * 10 ** (-6 / 20)                  # pre-gain; final level set in the mix check
 sf.write("assets/audio/score.wav", np.stack([out, out], axis=1), sr, subtype="PCM_24")
 json.dump({"take": take, "lead_in_s": lead, "strings_film_s": STRINGS_FILM, "automation_db": keys,
-           "duck_db": -10, "duck_attack_ms": 80, "duck_release_ms": 450, "voice_gate_dbfs": -40},
+           "duck_db": -12, "duck_attack_ms": 80, "duck_release_ms": 450, "voice_gate_dbfs": -40},
           open("data/score_mix.json", "w"), indent=1)
 print(f"take {take}: lead-in {lead:.2f}s, peak normalised to -6 dBFS")
