@@ -6,7 +6,7 @@
 | P2 | Voice analysis + cues | audio-analyst | **blocked** | مسودة في `cues_draft.json` و`audio_report.md`. ينقصها **النص الأصلي** من المستخدم |
 | P3 | Candidate footage | visual-researcher | **blocked** | لا مصدر لقطات: مفتاح Pexels غير صالح (401)، وPixabay يحتاج موافقة على مفتاح |
 | P4 | Storyboard | cinematographer | pending | بعد P2 وP3 |
-| P5 | Visual identity | creative-director | pending | بعد إجابات المستخدم عن الصيغة والإيقاع |
+| P5 | Visual identity | creative-director | in-progress | القرارات الأربعة محسومة. `brief.md` كُتب |
 | P6 | User approval | user | pending | APPROVED by user: — |
 | 1 | Edit on real footage | video-editor | pending | |
 | 2 | Arabic type in composition | arabic-typography-specialist | pending | |
@@ -17,7 +17,10 @@
 | 5b | Artistic review (10 criteria) | quality-control-supervisor | pending | |
 
 ## Decisions
-- 2026-11-30: لا يُنقل إيقاع القطع السريع من المرجع كما هو. الإيقاع يتبع الإلقاء المتمهل (اقتراح، ينتظر الموافقة).
+- 2026-11-30 (اختيار المستخدم): **إطار عمودي حقيقي 9:16** بدقة 1080×1920.
+- 2026-11-30 (اختيار المستخدم): **عالم الصورة هو عالم المرجع**: الصحراء، والرمل، والوجوه، والأمكنة، والأشياء، وكل لقطة تحمل معنى سطرها.
+- 2026-11-30 (اختيار المستخدم): **الصوت يقود والإيقاع يتصاعد.** لقطات أطول تحترم الوقفات، وتسارع في الذروة فقط، ثم تمهل في الخاتمة.
+- 2026-11-30 (اختيار المستخدم): **موسيقى هادئة ومقتصدة** تحت الصوت، تنسحب عند «والرسائل التي لم تُرسَل»، ولا تصعيد في الخاتمة.
 
 ## Requests (from → to: what)
-- creative-director → user: النص الأصلي، ومصدر اللقطات، والصيغة (عمودي حقيقي أم أفقي مدار)، وموضوع الصورة (المغرب والصحراء كالمرجع، أم ذاكرة عامة)، وهل تُستخدم موسيقى.
+- creative-director → user: **النص الأصلي**، و**مصدر اللقطات الحقيقية**. الصيغة والعالم والإيقاع والموسيقى حُسمت.
