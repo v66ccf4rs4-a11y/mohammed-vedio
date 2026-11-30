@@ -19,7 +19,8 @@ export const Captions = () => {
     <>
       {LINES.map((l, i) => {
         const next = LINES[i + 1]?.start ?? Infinity;
-        const hold = Math.min(next - 8, l.end + 20);
+        // a line spoken before the cut must be gone by the cut (never ride over the next scene)
+        const hold = Math.min(next - 8, l.end + 20, l.start < CUT ? CUT - 12 : Infinity);
         if (frame < l.start - 2 || frame > hold + 12) return null;
         const s = STYLES[l.style ?? (i % 2 ? 'naskh' : 'ruqaa')] ?? STYLES.ruqaa;
         const top = l.start >= CUT; // after the cut the subject sits mid-frame: move text low
