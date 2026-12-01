@@ -20,15 +20,19 @@ const Line = ({p}: {p: Phrase}) => {
   if (opacity <= 0) return null;
   const len = p.text.length;
   const size = len <= 14 ? 84 : len <= 22 ? 80 : len <= 28 ? 74 : 68; // within the 64-84 px brief, larger for legibility of the thin Ruqaa
-  const reveal = p.anim === 'line-reveal' ? interpolate(f, [p.start, p.start + 18], [100, 0], clamp) : 0;
+  const reveal = p.anim === 'line-reveal' ? interpolate(f, [p.start, p.start + 12], [100, 0], clamp) : 0; // 0.4 s, within the spoken word
   return (
     <AbsoluteFill>
       <div dir="rtl" lang="ar" style={{
         position: 'absolute', left: 80, right: 80, top: `${p.y * 100}%`,
         direction: 'rtl', unicodeBidi: 'plaintext', fontFamily: 'Aref Ruqaa', fontWeight: 400, textAlign: 'center',
         lineHeight: 1.55, letterSpacing: 0, color: '#F4F1EA', textShadow: '0 2px 8px rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.45)',
-        fontSize: size, opacity, clipPath: reveal ? `inset(-30% 0 -30% ${reveal}%)` : undefined,
-      }}>{p.text}</div>
+        fontSize: size, opacity,
+      }}>
+        {/* the reveal mask is sized to the words themselves (inline-block), not to the 920 px line box:
+            otherwise a short phrase stays invisible for half the reveal and lags the voice */}
+        <span style={{display: 'inline-block', clipPath: reveal ? `inset(-30% 0 -30% ${reveal}%)` : undefined}}>{p.text}</span>
+      </div>
     </AbsoluteFill>
   );
 };
