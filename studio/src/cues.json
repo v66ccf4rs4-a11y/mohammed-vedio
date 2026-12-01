@@ -83,7 +83,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13,
+     "y": 0.78,
      "width": 0.94
     },
     "size": 90
@@ -124,7 +124,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 380
@@ -163,7 +163,7 @@
    "type": {
     "anim": "line-reveal",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 524
@@ -202,7 +202,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
+     "y": 0.44
     }
    },
    "out": 614
@@ -237,7 +237,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 725
@@ -280,7 +280,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.74
+     "y": 0.78
     }
    },
    "out": 884
@@ -319,7 +319,7 @@
    "type": {
     "anim": "words",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 1066
@@ -354,10 +354,8 @@
    "type": {
     "anim": "cut",
     "place": {
-     "y": 0.44
-    },
-    "color": "#2a1c12",
-    "shadow": "0 1px 18px rgba(250,240,225,.55)"
+     "y": 0.78
+    }
    },
    "out": 1139
   },
@@ -391,7 +389,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 1289
@@ -469,7 +467,7 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 1472
@@ -599,7 +597,7 @@
      "y": 0.44
     },
     "color": "#2a1c12",
-    "shadow": "0 1px 18px rgba(250,240,225,.55)"
+    "shadow": "0 1px 18px rgba(250,240,225,.6)"
    },
    "out": 1928
   },
@@ -637,7 +635,7 @@
    "type": {
     "anim": "cut",
     "place": {
-     "y": 0.13
+     "y": 0.78
     }
    },
    "out": 2177
@@ -646,7 +644,7 @@
  "type": {
   "face": "ruqaa",
   "size": 112,
-  "color": "#f3ece0",
+  "color": "#efe6d6",
   "lineHeight": 1.75,
   "shadow": "0 2px 26px rgba(18,10,4,.7), 0 0 3px rgba(18,10,4,.45)",
   "place": {

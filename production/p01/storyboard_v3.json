@@ -1,0 +1,376 @@
+{
+ "version": 3,
+ "fps": 30,
+ "end": 72.76666666666667,
+ "shots": [
+  {
+   "n": 1,
+   "clip": "px79395",
+   "in": 5.0,
+   "cx": 0.5,
+   "grade": "",
+   "t": [
+    0.0,
+    4.62
+   ],
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "flip": false,
+   "trans_in": "fadein",
+   "trans_why": "ظهور من الأسود",
+   "text": "top",
+   "anim": "line-reveal",
+   "meaning": "الذاكرة: وجه نصفه في الظل",
+   "line": "أنا الذاكرة",
+   "pre": 0.5
+  },
+  {
+   "n": 2,
+   "clip": "px61290",
+   "in": 8.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    4.62,
+    9.55
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "الفكر يُرخى ليصير شعورًا",
+   "line": "لا أسكنُ في الرأس، بل في القلب",
+   "pre": 0.5
+  },
+  {
+   "n": 3,
+   "clip": "px44648",
+   "in": 1.5,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    9.55,
+    12.88
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "صه: الكتمان",
+   "line": "أُخفي ما لا يُقال",
+   "pre": 0.5
+  },
+  {
+   "n": 4,
+   "clip": "px44646",
+   "in": 2.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    12.88,
+    17.68
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flip": false,
+   "trans_in": "dissolve",
+   "trans_why": "المعنى يتصل",
+   "text": "bottom",
+   "anim": "line-reveal",
+   "meaning": "اليدان تنكشفان عن الذهول",
+   "line": "وأُظهرُ ما لا يُنسى",
+   "pre": 0.5
+  },
+  {
+   "n": 5,
+   "clip": "px143126",
+   "in": 1.0,
+   "cx": 0.7,
+   "grade": "eq=saturation=0.5:brightness=-0.2,colorbalance=rs=0.04:bs=-0.05,vignette=angle=PI/3.2",
+   "t": [
+    17.68,
+    20.65
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "top",
+   "anim": "line-fade",
+   "meaning": "البحث عن صوت الراحل",
+   "line": "لكَ صوتُ من رحل",
+   "pre": 0.5
+  },
+  {
+   "n": 6,
+   "clip": "px61292",
+   "in": 10.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    20.65,
+    24.38
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "نفَس عميق: الرائحة تستدعي الغائب",
+   "line": "ورائحةُ من غاب",
+   "pre": 0.5
+  },
+  {
+   "n": 7,
+   "clip": "px44645",
+   "in": 0.5,
+   "cx": 0.55,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    24.38,
+    29.65
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "flip": false,
+   "trans_in": "dissolve",
+   "trans_why": "المعنى يتصل",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "حسرة صامتة",
+   "line": "ودمعةٌ من زمانٍ لم يعد",
+   "pre": 0.5
+  },
+  {
+   "n": 8,
+   "clip": "px61299",
+   "in": 2.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    29.65,
+    35.72
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "words",
+   "meaning": "المعاندة في الجسد",
+   "line": "أُراوغُكَ حينًا، وأُعاندُكَ حينًا",
+   "pre": 0.5
+  },
+  {
+   "n": 9,
+   "clip": "px79395",
+   "in": 30.0,
+   "cx": 0.5,
+   "grade": "",
+   "t": [
+    35.72,
+    38.18
+   ],
+   "zoom": [
+    1.04,
+    1.04
+   ],
+   "flip": true,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "cut",
+   "meaning": "المرآة: الوجه نفسه معكوسًا",
+   "line": "أشبهُ مرآةً مكسورة",
+   "pre": 0.5,
+   "crack": true
+  },
+  {
+   "n": 10,
+   "clip": "px61294",
+   "in": 25.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    38.18,
+    43.18
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "الذات المتشظية من الداخل",
+   "line": "تعكسُكَ في شظايا",
+   "pre": 0.5
+  },
+  {
+   "n": 11,
+   "clip": "px128300",
+   "in": 2.0,
+   "cx": 0.43,
+   "grade": "eq=saturation=0.65:brightness=-0.1,colorbalance=rs=0.05:bs=-0.06,curves=master='0/0 0.5/0.38 1/0.85'",
+   "t": [
+    43.18,
+    47.48
+   ],
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "top",
+   "anim": "line-fade",
+   "meaning": "المدينة من الداخل",
+   "line": "فيَّ تسكنُ المدنُ التي أحببتَها",
+   "pre": 0.5
+  },
+  {
+   "n": 12,
+   "clip": "px61291",
+   "in": 6.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    47.48,
+    49.28
+   ],
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "flip": false,
+   "trans_in": "dissolve",
+   "trans_why": "المعنى يتصل",
+   "text": "bottom",
+   "anim": "line-fade",
+   "meaning": "الوجه الذي خذل",
+   "line": "والوجوهُ التي خذلتْك",
+   "pre": 0.5
+  },
+  {
+   "n": 13,
+   "clip": "px107240",
+   "in": 3.0,
+   "cx": 0.62,
+   "grade": "eq=saturation=0.7",
+   "t": [
+    49.28,
+    53.28
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "top",
+   "anim": "line-fade",
+   "meaning": "الريشة تتوقف",
+   "line": "فيَّ تنامُ القصائدُ التي لم تُكتب",
+   "pre": 0.5
+  },
+  {
+   "n": 14,
+   "clip": "px36888",
+   "in": 3.0,
+   "cx": 0.3,
+   "grade": "eq=saturation=0.7:brightness=-0.04",
+   "t": [
+    53.28,
+    57.78
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "top",
+   "anim": "line-fade",
+   "meaning": "رسائل بقيت في مكانها",
+   "line": "والرسائلُ التي لم تُرسَل",
+   "pre": 0.5
+  },
+  {
+   "n": 15,
+   "clip": "px122355",
+   "in": 2.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.6:brightness=-0.05,colorbalance=rh=0.03:bh=-0.04",
+   "t": [
+    57.78,
+    64.48
+   ],
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "flip": false,
+   "trans_in": "dip",
+   "trans_why": "صمت بعد أهدأ سطر",
+   "text": "middle",
+   "anim": "cut",
+   "meaning": "الريح تقتحم الغرفة",
+   "line": "لا أطلبُ إذنًا لأعود",
+   "pre": 0.5
+  },
+  {
+   "n": 16,
+   "clip": "px61300",
+   "in": 8.0,
+   "cx": 0.5,
+   "grade": "eq=saturation=0.75",
+   "t": [
+    64.48,
+    72.76666666666667
+   ],
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "flip": false,
+   "trans_in": "cut",
+   "trans_why": "قطع في الوقفة",
+   "text": "bottom",
+   "anim": "cut",
+   "meaning": "الألم يُتلقى بصمت",
+   "line": "ولا أعتذرُ حين أُوجعُك",
+   "pre": 0.5
+  }
+ ]
+}
