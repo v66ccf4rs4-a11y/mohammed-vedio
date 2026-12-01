@@ -4,7 +4,6 @@ import {AudioMaster} from './AudioMaster';
 import {Shot} from './CinematicShot';
 import {ColorPipeline} from './ColorPipeline';
 import cues from './cues_v4.json';
-import {FilmGrain} from './FilmGrain';
 import {SemanticTimeline} from './SemanticTimeline';
 import storyboard from './storyboard_v4.json';
 import {blackLevel} from './TransitionEngine';
@@ -41,7 +40,7 @@ export const CinematicFilm = ({res = '1080'}: {res?: string}) => {
     <AbsoluteFill style={{background: '#000'}}>
       <SemanticTimeline shots={shots} res={res} fps={FPS} />
       <ColorPipeline />
-      <FilmGrain />
+      {/* grain applied in FFmpeg finishing (SVG turbulence is too slow on CPU) */}
       <AbsoluteFill style={{background: '#000', opacity: black}} />
       <ArabicTypography phrases={phrases} />
       <AudioMaster />
