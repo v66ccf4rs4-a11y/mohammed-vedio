@@ -7,3 +7,4 @@ hyperframes-test/node_modules/
 # test-only recordings used to verify Whisper (not for use in films)
 assets/audio/
 public/p01/
+public/v4/

@@ -1,0 +1,109 @@
+{
+ "time_base": "seconds in the original recording (film adds 0.8 s lead-in)",
+ "source": "script_v4.txt (17 phrases, verified by two Whisper models + energy); phrases 5, 15, 16 timed manually",
+ "verification": "phrase 5 and the refrain «أنا الذاكرة» (59.8 s) confirmed by medium and large-v3-turbo on isolated windows and by an energy burst; earlier versions (V1-V3) had missed both",
+ "phrases": [
+  {
+   "id": 1,
+   "arabic_text": "أنا الذاكرة",
+   "start": 0.0,
+   "end": 1.1
+  },
+  {
+   "id": 2,
+   "arabic_text": "لا أسكنُ في الرأس، بل في القلب",
+   "start": 4.167,
+   "end": 6.733
+  },
+  {
+   "id": 3,
+   "arabic_text": "أُخفي ما لا يُقال",
+   "start": 9.1,
+   "end": 11.1
+  },
+  {
+   "id": 4,
+   "arabic_text": "وأُظهرُ ما لا يُنسى",
+   "start": 12.433,
+   "end": 14.5
+  },
+  {
+   "id": 5,
+   "arabic_text": "أُعيدُ لكَ صوتَ من رحل",
+   "start": 16.967,
+   "end": 18.467
+  },
+  {
+   "id": 6,
+   "arabic_text": "ورائحةَ من غاب",
+   "start": 20.2,
+   "end": 21.867
+  },
+  {
+   "id": 7,
+   "arabic_text": "ودمعةً من زمانٍ لم يعد",
+   "start": 23.933,
+   "end": 26.133
+  },
+  {
+   "id": 8,
+   "arabic_text": "أُراوغُكَ حينًا، وأُعاندُكَ حينًا",
+   "start": 29.2,
+   "end": 32.4
+  },
+  {
+   "id": 9,
+   "arabic_text": "أشبهُ مرآةً مكسورة",
+   "start": 35.267,
+   "end": 37.733
+  },
+  {
+   "id": 10,
+   "arabic_text": "تعكسُكَ في شظايا",
+   "start": 37.733,
+   "end": 40.633
+  },
+  {
+   "id": 11,
+   "arabic_text": "فيَّ تسكنُ المدنُ التي أحببتَها",
+   "start": 42.733,
+   "end": 45.767
+  },
+  {
+   "id": 12,
+   "arabic_text": "والوجوهُ التي خذلتْك",
+   "start": 47.033,
+   "end": 48.833
+  },
+  {
+   "id": 13,
+   "arabic_text": "فيَّ تنامُ القصائدُ التي لم تُكتب",
+   "start": 48.833,
+   "end": 53.133
+  },
+  {
+   "id": 14,
+   "arabic_text": "والرسائلُ التي لم تُرسَل",
+   "start": 52.833,
+   "end": 57.333
+  },
+  {
+   "id": 15,
+   "arabic_text": "أنا الذاكرة",
+   "start": 59.767,
+   "end": 60.3
+  },
+  {
+   "id": 16,
+   "arabic_text": "لا أطلبُ إذنًا لأعود",
+   "start": 62.2,
+   "end": 63.833
+  },
+  {
+   "id": 17,
+   "arabic_text": "ولا أعتذرُ حين أُوجعُك",
+   "start": 64.033,
+   "end": 68.967
+  }
+ ]
+}

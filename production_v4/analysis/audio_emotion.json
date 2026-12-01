@@ -1,0 +1,192 @@
+{
+ "method": "librosa pYIN pitch, RMS loudness, energy-based pauses; labels relative to this narrator",
+ "phrases": [
+  {
+   "id": 1,
+   "pause_before": 0.18,
+   "dur": 1.1,
+   "rate_wps": 1.82,
+   "loudness_db": -15.3,
+   "pitch_hz": 91,
+   "pitch_range_st": 11.6,
+   "breaths": 0,
+   "label": "even"
+  },
+  {
+   "id": 2,
+   "pause_before": 1.94,
+   "dur": 2.57,
+   "rate_wps": 2.73,
+   "loudness_db": -18.1,
+   "pitch_hz": 93,
+   "pitch_range_st": 26.2,
+   "breaths": 0,
+   "label": "dramatic pause before, emphatic, urgent"
+  },
+  {
+   "id": 3,
+   "pause_before": 1.55,
+   "dur": 2.0,
+   "rate_wps": 2.0,
+   "loudness_db": -17.5,
+   "pitch_hz": 99,
+   "pitch_range_st": 23.8,
+   "breaths": 0,
+   "label": "dramatic pause before, emphatic"
+  },
+  {
+   "id": 4,
+   "pause_before": 0.77,
+   "dur": 2.07,
+   "rate_wps": 1.94,
+   "loudness_db": -19.0,
+   "pitch_hz": 83,
+   "pitch_range_st": 8.5,
+   "breaths": 0,
+   "label": "even"
+  },
+  {
+   "id": 5,
+   "pause_before": 1.27,
+   "dur": 1.5,
+   "rate_wps": 3.33,
+   "loudness_db": -15.9,
+   "pitch_hz": 91,
+   "pitch_range_st": 6.1,
+   "breaths": 0,
+   "label": "dramatic pause before, soft/restrained, urgent"
+  },
+  {
+   "id": 6,
+   "pause_before": 1.0,
+   "dur": 1.67,
+   "rate_wps": 1.8,
+   "loudness_db": -19.2,
+   "pitch_hz": 84,
+   "pitch_range_st": 5.2,
+   "breaths": 0,
+   "label": "dramatic pause before, soft/restrained"
+  },
+  {
+   "id": 7,
+   "pause_before": 1.21,
+   "dur": 2.2,
+   "rate_wps": 2.27,
+   "loudness_db": -16.1,
+   "pitch_hz": 85,
+   "pitch_range_st": 19.8,
+   "breaths": 0,
+   "label": "dramatic pause before, emphatic, urgent"
+  },
+  {
+   "id": 8,
+   "pause_before": 1.2,
+   "dur": 3.2,
+   "rate_wps": 1.25,
+   "loudness_db": -17.1,
+   "pitch_hz": 86,
+   "pitch_range_st": 16.9,
+   "breaths": 0,
+   "label": "dramatic pause before, emphatic, slow/weighty"
+  },
+  {
+   "id": 9,
+   "pause_before": 1.08,
+   "dur": 2.47,
+   "rate_wps": 1.22,
+   "loudness_db": -17.2,
+   "pitch_hz": 101,
+   "pitch_range_st": 15.5,
+   "breaths": 0,
+   "label": "dramatic pause before, slow/weighty"
+  },
+  {
+   "id": 10,
+   "pause_before": 0.52,
+   "dur": 2.9,
+   "rate_wps": 1.03,
+   "loudness_db": -21.2,
+   "pitch_hz": 99,
+   "pitch_range_st": 19.0,
+   "breaths": 0,
+   "label": "emphatic, soft/restrained, slow/weighty"
+  },
+  {
+   "id": 11,
+   "pause_before": 1.15,
+   "dur": 3.03,
+   "rate_wps": 1.65,
+   "loudness_db": -18.3,
+   "pitch_hz": 90,
+   "pitch_range_st": 7.6,
+   "breaths": 0,
+   "label": "dramatic pause before, soft/restrained"
+  },
+  {
+   "id": 12,
+   "pause_before": 1.02,
+   "dur": 1.8,
+   "rate_wps": 1.67,
+   "loudness_db": -17.9,
+   "pitch_hz": 87,
+   "pitch_range_st": 5.1,
+   "breaths": 0,
+   "label": "dramatic pause before, soft/restrained"
+  },
+  {
+   "id": 13,
+   "pause_before": 0.82,
+   "dur": 4.3,
+   "rate_wps": 1.4,
+   "loudness_db": -20.5,
+   "pitch_hz": 88,
+   "pitch_range_st": 23.9,
+   "breaths": 0,
+   "label": "dramatic pause before, emphatic"
+  },
+  {
+   "id": 14,
+   "pause_before": 0.47,
+   "dur": 4.5,
+   "rate_wps": 0.89,
+   "loudness_db": -23.3,
+   "pitch_hz": 84,
+   "pitch_range_st": 11.8,
+   "breaths": 0,
+   "label": "soft/restrained, slow/weighty"
+  },
+  {
+   "id": 15,
+   "pause_before": 0.61,
+   "dur": 0.53,
+   "rate_wps": 3.75,
+   "loudness_db": -16.4,
+   "pitch_hz": 82,
+   "pitch_range_st": 7.3,
+   "breaths": 0,
+   "label": "soft/restrained, urgent"
+  },
+  {
+   "id": 16,
+   "pause_before": 0.29,
+   "dur": 1.63,
+   "rate_wps": 2.45,
+   "loudness_db": -18.5,
+   "pitch_hz": 87,
+   "pitch_range_st": 7.3,
+   "breaths": 0,
+   "label": "soft/restrained, urgent"
+  },
+  {
+   "id": 17,
+   "pause_before": 0.49,
+   "dur": 4.93,
+   "rate_wps": 0.81,
+   "loudness_db": -21.0,
+   "pitch_hz": 91,
+   "pitch_range_st": 18.8,
+   "breaths": 0,
+   "label": "emphatic, slow/weighty"
+  }
+ ]
+}

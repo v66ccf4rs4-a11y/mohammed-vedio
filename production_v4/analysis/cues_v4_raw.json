@@ -1,0 +1,554 @@
+{
+ "fps": 30,
+ "voice": "/home/user/mohammed-vedio/production/p01/source/voice.mp3",
+ "voOffset": 0.8,
+ "textSource": "script (85% of script words matched the recording)",
+ "mode": "prose",
+ "durationInFrames": 2183,
+ "lines": [
+  {
+   "start": 24,
+   "end": 57,
+   "voice": {
+    "pause_before": 0.18,
+    "dur": 1.1,
+    "rate_wps": 1.82,
+    "loudness_db": -15.3,
+    "pitch_hz": 91,
+    "pitch_range_st": 11.6,
+    "breaths": 0,
+    "label": "emphatic, soft/restrained"
+   },
+   "words": [
+    {
+     "w": "أنا",
+     "f": 24
+    },
+    {
+     "w": "الذاكرة",
+     "f": 35
+    }
+   ]
+  },
+  {
+   "start": 149,
+   "end": 226,
+   "voice": {
+    "pause_before": 1.95,
+    "dur": 2.56,
+    "rate_wps": 2.73,
+    "loudness_db": -18.1,
+    "pitch_hz": 94,
+    "pitch_range_st": 23.9,
+    "breaths": 0,
+    "label": "dramatic pause before, emphatic, urgent"
+   },
+   "words": [
+    {
+     "w": "لا",
+     "f": 149
+    },
+    {
+     "w": "أسكنُ",
+     "f": 169
+    },
+    {
+     "w": "في",
+     "f": 182
+    },
+    {
+     "w": "الرأس،",
+     "f": 187
+    },
+    {
+     "w": "بل",
+     "f": 199
+    },
+    {
+     "w": "في",
+     "f": 207
+    },
+    {
+     "w": "القلب",
+     "f": 211
+    }
+   ]
+  },
+  {
+   "start": 297,
+   "end": 357,
+   "voice": {
+    "pause_before": 1.55,
+    "dur": 2.0,
+    "rate_wps": 2.0,
+    "loudness_db": -17.5,
+    "pitch_hz": 99,
+    "pitch_range_st": 23.8,
+    "breaths": 0,
+    "label": "dramatic pause before, emphatic"
+   },
+   "words": [
+    {
+     "w": "أُخفي",
+     "f": 297
+    },
+    {
+     "w": "ما",
+     "f": 328
+    },
+    {
+     "w": "لا",
+     "f": 334
+    },
+    {
+     "w": "يُقال",
+     "f": 340
+    }
+   ]
+  },
+  {
+   "start": 397,
+   "end": 459,
+   "voice": {
+    "pause_before": 0.77,
+    "dur": 2.06,
+    "rate_wps": 1.94,
+    "loudness_db": -19.0,
+    "pitch_hz": 83,
+    "pitch_range_st": 8.2,
+    "breaths": 0,
+    "label": "soft/restrained"
+   },
+   "words": [
+    {
+     "w": "وأُظهرُ",
+     "f": 397
+    },
+    {
+     "w": "ما",
+     "f": 422
+    },
+    {
+     "w": "لا",
+     "f": 430
+    },
+    {
+     "w": "يُنسى",
+     "f": 436
+    }
+   ]
+  },
+  {
+   "start": 459,
+   "end": 588,
+   "voice": {
+    "pause_before": 1.27,
+    "dur": 4.3,
+    "rate_wps": 1.16,
+    "loudness_db": -20.4,
+    "pitch_hz": 104,
+    "pitch_range_st": 23.2,
+    "breaths": 0,
+    "label": "dramatic pause before, emphatic, slow/weighty"
+   },
+   "words": [
+    {
+     "w": "أُعيدُ",
+     "f": 459
+    },
+    {
+     "w": "لكَ",
+     "f": 541
+    },
+    {
+     "w": "صوتَ",
+     "f": 553
+    },
+    {
+     "w": "من",
+     "f": 566
+    },
+    {
+     "w": "رحل",
+     "f": 574
+    }
+   ]
+  },
+  {
+   "start": 630,
+   "end": 680,
+   "voice": {
+    "pause_before": 1.0,
+    "dur": 1.66,
+    "rate_wps": 1.81,
+    "loudness_db": -19.2,
+    "pitch_hz": 85,
+    "pitch_range_st": 5.7,
+    "breaths": 0,
+    "label": "dramatic pause before, soft/restrained"
+   },
+   "words": [
+    {
+     "w": "ورائحةَ",
+     "f": 630
+    },
+    {
+     "w": "من",
+     "f": 660
+    },
+    {
+     "w": "غاب",
+     "f": 668
+    }
+   ]
+  },
+  {
+   "start": 742,
+   "end": 808,
+   "voice": {
+    "pause_before": 1.21,
+    "dur": 2.18,
+    "rate_wps": 2.29,
+    "loudness_db": -16.0,
+    "pitch_hz": 85,
+    "pitch_range_st": 19.8,
+    "breaths": 0,
+    "label": "dramatic pause before, emphatic, urgent"
+   },
+   "words": [
+    {
+     "w": "ودمعةً",
+     "f": 742
+    },
+    {
+     "w": "من",
+     "f": 764
+    },
+    {
+     "w": "زمانٍ",
+     "f": 770
+    },
+    {
+     "w": "لم",
+     "f": 784
+    },
+    {
+     "w": "يعد",
+     "f": 792
+    }
+   ]
+  },
+  {
+   "start": 900,
+   "end": 996,
+   "voice": {
+    "pause_before": 1.2,
+    "dur": 3.2,
+    "rate_wps": 1.25,
+    "loudness_db": -17.1,
+    "pitch_hz": 86,
+    "pitch_range_st": 17.0,
+    "breaths": 0,
+    "label": "dramatic pause before"
+   },
+   "words": [
+    {
+     "w": "أُراوغُكَ",
+     "f": 900
+    },
+    {
+     "w": "حينًا،",
+     "f": 928
+    },
+    {
+     "w": "وأُعاندُكَ",
+     "f": 944
+    },
+    {
+     "w": "حينًا",
+     "f": 977
+    }
+   ]
+  },
+  {
+   "start": 1082,
+   "end": 1156,
+   "voice": {
+    "pause_before": 1.08,
+    "dur": 2.48,
+    "rate_wps": 1.21,
+    "loudness_db": -17.3,
+    "pitch_hz": 101,
+    "pitch_range_st": 15.7,
+    "breaths": 0,
+    "label": "dramatic pause before, slow/weighty"
+   },
+   "words": [
+    {
+     "w": "أشبهُ",
+     "f": 1082
+    },
+    {
+     "w": "مرآةً",
+     "f": 1114
+    },
+    {
+     "w": "مكسورة",
+     "f": 1130
+    }
+   ]
+  },
+  {
+   "start": 1156,
+   "end": 1243,
+   "voice": {
+    "pause_before": 0.52,
+    "dur": 2.88,
+    "rate_wps": 1.04,
+    "loudness_db": -21.1,
+    "pitch_hz": 99,
+    "pitch_range_st": 19.1,
+    "breaths": 0,
+    "label": "slow/weighty"
+   },
+   "words": [
+    {
+     "w": "تعكسُكَ",
+     "f": 1156
+    },
+    {
+     "w": "في",
+     "f": 1215
+    },
+    {
+     "w": "شظايا",
+     "f": 1222
+    }
+   ]
+  },
+  {
+   "start": 1306,
+   "end": 1397,
+   "voice": {
+    "pause_before": 1.15,
+    "dur": 3.02,
+    "rate_wps": 1.66,
+    "loudness_db": -18.3,
+    "pitch_hz": 89,
+    "pitch_range_st": 7.3,
+    "breaths": 0,
+    "label": "dramatic pause before, soft/restrained"
+   },
+   "words": [
+    {
+     "w": "فيَّ",
+     "f": 1306
+    },
+    {
+     "w": "تسكنُ",
+     "f": 1328
+    },
+    {
+     "w": "المدنُ",
+     "f": 1348
+    },
+    {
+     "w": "التي",
+     "f": 1361
+    },
+    {
+     "w": "أحببتَها",
+     "f": 1372
+    }
+   ]
+  },
+  {
+   "start": 1435,
+   "end": 1489,
+   "voice": {
+    "pause_before": 1.02,
+    "dur": 1.78,
+    "rate_wps": 1.69,
+    "loudness_db": -17.9,
+    "pitch_hz": 87,
+    "pitch_range_st": 5.9,
+    "breaths": 0,
+    "label": "dramatic pause before, soft/restrained"
+   },
+   "words": [
+    {
+     "w": "والوجوهُ",
+     "f": 1435
+    },
+    {
+     "w": "التي",
+     "f": 1455
+    },
+    {
+     "w": "خذلتْك",
+     "f": 1465
+    }
+   ]
+  },
+  {
+   "start": 1489,
+   "end": 1618,
+   "voice": {
+    "pause_before": 0.82,
+    "dur": 4.3,
+    "rate_wps": 1.4,
+    "loudness_db": -20.5,
+    "pitch_hz": 89,
+    "pitch_range_st": 24.0,
+    "breaths": 0,
+    "label": "dramatic pause before, emphatic"
+   },
+   "words": [
+    {
+     "w": "فيَّ",
+     "f": 1489
+    },
+    {
+     "w": "تنامُ",
+     "f": 1545
+    },
+    {
+     "w": "القصائدُ",
+     "f": 1563
+    },
+    {
+     "w": "التي",
+     "f": 1582
+    },
+    {
+     "w": "لم",
+     "f": 1592
+    },
+    {
+     "w": "تُكتب",
+     "f": 1599
+    }
+   ]
+  },
+  {
+   "start": 1609,
+   "end": 1744,
+   "voice": {
+    "pause_before": 0.48,
+    "dur": 4.52,
+    "rate_wps": 0.88,
+    "loudness_db": -23.3,
+    "pitch_hz": 80,
+    "pitch_range_st": 12.0,
+    "breaths": 0,
+    "label": "soft/restrained, slow/weighty"
+   },
+   "words": [
+    {
+     "w": "والرسائلُ",
+     "f": 1609
+    },
+    {
+     "w": "التي",
+     "f": 1689
+    },
+    {
+     "w": "لم",
+     "f": 1718
+    },
+    {
+     "w": "تُرسَل",
+     "f": 1726
+    }
+   ]
+  },
+  {
+   "start": 1744,
+   "end": 1751,
+   "voice": {
+    "pause_before": 0.17,
+    "dur": 0.23,
+    "rate_wps": 8.7,
+    "loudness_db": -42.5,
+    "pitch_hz": null,
+    "pitch_range_st": null,
+    "breaths": 0,
+    "label": "soft/restrained, urgent"
+   },
+   "words": [
+    {
+     "w": "أنا",
+     "f": 1744
+    },
+    {
+     "w": "الذاكرة",
+     "f": 1748
+    }
+   ]
+  },
+  {
+   "start": 1751,
+   "end": 1945,
+   "voice": {
+    "pause_before": 0.11,
+    "dur": 6.47,
+    "rate_wps": 0.62,
+    "loudness_db": -22.6,
+    "pitch_hz": 81,
+    "pitch_range_st": 8.4,
+    "breaths": 0,
+    "label": "soft/restrained, slow/weighty"
+   },
+   "words": [
+    {
+     "w": "لا",
+     "f": 1751
+    },
+    {
+     "w": "أطلبُ",
+     "f": 1755
+    },
+    {
+     "w": "إذنًا",
+     "f": 1907
+    },
+    {
+     "w": "لأعود",
+     "f": 1923
+    }
+   ]
+  },
+  {
+   "start": 1945,
+   "end": 2093,
+   "voice": {
+    "pause_before": 0.51,
+    "dur": 4.92,
+    "rate_wps": 0.81,
+    "loudness_db": -21.0,
+    "pitch_hz": 90,
+    "pitch_range_st": 18.7,
+    "breaths": 0,
+    "label": "slow/weighty"
+   },
+   "words": [
+    {
+     "w": "ولا",
+     "f": 1945
+    },
+    {
+     "w": "أعتذرُ",
+     "f": 1994
+    },
+    {
+     "w": "حين",
+     "f": 2024
+    },
+    {
+     "w": "أُوجعُك",
+     "f": 2064
+    }
+   ]
+  }
+ ]
+}

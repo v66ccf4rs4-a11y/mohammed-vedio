@@ -1,0 +1,837 @@
+{
+ "version": 4,
+ "fps": 30,
+ "duration_s": 72.76666666666667,
+ "voice_offset_s": 0.8,
+ "shots": [
+  {
+   "shot_id": "S01",
+   "source_file": "footage/master/px79395_4096x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-79395/",
+   "source_id": "px79395",
+   "source_author": "Engin_Akyurt",
+   "license": "Pixabay Content License",
+   "source_in": 5.0,
+   "reverse": false,
+   "timeline_in": 0.0,
+   "timeline_out": 4.62,
+   "associated_phrase_ids": [
+    1
+   ],
+   "semantic_reason": "الذاكرة مشخّصة: وجه نصفه في عتمة تامة. «أنا» كيان له حضور، نصفه ظاهر ونصفه مخفي",
+   "emotional_reason": "حضور مهيب غامض",
+   "shot_size": "قريبة للوجه",
+   "camera_motion": "اقتراب بطيء (اقتراب من الذاكرة)",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "fade-in",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-reveal"
+   },
+   "scores": {
+    "semantic": 85,
+    "emotion": 85,
+    "continuity": 90,
+    "composition": 90,
+    "technical": 85
+   },
+   "quality_score": 86.25,
+   "rejected_alternatives": "px111281 كتاب على ضوء شمعة: أرشيف لا كيان (78)",
+   "cv": {
+    "sharpness": 36.84,
+    "brightness": 15.88,
+    "motion": 0.0,
+    "source_best": "4096x2160"
+   }
+  },
+  {
+   "shot_id": "S02",
+   "source_file": "footage/master/px253997_2160x3840.mp4",
+   "source_url": "https://pixabay.com/videos/id-253997/",
+   "source_id": "px253997",
+   "source_author": "iddea_photo",
+   "license": "Pixabay Content License",
+   "source_in": 0.3,
+   "reverse": false,
+   "timeline_in": 4.62,
+   "timeline_out": 9.55,
+   "associated_phrase_ids": [
+    2
+   ],
+   "semantic_reason": "عناق أب وطفلته: ما يُحفظ في القلب لحظة محبة لا فكرة",
+   "emotional_reason": "دفء حقيقي غير مُمثَّل",
+   "shot_size": "متوسطة قريبة (عمودية أصلية)",
+   "camera_motion": "حركة الأشخاص الطبيعية",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "native 9:16",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=brightness=-0.06:saturation=0.82,colorbalance=rs=0.03:bs=-0.03",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.78,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 82,
+    "emotion": 92,
+    "continuity": 72,
+    "composition": 85,
+    "technical": 82
+   },
+   "quality_score": 83.3,
+   "rejected_alternatives": "لا يوجد «يد على القلب» حقيقي في المصادر؛ العناق نهاري يكسر العتمة قليلًا (الاستمرارية 72)",
+   "cv": {
+    "sharpness": 16.83,
+    "brightness": 108.06,
+    "motion": 0.32,
+    "source_best": "2160x3840"
+   }
+  },
+  {
+   "shot_id": "S03",
+   "source_file": "footage/master/px111280_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-111280/",
+   "source_id": "px111280",
+   "source_author": "AttilaPergel",
+   "license": "Pixabay Content License",
+   "source_in": 1.3,
+   "reverse": true,
+   "timeline_in": 9.55,
+   "timeline_out": 12.88,
+   "associated_phrase_ids": [
+    3
+   ],
+   "semantic_reason": "كتاب يُغلق على ضوء شمعة: إخفاء ما لا يُقال فعلٌ لا وجه",
+   "emotional_reason": "ثقل وصمت",
+   "shot_size": "قريبة (يد وكتاب)",
+   "camera_motion": "حركة اليد الأصلية معكوسة: الكتاب يُغلق",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "match-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.9",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 88,
+    "emotion": 82,
+    "continuity": 88,
+    "composition": 85,
+    "technical": 82
+   },
+   "quality_score": 85.6,
+   "rejected_alternatives": "px122354 ستائر بلا إنسان (70). أُعيد التقييم من الإطارات المبنية: الإغلاق المعكوس طبيعي ويكتمل قبل القطع",
+   "cv": {
+    "sharpness": 78.23,
+    "brightness": 34.82,
+    "motion": 0.03,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S04",
+   "source_file": "footage/master/px110492_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-110492/",
+   "source_id": "px110492",
+   "source_author": "hatimadafah",
+   "license": "Pixabay Content License",
+   "source_in": 0.8,
+   "reverse": false,
+   "timeline_in": 12.88,
+   "timeline_out": 17.42,
+   "associated_phrase_ids": [
+    4
+   ],
+   "semantic_reason": "امرأة تفتح الستائر فيغمر الضوء الغرفة: الإظهار. قطع مطابق مع الكتاب المغلق (عتمة ← ضوء)",
+   "emotional_reason": "انكشاف",
+   "shot_size": "متوسطة (ظلّ امرأة)",
+   "camera_motion": "حركة اليدين الأصلية: الستارة تنفتح",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "match-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.9",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.78,
+    "anim": "line-reveal"
+   },
+   "scores": {
+    "semantic": 90,
+    "emotion": 85,
+    "continuity": 85,
+    "composition": 90,
+    "technical": 82
+   },
+   "quality_score": 87.2,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 27.34,
+    "brightness": 73.23,
+    "motion": 0.04,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S05",
+   "source_file": "footage/master/px57307_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-57307/",
+   "source_id": "px57307",
+   "source_author": "padrinan",
+   "license": "Pixabay Content License",
+   "source_in": 2.0,
+   "reverse": false,
+   "timeline_in": 17.42,
+   "timeline_out": 20.65,
+   "associated_phrase_ids": [
+    5
+   ],
+   "semantic_reason": "أسطوانة تدور: الذاكرة «تُعيد» الصوت كما تعيده الإبرة",
+   "emotional_reason": "حنين",
+   "shot_size": "تفصيلية",
+   "camera_motion": "دوران الأسطوانة الأصلي",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "soft-dissolve",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.9",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.78,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 90,
+    "emotion": 80,
+    "continuity": 85,
+    "composition": 85,
+    "technical": 90
+   },
+   "quality_score": 86.25,
+   "rejected_alternatives": "px38388 أسطوانة ضد نافذة: أجمل لكن ضبابية (حدة 7.6)",
+   "cv": {
+    "sharpness": 183.69,
+    "brightness": 78.47,
+    "motion": 0.35,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S06",
+   "source_file": "footage/master/px78736_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-78736/",
+   "source_id": "px78736",
+   "source_author": "Engin_Akyurt",
+   "license": "Pixabay Content License",
+   "source_in": 1.0,
+   "reverse": false,
+   "timeline_in": 20.65,
+   "timeline_out": 24.38,
+   "associated_phrase_ids": [
+    6
+   ],
+   "semantic_reason": "امرأة تستنشق بخار فنجانها مغمضة العينين: الرائحة تستدعي الغائب",
+   "emotional_reason": "حنين جسدي",
+   "shot_size": "قريبة (امرأة)",
+   "camera_motion": "ثابتة",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "soft-dissolve",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=brightness=-0.07:saturation=0.82",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.78,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 85,
+    "emotion": 85,
+    "continuity": 80,
+    "composition": 80,
+    "technical": 80
+   },
+   "quality_score": 83.25,
+   "rejected_alternatives": "px140897 بخار بلا إنسان (78)؛ لا عطر/وشاح حقيقي في المصادر",
+   "cv": {
+    "sharpness": 28.74,
+    "brightness": 143.3,
+    "motion": 0.03,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S07",
+   "source_file": "footage/master/px217105_1080x1920.mp4",
+   "source_url": "https://pixabay.com/videos/id-217105/",
+   "source_id": "px217105",
+   "source_author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License",
+   "source_in": 5.0,
+   "reverse": false,
+   "timeline_in": 24.38,
+   "timeline_out": 29.65,
+   "associated_phrase_ids": [
+    7
+   ],
+   "semantic_reason": "مطر يسيل على زجاج كالدموع، وخلفه منظر مُغبَّش: زمن لا يعود يُرى من وراء دمعة",
+   "emotional_reason": "حزن صامت",
+   "shot_size": "متوسطة (نافذة، عمودية أصلية)",
+   "camera_motion": "ثابتة، والمطر يسيل",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "native 9:16",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.85:brightness=-0.04,colorbalance=bs=0.02",
+    "arc": "warm"
+   },
+   "text_position": {
+    "y": 0.78,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 88,
+    "emotion": 88,
+    "continuity": 85,
+    "composition": 85,
+    "technical": 88
+   },
+   "quality_score": 87.25,
+   "rejected_alternatives": "px94680 قطرات بلا عمق (75)",
+   "cv": {
+    "sharpness": 1684.81,
+    "brightness": 126.11,
+    "motion": 0.02,
+    "source_best": "1080x1920"
+   }
+  },
+  {
+   "shot_id": "S08",
+   "source_file": "footage/master/px83546_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-83546/",
+   "source_id": "px83546",
+   "source_author": "saud12",
+   "license": "Pixabay Content License",
+   "source_in": 0.5,
+   "reverse": false,
+   "timeline_in": 29.65,
+   "timeline_out": 35.72,
+   "associated_phrase_ids": [
+    8
+   ],
+   "semantic_reason": "رمل يتسرّب من اليد مهما حاولت: الذاكرة تراوغ وتفلت",
+   "emotional_reason": "توتر وإفلات",
+   "shot_size": "قريبة (يد)",
+   "camera_motion": "انسياب الرمل الأصلي",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "neutral"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "words"
+   },
+   "scores": {
+    "semantic": 95,
+    "emotion": 85,
+    "continuity": 85,
+    "composition": 88,
+    "technical": 88
+   },
+   "quality_score": 89.6,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 134.16,
+    "brightness": 130.71,
+    "motion": 0.09,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S09",
+   "source_file": "footage/master/px241800_2160x3840.mp4",
+   "source_url": "https://pixabay.com/videos/id-241800/",
+   "source_id": "px241800",
+   "source_author": "xBriantcx",
+   "license": "Pixabay Content License",
+   "source_in": 4.0,
+   "reverse": false,
+   "timeline_in": 35.72,
+   "timeline_out": 43.18,
+   "associated_phrase_ids": [
+    9,
+    10
+   ],
+   "semantic_reason": "مرآة تعكس إنسانًا ثم تنكسر فعلًا، فتتوزع صورته شظايا: تشبيه الشطرين مجسَّدًا في لقطة واحدة متصلة",
+   "emotional_reason": "تصدّع ثم تشتت",
+   "shot_size": "مرآة على الأرض تعكس إنسانًا (عمودية أصلية)",
+   "camera_motion": "ثابتة؛ المرآة تتشقق على «مكسورة» ثم تتشظى على «شظايا»",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "native 9:16",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.8:brightness=-0.05",
+    "arc": "neutral"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "cut"
+   },
+   "scores": {
+    "semantic": 90,
+    "emotion": 84,
+    "continuity": 92,
+    "composition": 85,
+    "technical": 82
+   },
+   "quality_score": 87.5,
+   "rejected_alternatives": "لا مرآة مكسورة حقيقية في المصادر؛ px86014 قطرات (72). أُعيد التقييم من الإطارات: الشرخ داخل الزجاج فقط ويقع على الكلمة",
+   "cv": {
+    "sharpness": 5.67,
+    "brightness": 124.81,
+    "motion": 0.02,
+    "source_best": "2160x3840"
+   }
+  },
+  {
+   "shot_id": "S10",
+   "source_file": "footage/master/px63970_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-63970/",
+   "source_id": "px63970",
+   "source_author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License",
+   "source_in": 12.0,
+   "reverse": false,
+   "timeline_in": 43.18,
+   "timeline_out": 47.48,
+   "associated_phrase_ids": [
+    11
+   ],
+   "semantic_reason": "شارع مدينة ليلًا بأضوائه، والكاميرا تمشي فيه كمن يعود إلى مدينة أحبها",
+   "emotional_reason": "حنين للأمكنة",
+   "shot_size": "واسعة (شارع ليلي)",
+   "camera_motion": "حركة الكاميرا الأصلية (مشي)",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "soft-dissolve",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.85",
+    "arc": "neutral"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 88,
+    "emotion": 85,
+    "continuity": 82,
+    "composition": 85,
+    "technical": 90
+   },
+   "quality_score": 86.25,
+   "rejected_alternatives": "px128300 جامع الفنا: سياحي ثابت (80)",
+   "cv": {
+    "sharpness": 380.36,
+    "brightness": 72.52,
+    "motion": 0.34,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S11",
+   "source_file": "footage/master/px202753_1080x1920.mp4",
+   "source_url": "https://pixabay.com/videos/id-202753/",
+   "source_id": "px202753",
+   "source_author": "Matthias_Groeneveld",
+   "license": "Pixabay Content License",
+   "source_in": 3.0,
+   "reverse": false,
+   "timeline_in": 47.48,
+   "timeline_out": 49.28,
+   "associated_phrase_ids": [
+    12
+   ],
+   "semantic_reason": "رجل يمضي مبتعدًا ظهره إلينا: الوجه الذي خذل لا يلتفت",
+   "emotional_reason": "مرارة الفقد",
+   "shot_size": "متوسطة (رجل من الخلف، عمودية أصلية)",
+   "camera_motion": "الرجل يمضي مبتعدًا",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "native 9:16",
+   "transition_in": "soft-dissolve",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.72,colorbalance=rs=-0.02:bs=0.02",
+    "arc": "neutral"
+   },
+   "text_position": {
+    "y": 0.8,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 85,
+    "emotion": 85,
+    "continuity": 85,
+    "composition": 90,
+    "technical": 88
+   },
+   "quality_score": 85.8,
+   "rejected_alternatives": "px329674 ثلج ساطع يكسر الاستمرارية (84.1)",
+   "cv": {
+    "sharpness": null,
+    "brightness": null,
+    "motion": null,
+    "source_best": null
+   }
+  },
+  {
+   "shot_id": "S12",
+   "source_file": "footage/master/px107240_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-107240/",
+   "source_id": "px107240",
+   "source_author": "mootlak",
+   "license": "Pixabay Content License",
+   "source_in": 3.0,
+   "reverse": false,
+   "timeline_in": 49.28,
+   "timeline_out": 53.28,
+   "associated_phrase_ids": [
+    13
+   ],
+   "semantic_reason": "ريشة تكتب على ضوء شمعة: القصيدة التي بدأت ولم تكتمل",
+   "emotional_reason": "أسى",
+   "shot_size": "تفصيلية (ريشة)",
+   "camera_motion": "حركة اليد الأصلية",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "cool"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 90,
+    "emotion": 82,
+    "continuity": 90,
+    "composition": 88,
+    "technical": 80
+   },
+   "quality_score": 86.8,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 8.05,
+    "brightness": 42.15,
+    "motion": 0.02,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S13",
+   "source_file": "footage/master/px36888_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-36888/",
+   "source_id": "px36888",
+   "source_author": "studioelektra",
+   "license": "Pixabay Content License",
+   "source_in": 1.0,
+   "reverse": false,
+   "timeline_in": 53.28,
+   "timeline_out": 60.22,
+   "associated_phrase_ids": [
+    14
+   ],
+   "semantic_reason": "صفحات مكتوبة بخط اليد متروكة على الطاولة: كلام كُتب ولم يُرسل",
+   "emotional_reason": "ندم صامت",
+   "shot_size": "قريبة (صفحات مكتوبة)",
+   "camera_motion": "ثابتة",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "fade-through-black",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.8",
+    "arc": "cool"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-fade"
+   },
+   "scores": {
+    "semantic": 82,
+    "emotion": 85,
+    "continuity": 90,
+    "composition": 85,
+    "technical": 82
+   },
+   "quality_score": 84.25,
+   "rejected_alternatives": "لا ظرف/رسالة حقيقية في المصادر (البحث 3 جولات)",
+   "cv": {
+    "sharpness": 34.94,
+    "brightness": 39.62,
+    "motion": 0.01,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S14",
+   "source_file": "footage/master/px79395_4096x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-79395/",
+   "source_id": "px79395",
+   "source_author": "Engin_Akyurt",
+   "license": "Pixabay Content License",
+   "source_in": 30.0,
+   "reverse": false,
+   "timeline_in": 60.22,
+   "timeline_out": 62.65,
+   "associated_phrase_ids": [
+    15
+   ],
+   "semantic_reason": "اللازمة «أنا الذاكرة» تعود بالوجه نفسه: الدائرة تُغلق، والذاكرة تعيد تأكيد ذاتها قبل إعلان سلطتها",
+   "emotional_reason": "عودة مهيبة",
+   "shot_size": "قريبة للوجه (أقرب من الافتتاح)",
+   "camera_motion": "اقتراب بطيء",
+   "zoom": [
+    1.06,
+    1.1
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "fade-through-black",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "cool"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "line-reveal"
+   },
+   "scores": {
+    "semantic": 90,
+    "emotion": 88,
+    "continuity": 95,
+    "composition": 90,
+    "technical": 85
+   },
+   "quality_score": 89.75,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 36.84,
+    "brightness": 15.88,
+    "motion": 0.0,
+    "source_best": "4096x2160"
+   }
+  },
+  {
+   "shot_id": "S15",
+   "source_file": "footage/master/px388064_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-388064/",
+   "source_id": "px388064",
+   "source_author": "Mario_Krimer",
+   "license": "Pixabay Content License",
+   "source_in": 6.0,
+   "reverse": false,
+   "timeline_in": 62.65,
+   "timeline_out": 64.48,
+   "associated_phrase_ids": [
+    16
+   ],
+   "semantic_reason": "موج يعود إلى الشاطئ دائمًا دون استئذان",
+   "emotional_reason": "اقتحام",
+   "shot_size": "منخفضة على الشاطئ",
+   "camera_motion": "حركة الموج الأصلية",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "motivated-cut",
+   "color_grade": {
+    "ffmpeg": "eq=saturation=0.7,colorbalance=bs=0.03",
+    "arc": "cool"
+   },
+   "text_position": {
+    "y": 0.44,
+    "anim": "cut"
+   },
+   "scores": {
+    "semantic": 92,
+    "emotion": 85,
+    "continuity": 82,
+    "composition": 88,
+    "technical": 88
+   },
+   "quality_score": 87.95,
+   "rejected_alternatives": "px201417 لقطة جوية لامعة (80)",
+   "cv": {
+    "sharpness": 114.75,
+    "brightness": 140.82,
+    "motion": 0.26,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S16",
+   "source_file": "footage/master/px40797_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-40797/",
+   "source_id": "px40797",
+   "source_author": "yogobunny",
+   "license": "Pixabay Content License",
+   "source_in": 4.0,
+   "reverse": false,
+   "timeline_in": 64.48,
+   "timeline_out": 70.13,
+   "associated_phrase_ids": [
+    17
+   ],
+   "semantic_reason": "إنسان وحيد أمام نافذة ليلية يضع يده على الزجاج: الألم يُتلقى بصمت ولا اعتذار",
+   "emotional_reason": "قسوة هادئة",
+   "shot_size": "متوسطة (ظلّ إنسان أمام نافذة)",
+   "camera_motion": "اقتراب بطيء جدًا",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "motivated-cut",
+   "transition_out": "soft-dissolve",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "cool"
+   },
+   "text_position": {
+    "y": 0.13,
+    "anim": "cut"
+   },
+   "scores": {
+    "semantic": 88,
+    "emotion": 90,
+    "continuity": 88,
+    "composition": 90,
+    "technical": 82
+   },
+   "quality_score": 88.1,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 42.82,
+    "brightness": 51.75,
+    "motion": 0.0,
+    "source_best": "3840x2160"
+   }
+  },
+  {
+   "shot_id": "S17",
+   "source_file": "footage/master/px175213_3840x2160.mp4",
+   "source_url": "https://pixabay.com/videos/id-175213/",
+   "source_id": "px175213",
+   "source_author": "jevtajevtic7",
+   "license": "Pixabay Content License",
+   "source_in": 2.7,
+   "reverse": false,
+   "timeline_in": 70.13,
+   "timeline_out": 72.76666666666667,
+   "associated_phrase_ids": [],
+   "semantic_reason": "خاتمة: الضوء ينطفئ بعد آخر كلمة، كما يبدأ الفيلم من العتمة",
+   "emotional_reason": "سكون",
+   "shot_size": "قريبة (شمعة)",
+   "camera_motion": "الشمعة تنطفئ",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "crop_strategy": "centre 9:16 crop of 16:9",
+   "transition_in": "soft-dissolve",
+   "transition_out": "fade-through-black",
+   "color_grade": {
+    "ffmpeg": "",
+    "arc": "cool"
+   },
+   "text_position": null,
+   "scores": {
+    "semantic": 85,
+    "emotion": 85,
+    "continuity": 90,
+    "composition": 85,
+    "technical": 80
+   },
+   "quality_score": 85.25,
+   "rejected_alternatives": "-",
+   "cv": {
+    "sharpness": 1.35,
+    "brightness": 2.5,
+    "motion": 0.0,
+    "source_best": "3840x2160"
+   }
+  }
+ ]
+}

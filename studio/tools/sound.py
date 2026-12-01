@@ -45,6 +45,8 @@ def ff(*args):
 def main():
     out = next((a for a in sys.argv[1:] if not a.startswith("--") and a.endswith(".wav")), os.path.join(ROOT, "out/sound.wav"))
     cues_path = sys.argv[sys.argv.index("--cues") + 1] if "--cues" in sys.argv else os.path.join(ROOT, "src/cues.json")
+    LUFS = float(sys.argv[sys.argv.index("--lufs") + 1]) if "--lufs" in sys.argv else -14.0
+    TP = float(sys.argv[sys.argv.index("--tp") + 1]) if "--tp" in sys.argv else -1.0
     c = json.load(open(cues_path))
     fps, dur = c["fps"], c["durationInFrames"] / c["fps"]
     tmp = tempfile.mkdtemp()
@@ -91,10 +93,10 @@ def main():
     pre = f"{tmp}/premaster.wav"
     ff(*inputs, "-filter_complex", graph + "[pm]", "-map", "[pm]", "-ar", str(R), pre)
     # two-pass loudness: measure, then apply linear normalisation
-    meas = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", pre, "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json",
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", pre, "-af", f"loudnorm=I={LUFS}:TP={TP}:LRA=11:print_format=json",
                            "-f", "null", "-"], check=True, capture_output=True, text=True).stderr
     j = json.loads(meas[meas.rindex("{"):])
-    ff("-i", pre, "-af", f"loudnorm=I=-14:TP=-1:LRA=11:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
+    ff("-i", pre, "-af", f"loudnorm=I={LUFS}:TP={TP}:LRA=11:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}"
        f":measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}", "-ar", str(R), out)
     print(f"sound: {out}  ({dur:.2f}s, music={'yes' if m else 'no'}, sfx={len(c.get('sfx', []))}, voice={'yes' if c.get('voice') else 'no'})")
 
