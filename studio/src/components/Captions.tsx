@@ -23,6 +23,7 @@ const WORK: Type = {face: 'naskh', size: 96, color: '#f2efe9', anim: 'words', li
 
 export const Captions = () => {
   const frame = useCurrentFrame();
+  const credit = (CUES as {credit?: {ar: string; en: string; start: number}}).credit;
   return (
     <>
       {LINES.map((l, i) => {
@@ -30,7 +31,10 @@ export const Captions = () => {
         const p: Place = {...WORK.place, ...t.place};
         const next = LINES[i + 1]?.start ?? Infinity;
         // leaves before the next line and before the cut (never rides over the next shot)
-        const hold = Math.min(next - 8, l.end + 20, l.start < CUT ? CUT - 12 : Infinity);
+        // with a shot list, a line holds through the pause and leaves just before its shot's cut (l.out);
+        // otherwise it leaves 20 frames after its last word. Never rides over the next line or the cut.
+        const out = (l as {out?: number}).out;
+        const hold = Math.min(next - 8, out ?? l.end + 20, l.start < CUT ? CUT - 12 : Infinity);
         if (frame < l.start - 2 || frame > hold + 12) return null;
         const w = (p.width ?? 0.84) * 100;
         return (
@@ -45,7 +49,7 @@ export const Captions = () => {
           </AbsoluteFill>
         );
       })}
-      {CUES.credit && <Credit {...CUES.credit} frame={frame} />}
+      {credit && <Credit {...credit} frame={frame} />}
     </>
   );
 };

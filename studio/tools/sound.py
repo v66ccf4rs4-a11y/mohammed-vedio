@@ -25,6 +25,19 @@ def peak(path):
     return float(librosa.times_like(r, sr=sr)[r.argmax()])
 
 
+def automation(points):
+    """Music level over time from [[t, dB], ...] (linear in dB between points), as an FFmpeg volume filter.
+    Lets the score follow the delivery: silent under a line, rising at the climax, withdrawing at the quietest line."""
+    if not points:
+        return ""
+    pts = sorted(points)
+    expr = f"{pts[-1][1]}"
+    for (t0, a0), (t1, a1) in reversed(list(zip(pts, pts[1:]))):
+        expr = f"if(lt(t,{t1}),{a0}+({a1}-({a0}))*(t-{t0})/{max(t1 - t0, 1e-3)},{expr})"
+    expr = f"if(lt(t,{pts[0][0]}),{pts[0][1]},{expr})"
+    return f"volume='pow(10,({expr})/20)':eval=frame,"
+
+
 def ff(*args):
     return subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True, capture_output=True, text=True)
 
@@ -46,7 +59,7 @@ def main():
     if m:
         dip = "equalizer=f=3000:t=q:w=1.0:g=-3," if c.get("voice") else ""  # leave the voice's presence band clear
         add(os.path.join(ROOT, m["file"]), 0, m.get("gain", -3),
-            f"atrim={m.get('start', 0)}:{m.get('start', 0) + dur},asetpts=PTS-STARTPTS,{dip}"
+            f"atrim={m.get('start', 0)}:{m.get('start', 0) + dur},asetpts=PTS-STARTPTS,{dip}{automation(m.get('automation'))}"
             f"afade=t=in:d={m.get('fadeIn', 1.0)},afade=t=out:st={dur - 1.5}:d=1.5,")
     for x in c.get("sfx", []):
         if not x.get("reason"):

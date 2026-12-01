@@ -1,0 +1,354 @@
+[
+ {
+  "n": 1,
+  "clip": "px284566",
+  "in": 3.0,
+  "cx": 0.47,
+  "grade": "eq=saturation=0.92",
+  "t": [
+   0.0,
+   4.62
+  ],
+  "zoom": [
+   1.0,
+   1.04
+  ],
+  "trans_in": "fadein",
+  "text": "top",
+  "anim": "line-reveal",
+  "meaning": "إعلان الهوية: كيان وحيد على حافة العالم",
+  "line": "أنا الذاكرة",
+  "trans_why": "ظهور من الأسود كما في المرجع",
+  "pre": 0.5
+ },
+ {
+  "n": 2,
+  "clip": "px248445",
+  "in": 1.5,
+  "cx": 0.52,
+  "grade": "eq=saturation=0.6:contrast=0.97",
+  "t": [
+   4.62,
+   9.55
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "الدفء الإنساني: رجل يقود جمله في الغروب، القلب لا العقل",
+  "line": "لا أسكنُ في الرأس، بل في القلب",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 3,
+  "clip": "px70899",
+  "in": 6.0,
+  "cx": 0.5,
+  "grade": "eq=saturation=0.85,colorbalance=bh=-0.04",
+  "t": [
+   9.55,
+   12.88
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "عاصفة غبار تحجب الأفق: الكتمان",
+  "line": "أُخفي ما لا يُقال",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 4,
+  "clip": "px83546",
+  "in": 1.0,
+  "cx": 0.5,
+  "grade": "",
+  "t": [
+   12.88,
+   17.68
+  ],
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-reveal",
+  "meaning": "الرمل يتسرب من اليد ويبقى أثره: الكشف",
+  "line": "وأُظهرُ ما لا يُنسى",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 5,
+  "clip": "px310247",
+  "in": 3.0,
+  "cx": 0.55,
+  "grade": "eq=saturation=0.78",
+  "t": [
+   17.68,
+   20.65
+  ],
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "trans_in": "dissolve",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "أثر خطوات من رحل",
+  "line": "لكَ صوتُ من رحل",
+  "trans_why": "استمرارية المادة أو الزمن",
+  "pre": 0.5
+ },
+ {
+  "n": 6,
+  "clip": "px95608",
+  "in": 3.0,
+  "cx": 0.5,
+  "grade": "eq=saturation=0.85",
+  "t": [
+   20.65,
+   24.38
+  ],
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "ضوء صغير في العتمة: حضور الغائب",
+  "line": "ورائحةُ من غاب",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 7,
+  "clip": "px26085",
+  "in": 20.0,
+  "cx": 0.5,
+  "grade": "eq=saturation=0.9",
+  "t": [
+   24.38,
+   29.65
+  ],
+  "zoom": [
+   1.0,
+   1.03
+  ],
+  "trans_in": "cut",
+  "text": "bottom",
+  "anim": "line-fade",
+  "meaning": "شمس تغرب ولا تعود: زمن مضى",
+  "line": "ودمعةٌ من زمانٍ لم يعد",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 8,
+  "clip": "px284568",
+  "in": 2.0,
+  "cx": 0.5,
+  "grade": "colorbalance=rm=-0.01:bm=0.02:bh=0.01",
+  "t": [
+   29.65,
+   35.72
+  ],
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "words",
+  "meaning": "وادٍ متعرج من علٍ: المراوغة",
+  "line": "أُراوغُكَ حينًا، وأُعاندُكَ حينًا",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 9,
+  "clip": "px89835",
+  "in": 5.0,
+  "cx": 0.45,
+  "grade": "colorbalance=rm=0.03:bm=-0.03,eq=saturation=0.9,colorbalance=rm=-0.01:bm=0.02:bh=0.01",
+  "t": [
+   35.72,
+   38.18
+  ],
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "trans_in": "cut",
+  "text": "middle",
+  "anim": "cut",
+  "meaning": "أرض متشققة: المرآة المكسورة",
+  "line": "أشبهُ مرآةً مكسورة",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 10,
+  "clip": "px153912",
+  "in": 4.0,
+  "cx": 0.5,
+  "grade": "colorbalance=rm=-0.01:bm=0.02:bh=0.01",
+  "t": [
+   38.18,
+   43.18
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "ظل الذات على الرمل: الانعكاس المشوه",
+  "line": "تعكسُكَ في شظايا",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 11,
+  "clip": "px128300",
+  "in": 3.0,
+  "cx": 0.43,
+  "grade": "eq=saturation=0.85,colorbalance=rm=-0.03:gm=-0.01:bm=0.05:rh=-0.02:bh=0.04,eq=saturation=0.88",
+  "t": [
+   43.18,
+   47.48
+  ],
+  "zoom": [
+   1.0,
+   1.04
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "المدينة عند الغروب كما تحفظها الذاكرة",
+  "line": "فيَّ تسكنُ المدنُ التي أحببتَها",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 12,
+  "clip": "px137321",
+  "in": 3.0,
+  "cx": 0.55,
+  "grade": "colorbalance=rm=0.06:gm=0.01:bm=-0.08:rh=0.06:gh=0.02:bh=-0.09,eq=saturation=0.6:contrast=0.97",
+  "t": [
+   47.48,
+   49.28
+  ],
+  "zoom": [
+   1.03,
+   1.0
+  ],
+  "trans_in": "dissolve",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "وجوه عابرة بلا أسماء",
+  "line": "والوجوهُ التي خذلتْك",
+  "trans_why": "استمرارية المادة أو الزمن",
+  "pre": 0.5
+ },
+ {
+  "n": 13,
+  "clip": "px87050",
+  "in": 3.0,
+  "cx": 0.62,
+  "grade": "colorbalance=rm=-0.03:gm=-0.01:bm=0.05:rh=-0.02:bh=0.04,eq=saturation=0.88",
+  "t": [
+   49.28,
+   53.28
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "ريشة تكتب ولا تكتمل",
+  "line": "فيَّ تنامُ القصائدُ التي لم تُكتب",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 14,
+  "clip": "px36888",
+  "in": 3.0,
+  "cx": 0.3,
+  "grade": "eq=saturation=0.85,colorbalance=rm=-0.03:gm=-0.01:bm=0.05:rh=-0.02:bh=0.04,eq=saturation=0.88",
+  "t": [
+   53.28,
+   57.78
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "line-fade",
+  "meaning": "أوراق مكتوبة بقيت في مكانها",
+  "line": "والرسائلُ التي لم تُرسَل",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ },
+ {
+  "n": 15,
+  "clip": "px190457",
+  "in": 2.0,
+  "cx": 0.5,
+  "grade": "colorbalance=rm=-0.03:gm=-0.01:bm=0.05:rh=-0.02:bh=0.04,eq=saturation=0.88",
+  "t": [
+   57.78,
+   64.48
+  ],
+  "zoom": [
+   1.0,
+   1.05
+  ],
+  "trans_in": "dip",
+  "text": "middle",
+  "anim": "cut",
+  "meaning": "الريح تعود وترسم الرمل من جديد",
+  "line": "لا أطلبُ إذنًا لأعود",
+  "trans_why": "صمت بعد أهدأ سطر",
+  "pre": 0.5
+ },
+ {
+  "n": 16,
+  "clip": "px94821",
+  "in": 5.0,
+  "cx": 0.5,
+  "grade": "eq=saturation=0.85,colorbalance=rm=-0.03:gm=-0.01:bm=0.05:rh=-0.02:bh=0.04,eq=saturation=0.88",
+  "t": [
+   64.48,
+   72.76666666666667
+  ],
+  "zoom": [
+   1.0,
+   1.04
+  ],
+  "trans_in": "cut",
+  "text": "top",
+  "anim": "cut",
+  "meaning": "طريق ينتهي في شمس تعمي: قسوة هادئة",
+  "line": "ولا أعتذرُ حين أُوجعُك",
+  "trans_why": "قطع في الوقفة",
+  "pre": 0.5
+ }
+]

@@ -60,7 +60,10 @@ def pixabay(q, n=20):
 # Real camera footage only (artistic standards): Pixabay also hosts AI-generated clips and animations.
 NOT_REAL = ("ai generated", "ai-generated", "generative", "animation", "animated", "3d", "render", "cgi",
             "illustration", "motion graphics", "cartoon", "wallpaper", "abstract", "futuristic", "fantasy",
-            "sci-fi", "cyborg", "robot", "digital art", "hologram")
+            "sci-fi", "cyborg", "robot", "digital art", "hologram",
+            # French tags (Pixabay localises tags for lang=fr searches)
+            "généré", "genere", "intelligence artificielle", "ia ", " ia,", "rendu", "illustration", "dessin anim",
+            "fond d'écran", "numérique")
 
 
 def real(h):
