@@ -1,0 +1,65 @@
+{
+ "decode_errors": [],
+ "video": {
+  "codec_name": "h264",
+  "profile": "High",
+  "width": 1080,
+  "height": 1920,
+  "pix_fmt": "yuv420p",
+  "r_frame_rate": "30/1",
+  "nb_frames": "2183"
+ },
+ "audio": {
+  "codec_name": "aac",
+  "sample_rate": "48000",
+  "channels": 2
+ },
+ "duration": 72.768,
+ "expected_duration": 72.767,
+ "bitrate_mbps": 9.55,
+ "black_spans": [
+  [
+   0.0,
+   0.1
+  ],
+  [
+   11.4667,
+   11.6667
+  ],
+  [
+   11.9333,
+   12.4
+  ],
+  [
+   60.1667,
+   60.3
+  ],
+  [
+   71.9667,
+   72.7333
+  ]
+ ],
+ "freeze_spans": [],
+ "intended_dark": {
+  "fade_in": [
+   0,
+   0.6
+  ],
+  "through_black_at": [
+   60.22
+  ],
+  "fade_out_from": 71.27
+ },
+ "loudness_lufs": -16.0,
+ "true_peak_dbfs": -2.6,
+ "checks": {
+  "decode_clean": true,
+  "resolution_9x16": true,
+  "fps_30": true,
+  "h264_yuv420p": true,
+  "aac_48k": true,
+  "duration_matches": true,
+  "loudness_-16": true,
+  "true_peak_<=-1.5": true
+ }
+}
