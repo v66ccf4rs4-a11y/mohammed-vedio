@@ -83,8 +83,10 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
-    }
+     "y": 0.13,
+     "width": 0.94
+    },
+    "size": 90
    },
    "out": 280
   },
@@ -514,8 +516,10 @@
    "type": {
     "anim": "line-fade",
     "place": {
-     "y": 0.13
-    }
+     "y": 0.13,
+     "width": 0.94
+    },
+    "size": 90
    },
    "out": 1592
   },

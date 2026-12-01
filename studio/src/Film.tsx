@@ -44,8 +44,9 @@ export const Film = () => {
           </Sequence>
         );
       })}
-      <AbsoluteFill style={{background: '#000', opacity: Math.max(fadeIn, fadeOut, dip)}} />
       <Captions />
+      {/* above the captions: text fades with the picture at the opening, the dip and the ending */}
+      <AbsoluteFill style={{background: '#000', opacity: Math.max(fadeIn, fadeOut, dip)}} />
     </AbsoluteFill>
   );
 };
