@@ -4,10 +4,10 @@
 |---|---|---|---|---|
 | P1 | Reference analysis | creative-director | done | `reference/style_notes.md`. 46 لقطة، والوسيط 1.04 ثانية. فيلم أفقي مدار |
 | P2 | Voice analysis + cues | audio-analyst | **blocked** | مسودة في `cues_draft.json` و`audio_report.md`. ينقصها **النص الأصلي** من المستخدم |
-| P3 | Candidate footage | visual-researcher | **blocked** | لا مصدر لقطات: مفتاح Pexels غير صالح (401)، وPixabay يحتاج موافقة على مفتاح |
-| P4 | Storyboard | cinematographer | pending | بعد P2 وP3 |
-| P5 | Visual identity | creative-director | in-progress | القرارات الأربعة محسومة. `brief.md` كُتب |
-| P6 | User approval | user | pending | APPROVED by user: — |
+| P3 | Candidate footage | visual-researcher | done (مع فجوات) | أكثر من 4,800 لقطة من Pixabay بالإنجليزية والفرنسية، وWikimedia، وYouTube (محجوب). القائمة في `footage/` و`storyboard.md` |
+| P4 | Storyboard | cinematographer | done v1 | `storyboard.md` و`storyboard_board.png`/`.pdf` |
+| P5 | Visual identity | creative-director | done v1 | `visual_identity.md` |
+| P6 | User approval | user | **pending** | المراجعة الفنية للوحة: لا تجتاز (اختيار المشاهد 2/5). البدائل معروضة. APPROVED by user: — |
 | 1 | Edit on real footage | video-editor | pending | |
 | 2 | Arabic type in composition | arabic-typography-specialist | pending | |
 | 3 | Picture lock | video-editor | pending | |
