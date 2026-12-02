@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "AmiriArab";
+        src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "AmiriArab";
+        src: url("assets/fonts/Amiri-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+      :root {
+        --ground-top: #0b3d2e;
+        --ground-bottom: #05201a;
+        --gold: #d9a94e;
+        --ink: #fbf4e4;
+        --font-display: "AmiriArab", serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground-bottom);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 38%, var(--ground-top) 0%, var(--ground-bottom) 72%);
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+      .clip {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      #star {
+        position: absolute;
+        left: 240px;
+        top: 560px;
+        width: 600px;
+        height: 600px;
+        opacity: 0.22;
+        transform-origin: 50% 50%;
+      }
+      #kicker {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        top: 330px;
+        text-align: center;
+        font-size: 58px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: var(--gold);
+      }
+      .cap {
+        position: absolute;
+        left: 196px;
+        width: 688px;
+        top: 760px;
+        height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 700;
+        font-size: 76px;
+        line-height: 1.55;
+        color: var(--ink);
+        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      }
+      #hook {
+        position: absolute;
+        left: 150px;
+        width: 780px;
+        top: 720px;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 170px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--ink);
+        text-shadow: 0 6px 40px rgba(0, 0, 0, 0.5);
+      }
+      #hook-sub {
+        position: absolute;
+        left: 150px;
+        width: 780px;
+        top: 1110px;
+        text-align: center;
+        font-size: 56px;
+        font-weight: 400;
+        color: var(--gold);
+      }
+      .dot {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--gold);
+        opacity: 0.35;
+      }
+      #ring {
+        position: absolute;
+        left: 290px;
+        top: 760px;
+        width: 500px;
+        height: 500px;
+        border: 4px solid var(--gold);
+        border-radius: 50%;
+        opacity: 0;
+      }
+      #bar {
+        position: absolute;
+        left: 0;
+        top: 1820px;
+        width: 1080px;
+        height: 8px;
+        background: var(--gold);
+        transform-origin: 0% 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="47.1"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Voiceover: the uploaded recording, the whole film's sound -->
+      <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="47.1" data-volume="1"></audio>
+
+      <!-- Background star: slow rotation, decorative only -->
+      <svg id="star" class="clip" data-start="0" data-duration="47.1" data-track-index="0" viewBox="0 0 200 200">
+        <polygon
+          points="100,8 124,68 186,44 150,100 186,156 124,132 100,192 76,132 14,156 50,100 14,44 76,68"
+          fill="none"
+          stroke="#d9a94e"
+          stroke-width="3"
+        />
+        <circle cx="100" cy="100" r="58" fill="none" stroke="#d9a94e" stroke-width="2" />
+      </svg>
+
+      <div id="kicker" class="clip" data-start="0" data-duration="47.1" data-track-index="1">العروبة</div>
+
+      <!-- Desert dust drifting upward across the whole film -->
+      <div id="dust" class="clip" data-start="0" data-duration="47.1" data-track-index="0">
+        <span class="dot" style="left:96px;top:1500px;width:4px;height:4px"></span>
+        <span class="dot" style="left:260px;top:1320px;width:3px;height:3px"></span>
+        <span class="dot" style="left:420px;top:1610px;width:5px;height:5px"></span>
+        <span class="dot" style="left:610px;top:1400px;width:3px;height:3px"></span>
+        <span class="dot" style="left:800px;top:1540px;width:4px;height:4px"></span>
+        <span class="dot" style="left:960px;top:1290px;width:5px;height:5px"></span>
+        <span class="dot" style="left:180px;top:1100px;width:3px;height:3px"></span>
+        <span class="dot" style="left:520px;top:1180px;width:4px;height:4px"></span>
+        <span class="dot" style="left:880px;top:1020px;width:3px;height:3px"></span>
+        <span class="dot" style="left:340px;top:900px;width:5px;height:5px"></span>
+        <span class="dot" style="left:700px;top:820px;width:4px;height:4px"></span>
+        <span class="dot" style="left:130px;top:700px;width:3px;height:3px"></span>
+      </div>
+
+      <!-- Gold impact ring on the hook -->
+      <div id="ring" class="clip" data-start="0" data-duration="2" data-track-index="0"></div>
+
+      <!-- Hook: frame 0 is the thumbnail -->
+      <div id="hook" class="clip" data-start="0" data-duration="9" data-track-index="2">أنا عربي</div>
+      <div id="hook-sub" class="clip" data-start="0" data-duration="9" data-track-index="2">عربي بالقلب</div>
+
+      <!-- Captions: one per spoken line -->
+      <div id="c1" class="cap clip" data-start="9" data-duration="2" data-track-index="2">أخي عربي</div>
+      <div id="c2" class="cap clip" data-start="11" data-duration="4" data-track-index="2">جمعتنا العروبة على دفء التراب العربي</div>
+      <div id="c3" class="cap clip" data-start="15" data-duration="6" data-track-index="2">نعم، أنا عربي. ليس في أصلي وفصلي أو مسقط رأسي</div>
+      <div id="c4" class="cap clip" data-start="21" data-duration="7" data-track-index="2">أنا عروبة في فكري، عروبة في صوت وقلبي</div>
+      <div id="c5" class="cap clip" data-start="28" data-duration="7" data-track-index="2">نحن عرب الأمس وعرب اليوم، ومهما اختلفنا في اللون</div>
+      <div id="c6" class="cap clip" data-start="35" data-duration="7" data-track-index="2">فلا تسألني: أنا عربي من أين؟</div>
+      <div id="c7" class="cap clip" data-start="42" data-duration="5.1" data-track-index="2">لأن العروبة تبدأ بالقلب</div>
+
+      <!-- Progress bar -->
+      <div id="bar" class="clip" data-start="0" data-duration="47.1" data-track-index="3"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Background star turns slowly across the whole film
+      tl.fromTo("#star", { rotation: 0 }, { rotation: 360, duration: 47.1, ease: "none" }, 0);
+
+      // Progress bar
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 47.1, ease: "none" }, 0);
+
+      // Dust drifts upward and fades slowly
+      document.querySelectorAll("#dust .dot").forEach((d, i) => {
+        tl.fromTo(d, { y: 0 }, { y: -(260 + (i % 4) * 90), duration: 47.1, ease: "none" }, 0);
+        tl.fromTo(d, { opacity: 0.1 }, { opacity: 0.6, duration: 2.4, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0);
+      });
+
+      // Gold impact ring on the hook's first beat
+      tl.fromTo("#ring", { scale: 0.4, opacity: 0.9 }, { scale: 2.2, opacity: 0, duration: 1.2, ease: "power2.out" }, 0);
+
+      // Kicker fades in
+      tl.fromTo("#kicker", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
+
+      // Hook: slam in on frame 0, hold, then leave before the first caption
+      tl.fromTo("#hook", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0);
+      tl.fromTo("#hook-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.6);
+      tl.to("#hook", { opacity: 0, scale: 1.08, duration: 0.3, ease: "power2.in" }, 8.7);
+      tl.to("#hook-sub", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.7);
+
+      // Captions: rise in, hold, drop out just before the next line
+      const caps = [
+        ["#c1", 9, 2],
+        ["#c2", 11, 4],
+        ["#c3", 15, 6],
+        ["#c4", 21, 7],
+        ["#c5", 28, 7],
+        ["#c6", 35, 7],
+        ["#c7", 42, 5.1],
+      ];
+      caps.forEach(([sel, start, dur]) => {
+        tl.fromTo(sel, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, start);
+        if (sel !== "#c7") {
+          tl.to(sel, { opacity: 0, duration: 0.25, ease: "power2.in" }, start + dur - 0.3);
+        }
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
