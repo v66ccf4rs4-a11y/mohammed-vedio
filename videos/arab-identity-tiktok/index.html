@@ -117,6 +117,21 @@
         background: var(--gold);
         opacity: 0.35;
       }
+      .bg {
+        object-fit: cover;
+        opacity: 0;
+        z-index: 0;
+      }
+      #shade {
+        background: linear-gradient(
+          to bottom,
+          rgba(5, 32, 26, 0.62) 0%,
+          rgba(5, 32, 26, 0.18) 38%,
+          rgba(5, 32, 26, 0.2) 60%,
+          rgba(5, 32, 26, 0.78) 100%
+        );
+        z-index: 0;
+      }
       #ring {
         position: absolute;
         left: 290px;
@@ -149,6 +164,15 @@
     >
       <!-- Voiceover: the uploaded recording, the whole film's sound -->
       <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="47.1" data-volume="1"></audio>
+
+      <!-- Arab landmark backgrounds (AI-generated scenes from Canva), one per beat -->
+      <img id="bg-egypt" class="bg clip" src="assets/landmarks-9x16/page-1.png" alt="" data-start="0" data-duration="9.4" data-track-index="0" />
+      <img id="bg-jordan" class="bg clip" src="assets/landmarks-9x16/page-2.png" alt="" data-start="9" data-duration="6.4" data-track-index="0" />
+      <img id="bg-saudi" class="bg clip" src="assets/landmarks-9x16/page-3.png" alt="" data-start="15" data-duration="6.4" data-track-index="0" />
+      <img id="bg-uae" class="bg clip" src="assets/landmarks-9x16/page-4.png" alt="" data-start="21" data-duration="7.4" data-track-index="0" />
+      <img id="bg-mecca" class="bg clip" src="assets/landmarks-9x16/page-5.png" alt="" data-start="28" data-duration="7.4" data-track-index="0" />
+      <img id="bg-medina" class="bg clip" src="assets/landmarks-9x16/page-6.png" alt="" data-start="35" data-duration="12.1" data-track-index="0" />
+      <div id="shade" class="clip" data-start="0" data-duration="47.1" data-track-index="0"></div>
 
       <!-- Background star: slow rotation, decorative only -->
       <svg id="star" class="clip" data-start="0" data-duration="47.1" data-track-index="0" viewBox="0 0 200 200">
@@ -206,6 +230,26 @@
 
       // Progress bar
       tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 47.1, ease: "none" }, 0);
+
+      // Landmark photos: each holds for its beat, cross-fades, and slowly pushes in
+      [
+        ["#bg-egypt", 0, 9.4, true],
+        ["#bg-jordan", 9, 6.4],
+        ["#bg-saudi", 15, 6.4],
+        ["#bg-uae", 21, 7.4],
+        ["#bg-mecca", 28, 7.4],
+        ["#bg-medina", 35, 12.1],
+      ].forEach(([sel, start, dur, first]) => {
+        if (first) {
+          tl.set(sel, { opacity: 1 }, 0);
+        } else {
+          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, start);
+        }
+        tl.fromTo(sel, { scale: 1.12 }, { scale: 1.0, duration: dur, ease: "none" }, start);
+        if (sel !== "#bg-medina") {
+          tl.to(sel, { opacity: 0, duration: 0.6, ease: "power1.inOut" }, start + dur - 0.6);
+        }
+      });
 
       // Dust drifts upward and fades slowly
       document.querySelectorAll("#dust .dot").forEach((d, i) => {
