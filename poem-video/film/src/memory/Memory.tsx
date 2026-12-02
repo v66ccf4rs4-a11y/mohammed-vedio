@@ -6,14 +6,14 @@ import { prog, useT } from "../time";
 import { PICS } from "./pics";
 
 export const MEMORY_LEN = 86;
-const CHANNEL = "محمد العمري";
-const IVORY = "#f4ead6";
-const AMBER = "#d9a95b";
+export const CHANNEL = "محمد العمري";
+export const IVORY = "#f4ead6";
+export const AMBER = "#d9a95b";
 const BLOOD = "#b3262d";
 const TONE = "grayscale(1) sepia(0.5) contrast(1.08) brightness(0.9)";
 
 const src = (k: keyof typeof PICS) => staticFile(`memory/${PICS[k]}`);
-const win = (t: number, a: number, b: number, f = 0.7) => prog(t, a - f, f) * (1 - prog(t, b, f));
+export const win = (t: number, a: number, b: number, f = 0.7) => prog(t, a - f, f) * (1 - prog(t, b, f));
 
 /** Full-frame photograph with slow drift. */
 const Pic: React.FC<{ k: keyof typeof PICS; t: number; t0: number; z?: [number, number]; focus?: string; style?: React.CSSProperties; filter?: string }> = ({ k, t, t0, z = [1.04, 1.14], focus = "50% 40%", style, filter }) => (
@@ -247,21 +247,21 @@ const Return: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // 70–86: outro
-const Outro: React.FC<{ t: number }> = ({ t }) => (
+const Outro: React.FC<{ t: number; bare?: boolean }> = ({ t, bare }) => (
   <AbsoluteFill>
     <Pic k="home2" t={t} t0={69.5} style={{ opacity: 0.55 }} />
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 10, background: "rgba(0,0,0,0.35)" }}>
+    {!bare && <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 10, background: "rgba(0,0,0,0.35)" }}>
       <div style={{ fontFamily: NASKH, fontWeight: 700, fontSize: 130, color: IVORY, opacity: win(t, 71.5, 84), textShadow: "0 4px 30px #000" }}>أنا الذاكرة</div>
       <div style={{ width: 240 * prog(t, 72.5, 1.5), height: 1.5, background: AMBER }} />
       <div style={{ marginTop: 18, fontFamily: SANS, fontWeight: 700, fontSize: 36, color: IVORY, opacity: 0.85 * win(t, 74, 84) }}>{CHANNEL}</div>
-    </AbsoluteFill>
+    </AbsoluteFill>}
   </AbsoluteFill>
 );
 
 /* ---------- typography ---------- */
-type W = { w: string; t: number };
+export type W = { w: string; t: number };
 type Card = { start: number; end: number; lines: { start: number; end: number; words: W[] }[] };
-const CARDS = data as Card[];
+export const CARDS = data as Card[];
 
 const Text: React.FC<{ t: number }> = ({ t }) => {
   if (t > 70) return null;
@@ -288,7 +288,7 @@ const Text: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const Grain: React.FC<{ t: number }> = ({ t }) => (
+export const Grain: React.FC<{ t: number }> = ({ t }) => (
   <>
     <svg width="100%" height="100%" style={{ position: "absolute", opacity: 0.14, mixBlendMode: "overlay" }}>
       <filter id="mg">
@@ -308,10 +308,8 @@ const S: React.FC<{ t: number; a: number; b: number; children: React.ReactNode }
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 };
 
-export const Memory: React.FC = () => {
-  const t = useT();
-  return (
-    <AbsoluteFill style={{ background: "#080706" }}>
+export const Scenes: React.FC<{ t: number; bare?: boolean }> = ({ t, bare }) => (
+  <>
       <S t={t} a={0} b={3.8}><Projector t={t} /></S>
       <S t={t} a={4} b={8.6}><Heart t={t} /></S>
       <S t={t} a={9} b={15.4}><Veil t={t} /></S>
@@ -324,7 +322,15 @@ export const Memory: React.FC = () => {
       <S t={t} a={49.8} b={57.4}><Letters t={t} /></S>
       <S t={t} a={57.8} b={61.4}><Flood t={t} /></S>
       <S t={t} a={61.8} b={70}><Return t={t} /></S>
-      <S t={t} a={70.2} b={85.4}><Outro t={t} /></S>
+      <S t={t} a={70.2} b={85.4}><Outro t={t} bare={bare} /></S>
+  </>
+);
+
+export const Memory: React.FC = () => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{ background: "#080706" }}>
+      <Scenes t={t} />
       <Grain t={t} />
       <Text t={t} />
       <Audio src={staticFile("memory.mp3")} />
