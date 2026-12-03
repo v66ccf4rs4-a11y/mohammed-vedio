@@ -5,159 +5,19 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face {
-        font-family: "AmiriArab";
-        src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
-        font-weight: 700;
-      }
-      @font-face {
-        font-family: "AmiriArab";
-        src: url("assets/fonts/Amiri-Regular.ttf") format("truetype");
-        font-weight: 400;
-      }
-      :root {
-        --ground-top: #0b3d2e;
-        --ground-bottom: #05201a;
-        --gold: #d9a94e;
-        --ink: #fbf4e4;
-        --font-display: "AmiriArab", serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        background: var(--ground-bottom);
-      }
-      #root {
-        position: relative;
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        background: radial-gradient(ellipse at 50% 38%, var(--ground-top) 0%, var(--ground-bottom) 72%);
-        font-family: var(--font-display);
-        color: var(--ink);
-      }
-      .clip {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1080px;
-        height: 1920px;
-      }
-      #star {
-        position: absolute;
-        left: 240px;
-        top: 560px;
-        width: 600px;
-        height: 600px;
-        opacity: 0.22;
-        transform-origin: 50% 50%;
-      }
-      #kicker {
-        position: absolute;
-        left: 0;
-        width: 1080px;
-        top: 330px;
-        text-align: center;
-        font-size: 58px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        color: var(--gold);
-      }
-      .cap {
-        position: absolute;
-        left: 196px;
-        width: 688px;
-        top: 760px;
-        height: 420px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        font-weight: 700;
-        font-size: 76px;
-        line-height: 1.55;
-        color: var(--ink);
-        text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
-      }
-      #hook {
-        position: absolute;
-        left: 150px;
-        width: 780px;
-        top: 720px;
-        height: 400px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 170px;
-        font-weight: 700;
-        line-height: 1.2;
-        color: var(--ink);
-        text-shadow: 0 6px 40px rgba(0, 0, 0, 0.5);
-      }
-      #hook-sub {
-        position: absolute;
-        left: 150px;
-        width: 780px;
-        top: 1110px;
-        text-align: center;
-        font-size: 56px;
-        font-weight: 400;
-        color: var(--gold);
-      }
-      .dot {
-        position: absolute;
-        border-radius: 50%;
-        background: var(--gold);
-        opacity: 0.35;
-      }
-      .bg {
-        object-fit: cover;
-        opacity: 0;
-        z-index: 0;
-      }
-      #shade {
-        background: linear-gradient(
-          to bottom,
-          rgba(5, 32, 26, 0.82) 0%,
-          rgba(5, 32, 26, 0.5) 22%,
-          rgba(5, 32, 26, 0.18) 42%,
-          rgba(5, 32, 26, 0.2) 60%,
-          rgba(5, 32, 26, 0.78) 100%
-        );
-        z-index: 0;
-      }
-      #flash {
-        background: radial-gradient(ellipse at 50% 40%, #f3d28a 0%, rgba(217, 169, 78, 0.6) 55%, rgba(217, 169, 78, 0) 100%);
-        opacity: 0;
-        z-index: 0;
-        mix-blend-mode: screen;
-      }
-      #ring {
-        position: absolute;
-        left: 290px;
-        top: 760px;
-        width: 500px;
-        height: 500px;
-        border: 4px solid var(--gold);
-        border-radius: 50%;
-        opacity: 0;
-      }
-      #bar {
-        position: absolute;
-        left: 0;
-        top: 1820px;
-        width: 1080px;
-        height: 8px;
-        background: var(--gold);
-        transform-origin: 0% 50%;
-      }
+      @font-face { font-family: "AmiriArab"; src: url("assets/fonts/Amiri-Bold.ttf") format("truetype"); font-weight: 700; }
+      @font-face { font-family: "AmiriArab"; src: url("assets/fonts/Amiri-Regular.ttf") format("truetype"); font-weight: 400; }
+      :root { --ink: #fbf4e4; --gold: #d9a94e; --font-display: "AmiriArab", serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05201a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #05201a; font-family: var(--font-display); color: var(--ink); }
+      .clip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      video.shot { object-fit: cover; transform-origin: 50% 50%; }
+      #shade { background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 55%), linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.75) 62%, rgba(0,0,0,0.82) 100%); }
+      #hook { display: flex; align-items: center; justify-content: center; top: 0; left: 130px; width: 620px; font-size: 170px; font-weight: 700; text-shadow: 0 6px 40px rgba(0,0,0,0.75); }
+      .cap { top: 880px; left: 110px; width: 640px; height: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 22px; text-align: center; font-size: 78px; font-weight: 700; line-height: 1.45; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+      .cap .w { display: inline-block; opacity: 0; }
+      #end { display: flex; align-items: center; justify-content: center; top: 0; left: 130px; width: 620px; text-align: center; font-size: 104px; font-weight: 700; color: var(--gold); text-shadow: 0 6px 36px rgba(0,0,0,0.8); }
     </style>
   </head>
   <body>
@@ -165,148 +25,115 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="47.1"
+      data-duration="47.07"
       data-width="1080"
       data-height="1920"
     >
-      <!-- Voiceover: the uploaded recording, the whole film's sound -->
-      <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="47.1" data-volume="1"></audio>
+      <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="47.07" data-volume="1"></audio>
 
-      <!-- Arab landmark backgrounds (AI-generated scenes from Canva), one per beat -->
-      <img id="bg-egypt" class="bg clip" src="assets/stock-9x16/egypt-giza.png" alt="" data-start="0" data-duration="9" data-track-index="0" />
-      <img id="bg-jordan" class="bg clip" src="assets/montage/jordan-petra.png" alt="" data-start="9" data-duration="2" data-track-index="0" />
-      <img id="bg-morocco" class="bg clip" src="assets/stock-9x16/morocco-chefchaouen.png" alt="" data-start="11" data-duration="4" data-track-index="0" />
-      <img id="bg-saudi" class="bg clip" src="assets/montage/saudi-alula.png" alt="" data-start="15" data-duration="6" data-track-index="0" />
-      <img id="bg-uae" class="bg clip" src="assets/stock-9x16/dubai-burj.png" alt="" data-start="21" data-duration="3.5" data-track-index="0" />
-      <img id="bg-oman" class="bg clip" src="assets/stock-9x16/oman-desert.png" alt="" data-start="24.5" data-duration="3.5" data-track-index="0" />
-      <img id="bg-mecca" class="bg clip" src="assets/montage/mecca-kaaba.png" alt="" data-start="28" data-duration="4" data-track-index="0" />
-      <img id="bg-lebanon" class="bg clip" src="assets/stock-9x16/lebanon-beirut.png" alt="" data-start="32" data-duration="3" data-track-index="0" />
-      <img id="bg-tunisia" class="bg clip" src="assets/stock-9x16/tunisia-sidi-bou-said.png" alt="" data-start="35" data-duration="4" data-track-index="0" />
-      <img id="bg-medina" class="bg clip" src="assets/stock-9x16/medina-mosque.png" alt="" data-start="39" data-duration="8.1" data-track-index="0" />
-      <div id="shade" class="clip" data-start="0" data-duration="47.1" data-track-index="0"></div>
-      <div id="flash" class="clip" data-start="0" data-duration="47.1" data-track-index="0"></div>
+      <video id="v-s01" class="clip shot" src="assets/clips/s01-hegra.mp4" muted playsinline preload="auto" data-start="0.0" data-duration="6.0" data-track-index="0"></video>
+      <video id="v-s02" class="clip shot" src="assets/clips/s02-chefchaouen.mp4" muted playsinline preload="auto" data-start="6.0" data-duration="6.4" data-track-index="0"></video>
+      <video id="v-s03" class="clip shot" src="assets/clips/s03-giza.mp4" muted playsinline preload="auto" data-start="12.4" data-duration="4.6" data-track-index="0"></video>
+      <video id="v-s04" class="clip shot" src="assets/clips/s04-jerusalem-gate.mp4" muted playsinline preload="auto" data-start="17.0" data-duration="4.3" data-track-index="0"></video>
+      <video id="v-s05" class="clip shot" src="assets/clips/s05-jerusalem-women.mp4" muted playsinline preload="auto" data-start="21.3" data-duration="5.4" data-track-index="0"></video>
+      <video id="v-s06" class="clip shot" src="assets/clips/s06-souk.mp4" muted playsinline preload="auto" data-start="26.7" data-duration="3.9" data-track-index="0"></video>
+      <video id="v-s07" class="clip shot" src="assets/clips/s07-caravan.mp4" muted playsinline preload="auto" data-start="30.6" data-duration="4.7" data-track-index="0"></video>
+      <video id="v-s08" class="clip shot" src="assets/clips/s08-street.mp4" muted playsinline preload="auto" data-start="35.3" data-duration="3.8" data-track-index="0"></video>
+      <video id="v-s09" class="clip shot" src="assets/clips/s09-wadi-rum.mp4" muted playsinline preload="auto" data-start="39.1" data-duration="3.9" data-track-index="0"></video>
+      <video id="v-s10" class="clip shot" src="assets/clips/s10-ait-ben-haddou.mp4" muted playsinline preload="auto" data-start="43.0" data-duration="4.07" data-track-index="0"></video>
+      <div id="shade" class="clip" data-start="0" data-duration="47.07" data-track-index="1"></div>
 
-      <!-- Background star: slow rotation, decorative only -->
-      <svg id="star" class="clip" data-start="0" data-duration="47.1" data-track-index="0" viewBox="0 0 200 200">
-        <polygon
-          points="100,8 124,68 186,44 150,100 186,156 124,132 100,192 76,132 14,156 50,100 14,44 76,68"
-          fill="none"
-          stroke="#d9a94e"
-          stroke-width="3"
-        />
-        <circle cx="100" cy="100" r="58" fill="none" stroke="#d9a94e" stroke-width="2" />
-      </svg>
+      <div id="hook" class="clip" data-start="0" data-duration="6.0" data-track-index="2">أنا عربي</div>
 
-      <div id="kicker" class="clip" data-start="0" data-duration="47.1" data-track-index="1">العروبة</div>
+      <div id="cap-s02" class="cap clip" data-start="6.0" data-duration="6.4" data-track-index="2"><span class="w">أنا</span><span class="w">عربي</span><span class="w">أخي،</span><span class="w">عربي</span><span class="w">جمعتنا</span></div>
+      <div id="cap-s03" class="cap clip" data-start="12.4" data-duration="4.6" data-track-index="2"><span class="w">العروبة</span><span class="w">على</span><span class="w">دفء</span><span class="w">التراب</span><span class="w">العربي</span></div>
+      <div id="cap-s04" class="cap clip" data-start="17.0" data-duration="4.3" data-track-index="2"><span class="w">أنا</span><span class="w">عربي</span><span class="w">ليس</span><span class="w">في</span><span class="w">أصلي</span><span class="w">وفصلي</span></div>
+      <div id="cap-s05" class="cap clip" data-start="21.3" data-duration="5.4" data-track-index="2"><span class="w">أنا</span><span class="w">عروبة</span><span class="w">في</span><span class="w">فكري،</span><span class="w">عروبة</span><span class="w">في</span><span class="w">صوتي</span><span class="w">وقلبي</span></div>
+      <div id="cap-s06" class="cap clip" data-start="26.7" data-duration="3.9" data-track-index="2"><span class="w">نعم،</span><span class="w">نحن</span><span class="w">عرب</span><span class="w">الأمس</span><span class="w">وعرب</span><span class="w">اليوم</span></div>
+      <div id="cap-s07" class="cap clip" data-start="30.6" data-duration="4.7" data-track-index="2"><span class="w">ومهما</span><span class="w">اختلفنا</span><span class="w">في</span><span class="w">اللون،</span><span class="w">في</span><span class="w">رؤيتنا</span><span class="w">للعروبة</span></div>
+      <div id="cap-s08" class="cap clip" data-start="35.3" data-duration="3.8" data-track-index="2"><span class="w">فلا</span><span class="w">تسألني</span><span class="w">أنا</span><span class="w">عربي</span><span class="w">من</span><span class="w">أين</span></div>
+      <div id="cap-s09" class="cap clip" data-start="39.1" data-duration="3.9" data-track-index="2"><span class="w">لأن</span><span class="w">العروبة</span><span class="w">تبدأ</span><span class="w">بالقلب</span></div>
 
-      <!-- Desert dust drifting upward across the whole film -->
-      <div id="dust" class="clip" data-start="0" data-duration="47.1" data-track-index="0">
-        <span class="dot" style="left:96px;top:1500px;width:4px;height:4px"></span>
-        <span class="dot" style="left:260px;top:1320px;width:3px;height:3px"></span>
-        <span class="dot" style="left:420px;top:1610px;width:5px;height:5px"></span>
-        <span class="dot" style="left:610px;top:1400px;width:3px;height:3px"></span>
-        <span class="dot" style="left:800px;top:1540px;width:4px;height:4px"></span>
-        <span class="dot" style="left:960px;top:1290px;width:5px;height:5px"></span>
-        <span class="dot" style="left:180px;top:1100px;width:3px;height:3px"></span>
-        <span class="dot" style="left:520px;top:1180px;width:4px;height:4px"></span>
-        <span class="dot" style="left:880px;top:1020px;width:3px;height:3px"></span>
-        <span class="dot" style="left:340px;top:900px;width:5px;height:5px"></span>
-        <span class="dot" style="left:700px;top:820px;width:4px;height:4px"></span>
-        <span class="dot" style="left:130px;top:700px;width:3px;height:3px"></span>
-      </div>
-
-      <!-- Gold impact ring on the hook -->
-      <div id="ring" class="clip" data-start="0" data-duration="2" data-track-index="0"></div>
-
-      <!-- Hook: frame 0 is the thumbnail -->
-      <div id="hook" class="clip" data-start="0" data-duration="9" data-track-index="2">أنا عربي</div>
-      <div id="hook-sub" class="clip" data-start="0" data-duration="9" data-track-index="2">عربي بالقلب</div>
-
-      <!-- Captions: one per spoken line -->
-      <div id="c1" class="cap clip" data-start="9" data-duration="2" data-track-index="2">أخي عربي</div>
-      <div id="c2" class="cap clip" data-start="11" data-duration="4" data-track-index="2">جمعتنا العروبة على دفء التراب العربي</div>
-      <div id="c3" class="cap clip" data-start="15" data-duration="6" data-track-index="2">نعم، أنا عربي. ليس في أصلي وفصلي أو مسقط رأسي</div>
-      <div id="c4" class="cap clip" data-start="21" data-duration="7" data-track-index="2">أنا عروبة في فكري، عروبة في صوت وقلبي</div>
-      <div id="c5" class="cap clip" data-start="28" data-duration="7" data-track-index="2">نحن عرب الأمس وعرب اليوم، ومهما اختلفنا في اللون</div>
-      <div id="c6" class="cap clip" data-start="35" data-duration="7" data-track-index="2">فلا تسألني: أنا عربي من أين؟</div>
-      <div id="c7" class="cap clip" data-start="42" data-duration="5.1" data-track-index="2">لأن العروبة تبدأ بالقلب</div>
-
-      <!-- Progress bar -->
-      <div id="bar" class="clip" data-start="0" data-duration="47.1" data-track-index="3"></div>
+      <div id="end" class="clip" data-start="43.0" data-duration="4.07" data-track-index="2">العروبة تبدأ بالقلب</div>
     </div>
+
     <script>
-      const tl = gsap.timeline({ paused: true });
-
-      // Background star turns slowly across the whole film
-      tl.fromTo("#star", { rotation: 0 }, { rotation: 360, duration: 47.1, ease: "none" }, 0);
-
-      // Progress bar
-      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 47.1, ease: "none" }, 0);
-
-      // Montage: hard cuts land on the voiceover's sentence starts (see transcript).
-      // Each shot: a gold flash on the cut, a punch-in that settles, then a slow drift.
-      const shots = [
-        ["#bg-egypt", 0, 9, 1],
-        ["#bg-jordan", 9, 2, -1],
-        ["#bg-morocco", 11, 4, 1],
-        ["#bg-saudi", 15, 6, -1],
-        ["#bg-uae", 21, 3.5, 1],
-        ["#bg-oman", 24.5, 3.5, -1],
-        ["#bg-mecca", 28, 4, 1],
-        ["#bg-lebanon", 32, 3, -1],
-        ["#bg-tunisia", 35, 4, 1],
-        ["#bg-medina", 39, 8.1, -1],
-      ];
-      shots.forEach(([sel, start, dur, dir], i) => {
-        tl.set(sel, { opacity: 1 }, start);
-        tl.set(sel, { opacity: 0 }, start + dur);
-        tl.fromTo(sel, { scale: 1.16, x: 0, y: 0 }, { scale: 1.0, duration: 0.45, ease: "expo.out" }, start);
-        tl.fromTo(sel, { x: -18 * dir, y: 0 }, { x: 18 * dir, duration: dur, ease: "none" }, start);
-        tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out" }, start);
-      });
-      // Opening shake on the hook word, then still
-      tl.fromTo("#hook", { x: -10 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, 0.05);
-      // Cut-synced caption beat on the sentence that opens the closing sequence
-      tl.fromTo("#c7", { scale: 0.92 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 42);
-
-      // Dust drifts upward and fades slowly
-      document.querySelectorAll("#dust .dot").forEach((d, i) => {
-        tl.fromTo(d, { y: 0 }, { y: -(260 + (i % 4) * 90), duration: 47.1, ease: "none" }, 0);
-        tl.fromTo(d, { opacity: 0.1 }, { opacity: 0.6, duration: 2.4, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0);
-      });
-
-      // Gold impact ring on the hook's first beat
-      tl.fromTo("#ring", { scale: 0.4, opacity: 0.9 }, { scale: 2.2, opacity: 0, duration: 1.2, ease: "power2.out" }, 0);
-
-      // Kicker fades in
-      tl.fromTo("#kicker", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.1);
-
-      // Hook: slam in on frame 0, hold, then leave before the first caption
-      tl.fromTo("#hook", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 0);
-      tl.fromTo("#hook-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.6);
-      tl.to("#hook", { opacity: 0, scale: 1.08, duration: 0.3, ease: "power2.in" }, 8.7);
-      tl.to("#hook-sub", { opacity: 0, duration: 0.3, ease: "power2.in" }, 8.7);
-
-      // Captions: rise in, hold, drop out just before the next line
-      const caps = [
-        ["#c1", 9, 2],
-        ["#c2", 11, 4],
-        ["#c3", 15, 6],
-        ["#c4", 21, 7],
-        ["#c5", 28, 7],
-        ["#c6", 35, 7],
-        ["#c7", 42, 5.1],
-      ];
-      caps.forEach(([sel, start, dur]) => {
-        tl.fromTo(sel, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, start);
-        if (sel !== "#c7") {
-          tl.to(sel, { opacity: 0, duration: 0.25, ease: "power2.in" }, start + dur - 0.3);
-        }
-      });
-
       window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Hook: elastic pop-in, then exit just before the voice enters the first shot
+      tl.fromTo("#hook", { scale: 0.55, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "elastic.out(1, 0.5)" }, 0.3);
+      tl.to("#hook", { opacity: 0, y: -40, duration: 0.3, ease: "power2.in" }, 5.7);
+      // Shots: slow push-in plus a directional wipe for every cut
+    tl.fromTo("#v-s01", { scale: 1.1 }, { scale: 1.0, duration: 6.0, ease: "none" }, 0.0);
+    tl.fromTo("#v-s02", { scale: 1.1 }, { scale: 1.0, duration: 6.4, ease: "none" }, 6.0);
+    tl.fromTo("#v-s02", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 6.0);
+    tl.fromTo("#v-s03", { scale: 1.1 }, { scale: 1.0, duration: 4.6, ease: "none" }, 12.4);
+    tl.fromTo("#v-s03", { clipPath: "inset(0% 100% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 12.4);
+    tl.fromTo("#v-s04", { scale: 1.1 }, { scale: 1.0, duration: 4.3, ease: "none" }, 17.0);
+    tl.fromTo("#v-s04", { clipPath: "inset(100% 0% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 17.0);
+    tl.fromTo("#v-s05", { scale: 1.1 }, { scale: 1.0, duration: 5.4, ease: "none" }, 21.3);
+    tl.fromTo("#v-s05", { clipPath: "inset(0% 0% 100% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 21.3);
+    tl.fromTo("#v-s06", { scale: 1.1 }, { scale: 1.0, duration: 3.9, ease: "none" }, 26.7);
+    tl.fromTo("#v-s06", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 26.7);
+    tl.fromTo("#v-s07", { scale: 1.1 }, { scale: 1.0, duration: 4.7, ease: "none" }, 30.6);
+    tl.fromTo("#v-s07", { clipPath: "inset(0% 100% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 30.6);
+    tl.fromTo("#v-s08", { scale: 1.1 }, { scale: 1.0, duration: 3.8, ease: "none" }, 35.3);
+    tl.fromTo("#v-s08", { clipPath: "inset(100% 0% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 35.3);
+    tl.fromTo("#v-s09", { scale: 1.1 }, { scale: 1.0, duration: 3.9, ease: "none" }, 39.1);
+    tl.fromTo("#v-s09", { clipPath: "inset(0% 0% 100% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 39.1);
+    tl.fromTo("#v-s10", { scale: 1.1 }, { scale: 1.0, duration: 4.07, ease: "none" }, 43.0);
+    tl.fromTo("#v-s10", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 43.0);
+      // Kinetic captions, word by word, timed to the transcript
+    tl.fromTo("#cap-s02 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 6.0);
+    tl.fromTo("#cap-s02 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 7.1);
+    tl.fromTo("#cap-s02 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 9.0);
+    tl.fromTo("#cap-s02 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 9.96);
+    tl.fromTo("#cap-s02 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 10.62);
+    tl.fromTo("#cap-s03 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 12.42);
+    tl.fromTo("#cap-s03 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 13.0);
+    tl.fromTo("#cap-s03 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 13.38);
+    tl.fromTo("#cap-s03 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 13.76);
+    tl.fromTo("#cap-s03 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 14.24);
+    tl.fromTo("#cap-s04 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 17.18);
+    tl.fromTo("#cap-s04 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 17.42);
+    tl.fromTo("#cap-s04 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 17.94);
+    tl.fromTo("#cap-s04 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 18.4);
+    tl.fromTo("#cap-s04 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 18.6);
+    tl.fromTo("#cap-s04 .w:nth-child(6)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 19.18);
+    tl.fromTo("#cap-s05 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 21.3);
+    tl.fromTo("#cap-s05 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 22.28);
+    tl.fromTo("#cap-s05 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 22.86);
+    tl.fromTo("#cap-s05 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 23.16);
+    tl.fromTo("#cap-s05 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 23.68);
+    tl.fromTo("#cap-s05 .w:nth-child(6)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 24.82);
+    tl.fromTo("#cap-s05 .w:nth-child(7)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 25.18);
+    tl.fromTo("#cap-s05 .w:nth-child(8)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 25.7);
+    tl.fromTo("#cap-s06 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 26.72);
+    tl.fromTo("#cap-s06 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 27.72);
+    tl.fromTo("#cap-s06 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 28.42);
+    tl.fromTo("#cap-s06 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 28.74);
+    tl.fromTo("#cap-s06 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 29.2);
+    tl.fromTo("#cap-s06 .w:nth-child(6)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 29.68);
+    tl.fromTo("#cap-s07 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 30.6);
+    tl.fromTo("#cap-s07 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 31.1);
+    tl.fromTo("#cap-s07 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 31.68);
+    tl.fromTo("#cap-s07 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 31.86);
+    tl.fromTo("#cap-s07 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 32.36);
+    tl.fromTo("#cap-s07 .w:nth-child(6)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 32.92);
+    tl.fromTo("#cap-s07 .w:nth-child(7)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 33.54);
+    tl.fromTo("#cap-s08 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 35.26);
+    tl.fromTo("#cap-s08 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 35.86);
+    tl.fromTo("#cap-s08 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 36.46);
+    tl.fromTo("#cap-s08 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 37.14);
+    tl.fromTo("#cap-s08 .w:nth-child(5)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 37.68);
+    tl.fromTo("#cap-s08 .w:nth-child(6)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 38.0);
+    tl.fromTo("#cap-s09 .w:nth-child(1)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 38.9);
+    tl.fromTo("#cap-s09 .w:nth-child(2)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 39.18);
+    tl.fromTo("#cap-s09 .w:nth-child(3)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 39.88);
+    tl.fromTo("#cap-s09 .w:nth-child(4)", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.6)" }, 41.32);
+      // End card
+      tl.fromTo("#end", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "back.out(1.5)" }, 43.2);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>
