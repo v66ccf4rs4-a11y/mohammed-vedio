@@ -125,12 +125,19 @@
       #shade {
         background: linear-gradient(
           to bottom,
-          rgba(5, 32, 26, 0.62) 0%,
-          rgba(5, 32, 26, 0.18) 38%,
+          rgba(5, 32, 26, 0.82) 0%,
+          rgba(5, 32, 26, 0.5) 22%,
+          rgba(5, 32, 26, 0.18) 42%,
           rgba(5, 32, 26, 0.2) 60%,
           rgba(5, 32, 26, 0.78) 100%
         );
         z-index: 0;
+      }
+      #flash {
+        background: radial-gradient(ellipse at 50% 40%, #f3d28a 0%, rgba(217, 169, 78, 0.6) 55%, rgba(217, 169, 78, 0) 100%);
+        opacity: 0;
+        z-index: 0;
+        mix-blend-mode: screen;
       }
       #ring {
         position: absolute;
@@ -166,13 +173,18 @@
       <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="47.1" data-volume="1"></audio>
 
       <!-- Arab landmark backgrounds (AI-generated scenes from Canva), one per beat -->
-      <img id="bg-egypt" class="bg clip" src="assets/landmarks-9x16/page-1.png" alt="" data-start="0" data-duration="9.4" data-track-index="0" />
-      <img id="bg-jordan" class="bg clip" src="assets/landmarks-9x16/page-2.png" alt="" data-start="9" data-duration="6.4" data-track-index="0" />
-      <img id="bg-saudi" class="bg clip" src="assets/landmarks-9x16/page-3.png" alt="" data-start="15" data-duration="6.4" data-track-index="0" />
-      <img id="bg-uae" class="bg clip" src="assets/landmarks-9x16/page-4.png" alt="" data-start="21" data-duration="7.4" data-track-index="0" />
-      <img id="bg-mecca" class="bg clip" src="assets/landmarks-9x16/page-5.png" alt="" data-start="28" data-duration="7.4" data-track-index="0" />
-      <img id="bg-medina" class="bg clip" src="assets/landmarks-9x16/page-6.png" alt="" data-start="35" data-duration="12.1" data-track-index="0" />
+      <img id="bg-egypt" class="bg clip" src="assets/stock-9x16/egypt-giza.png" alt="" data-start="0" data-duration="9" data-track-index="0" />
+      <img id="bg-jordan" class="bg clip" src="assets/montage/jordan-petra.png" alt="" data-start="9" data-duration="2" data-track-index="0" />
+      <img id="bg-morocco" class="bg clip" src="assets/stock-9x16/morocco-chefchaouen.png" alt="" data-start="11" data-duration="4" data-track-index="0" />
+      <img id="bg-saudi" class="bg clip" src="assets/montage/saudi-alula.png" alt="" data-start="15" data-duration="6" data-track-index="0" />
+      <img id="bg-uae" class="bg clip" src="assets/stock-9x16/dubai-burj.png" alt="" data-start="21" data-duration="3.5" data-track-index="0" />
+      <img id="bg-oman" class="bg clip" src="assets/stock-9x16/oman-desert.png" alt="" data-start="24.5" data-duration="3.5" data-track-index="0" />
+      <img id="bg-mecca" class="bg clip" src="assets/montage/mecca-kaaba.png" alt="" data-start="28" data-duration="4" data-track-index="0" />
+      <img id="bg-lebanon" class="bg clip" src="assets/stock-9x16/lebanon-beirut.png" alt="" data-start="32" data-duration="3" data-track-index="0" />
+      <img id="bg-tunisia" class="bg clip" src="assets/stock-9x16/tunisia-sidi-bou-said.png" alt="" data-start="35" data-duration="4" data-track-index="0" />
+      <img id="bg-medina" class="bg clip" src="assets/stock-9x16/medina-mosque.png" alt="" data-start="39" data-duration="8.1" data-track-index="0" />
       <div id="shade" class="clip" data-start="0" data-duration="47.1" data-track-index="0"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="47.1" data-track-index="0"></div>
 
       <!-- Background star: slow rotation, decorative only -->
       <svg id="star" class="clip" data-start="0" data-duration="47.1" data-track-index="0" viewBox="0 0 200 200">
@@ -231,25 +243,31 @@
       // Progress bar
       tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 47.1, ease: "none" }, 0);
 
-      // Landmark photos: each holds for its beat, cross-fades, and slowly pushes in
-      [
-        ["#bg-egypt", 0, 9.4, true],
-        ["#bg-jordan", 9, 6.4],
-        ["#bg-saudi", 15, 6.4],
-        ["#bg-uae", 21, 7.4],
-        ["#bg-mecca", 28, 7.4],
-        ["#bg-medina", 35, 12.1],
-      ].forEach(([sel, start, dur, first]) => {
-        if (first) {
-          tl.set(sel, { opacity: 1 }, 0);
-        } else {
-          tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.inOut" }, start);
-        }
-        tl.fromTo(sel, { scale: 1.12 }, { scale: 1.0, duration: dur, ease: "none" }, start);
-        if (sel !== "#bg-medina") {
-          tl.to(sel, { opacity: 0, duration: 0.6, ease: "power1.inOut" }, start + dur - 0.6);
-        }
+      // Montage: hard cuts land on the voiceover's sentence starts (see transcript).
+      // Each shot: a gold flash on the cut, a punch-in that settles, then a slow drift.
+      const shots = [
+        ["#bg-egypt", 0, 9, 1],
+        ["#bg-jordan", 9, 2, -1],
+        ["#bg-morocco", 11, 4, 1],
+        ["#bg-saudi", 15, 6, -1],
+        ["#bg-uae", 21, 3.5, 1],
+        ["#bg-oman", 24.5, 3.5, -1],
+        ["#bg-mecca", 28, 4, 1],
+        ["#bg-lebanon", 32, 3, -1],
+        ["#bg-tunisia", 35, 4, 1],
+        ["#bg-medina", 39, 8.1, -1],
+      ];
+      shots.forEach(([sel, start, dur, dir], i) => {
+        tl.set(sel, { opacity: 1 }, start);
+        tl.set(sel, { opacity: 0 }, start + dur);
+        tl.fromTo(sel, { scale: 1.16, x: 0, y: 0 }, { scale: 1.0, duration: 0.45, ease: "expo.out" }, start);
+        tl.fromTo(sel, { x: -18 * dir, y: 0 }, { x: 18 * dir, duration: dur, ease: "none" }, start);
+        tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out" }, start);
       });
+      // Opening shake on the hook word, then still
+      tl.fromTo("#hook", { x: -10 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" }, 0.05);
+      // Cut-synced caption beat on the sentence that opens the closing sequence
+      tl.fromTo("#c7", { scale: 0.92 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 42);
 
       // Dust drifts upward and fades slowly
       document.querySelectorAll("#dust .dot").forEach((d, i) => {
