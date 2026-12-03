@@ -15,7 +15,7 @@
       video.shot { object-fit: cover; transform-origin: 50% 50%; }
       #shade { background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 55%), linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.75) 62%, rgba(0,0,0,0.82) 100%); }
       #hook { display: flex; align-items: center; justify-content: center; top: 0; left: 130px; width: 620px; font-size: 170px; font-weight: 700; text-shadow: 0 6px 40px rgba(0,0,0,0.75); }
-      .cap { top: 880px; left: 110px; width: 640px; height: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 22px; text-align: center; font-size: 78px; font-weight: 700; line-height: 1.45; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
+      .cap { top: 980px; left: 110px; width: 640px; height: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 22px; text-align: center; font-size: 72px; font-weight: 700; line-height: 1.4; text-shadow: 0 4px 24px rgba(0,0,0,0.85); }
       .cap .w { display: inline-block; opacity: 0; }
       #end { display: flex; align-items: center; justify-content: center; top: 0; left: 130px; width: 620px; text-align: center; font-size: 104px; font-weight: 700; color: var(--gold); text-shadow: 0 6px 36px rgba(0,0,0,0.8); }
     </style>
@@ -35,7 +35,7 @@
       <video id="v-s02" class="clip shot" src="assets/clips/s02-chefchaouen.mp4" muted playsinline preload="auto" data-start="6.0" data-duration="6.4" data-track-index="0"></video>
       <video id="v-s03" class="clip shot" src="assets/clips/s03-giza.mp4" muted playsinline preload="auto" data-start="12.4" data-duration="4.6" data-track-index="0"></video>
       <video id="v-s04" class="clip shot" src="assets/clips/s04-jerusalem-gate.mp4" muted playsinline preload="auto" data-start="17.0" data-duration="4.3" data-track-index="0"></video>
-      <video id="v-s05" class="clip shot" src="assets/clips/s05-jerusalem-women.mp4" muted playsinline preload="auto" data-start="21.3" data-duration="5.4" data-track-index="0"></video>
+      <video id="v-s05" class="clip shot" src="assets/clips/s05-hassan-ii.mp4" muted playsinline preload="auto" data-start="21.3" data-duration="5.4" data-track-index="0"></video>
       <video id="v-s06" class="clip shot" src="assets/clips/s06-souk.mp4" muted playsinline preload="auto" data-start="26.7" data-duration="3.9" data-track-index="0"></video>
       <video id="v-s07" class="clip shot" src="assets/clips/s07-caravan.mp4" muted playsinline preload="auto" data-start="30.6" data-duration="4.7" data-track-index="0"></video>
       <video id="v-s08" class="clip shot" src="assets/clips/s08-street.mp4" muted playsinline preload="auto" data-start="35.3" data-duration="3.8" data-track-index="0"></video>
@@ -68,19 +68,23 @@
     tl.fromTo("#v-s02", { scale: 1.1 }, { scale: 1.0, duration: 6.4, ease: "none" }, 6.0);
     tl.fromTo("#v-s02", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 6.0);
     tl.fromTo("#v-s03", { scale: 1.1 }, { scale: 1.0, duration: 4.6, ease: "none" }, 12.4);
-    tl.fromTo("#v-s03", { clipPath: "inset(0% 100% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 12.4);
+    tl.fromTo("#v-s03", { x: 520, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 12.4);
+    tl.to("#v-s02", { x: -260, filter: "blur(14px)", duration: 0.32, ease: "power2.in" }, 12.4);
     tl.fromTo("#v-s04", { scale: 1.1 }, { scale: 1.0, duration: 4.3, ease: "none" }, 17.0);
     tl.fromTo("#v-s04", { clipPath: "inset(100% 0% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 17.0);
     tl.fromTo("#v-s05", { scale: 1.1 }, { scale: 1.0, duration: 5.4, ease: "none" }, 21.3);
-    tl.fromTo("#v-s05", { clipPath: "inset(0% 0% 100% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 21.3);
+    tl.fromTo("#v-s05", { x: 520, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 21.3);
+    tl.to("#v-s04", { x: -260, filter: "blur(14px)", duration: 0.32, ease: "power2.in" }, 21.3);
     tl.fromTo("#v-s06", { scale: 1.1 }, { scale: 1.0, duration: 3.9, ease: "none" }, 26.7);
     tl.fromTo("#v-s06", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 26.7);
     tl.fromTo("#v-s07", { scale: 1.1 }, { scale: 1.0, duration: 4.7, ease: "none" }, 30.6);
-    tl.fromTo("#v-s07", { clipPath: "inset(0% 100% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 30.6);
+    tl.fromTo("#v-s07", { x: 520, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 30.6);
+    tl.to("#v-s06", { x: -260, filter: "blur(14px)", duration: 0.32, ease: "power2.in" }, 30.6);
     tl.fromTo("#v-s08", { scale: 1.1 }, { scale: 1.0, duration: 3.8, ease: "none" }, 35.3);
     tl.fromTo("#v-s08", { clipPath: "inset(100% 0% 0% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 35.3);
     tl.fromTo("#v-s09", { scale: 1.1 }, { scale: 1.0, duration: 3.9, ease: "none" }, 39.1);
-    tl.fromTo("#v-s09", { clipPath: "inset(0% 0% 100% 0%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 39.1);
+    tl.fromTo("#v-s09", { x: 520, filter: "blur(22px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 39.1);
+    tl.to("#v-s08", { x: -260, filter: "blur(14px)", duration: 0.32, ease: "power2.in" }, 39.1);
     tl.fromTo("#v-s10", { scale: 1.1 }, { scale: 1.0, duration: 4.07, ease: "none" }, 43.0);
     tl.fromTo("#v-s10", { clipPath: "inset(0% 0% 0% 100%)", filter: "blur(10px)" }, { clipPath: "inset(0% 0% 0% 0%)", filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 43.0);
       // Kinetic captions, word by word, timed to the transcript
