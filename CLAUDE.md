@@ -9,6 +9,7 @@
   - humanizer — removes signs of AI writing
   - linkedin-agent — 11 LinkedIn skills (posts, comments, profile, plan)
 - **Project skills** (`.claude/skills/`): find-skills, hypit (video from a reference; CLI `hypit`), graphify (codebase knowledge graph; CLI `graphify`).
+- **find-skills rule**: When the user asks "how do I do X", "is there a skill for X", or asks for a capability that may exist as an installable skill, use the `find-skills` skill before answering from memory. Verify install count and source before recommending, and get the user's approval before running `npx skills add`.
 - **Remotion skills** — synced from the claude.ai account.
 - **MCP servers** (`.mcp.json`): Playwright and Chrome DevTools (headless browser automation and debugging), Context7 (up-to-date library docs; no key needed).
 - **gstack**, and the `graphify`, `skillspector` and `hypit` CLIs — installed by the cloud environment's setup script.
