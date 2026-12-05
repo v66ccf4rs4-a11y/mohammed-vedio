@@ -1,0 +1,10 @@
+# ACME: large model weights and generated media
+models/
+acme/out/
+acme/public/projects/*/audio.wav
+acme/public/projects/*/original.*
+acme/public/projects/*/vocals_*.wav
+acme/public/projects/*/whisper_*.json
+acme/public/projects/*/demucs/
+__pycache__/
+.pytest_cache/
